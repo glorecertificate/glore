@@ -30,3 +30,5 @@ export const notificationsUserTag = (userId: string) => `${CacheTag.Notification
 export const messagesTag = (locale: string) => `${CacheTag.Messages}-${locale}` as const
 
 export const LIVE_LIFE = { stale: 60, revalidate: 900, expire: 31_536_000 } as const
+
+export const SHELL_LIFE = { stale: 300, revalidate: 31_536_000, expire: 31_536_000 } as const

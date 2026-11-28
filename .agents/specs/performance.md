@@ -131,6 +131,14 @@ The report goes to `.playwright/perf/report.md`. A ✓ meets the target, a ✗ m
 - Route fallbacks use `DashboardLoading`: the header shows in the first frame, and the content area stays empty. `NavigationProgress` (dashboard layout) shows a 3px brand bar at the top after 150 ms. The owner chose the bar over the spinner on 2026-11-28: a wait under 150 ms reads as instant.
 - The bar runs while a `RouteLoading` fallback is mounted, or from a link click to another path until the URL commits. It starts at 25%, trickles toward 90%, completes at 100%, and fades out. It stays at least 300 ms. A back navigation to a page in memory shows no bar.
 
+## Prefetch cache headers
+
+- A prerendered route answers a tree prefetch (`next-router-segment-prefetch: /_tree`) with `Cache-Control: s-maxage=<revalidate>` and, when its `revalidate` is below its `expire`, `stale-while-revalidate=<expire - revalidate>`.
+- The response has no `max-age`, so Chromium stores it as stale. A second fetch of the same URL (a reload, or the redirect document of `/courses/[slug]/learn` without a lesson) comes from the HTTP cache at once, and Chromium sends a background revalidation request with the initiator `other`. That request stays pending for 8 s or more, so `settle()` in `e2e/perf/vitals.ts` never sees zero requests in flight. The server answers it in 6 to 7 ms: the wait is in the browser (#252).
+- Only `/courses` and `/courses/skills` had it, because `listSkillGroups` used `cacheLife('max')` (revalidate 30 days, expire 1 year). Every other route answers `s-maxage=31536000` alone.
+- `SHELL_LIFE` has `revalidate` equal to `expire`, so Next.js omits `stale-while-revalidate`. The tag still expires the entry on a write. To check a new shell-read fetch, request a route with the headers `rsc: 1`, `next-router-prefetch: 1`, and `next-router-segment-prefetch: /_tree`, follow the redirect, and look for `stale-while-revalidate` in the response.
+- The case `load desktop admin /courses/welcome-to-glore/learn` covers it. The mobile profile also runs it.
+
 ## Cold starts
 
 - A new Vercel instance on qa took 5.35 s to the first byte, and a warm one 0.35 s (2026-11-28). Root layout reads with the default `'use cache'` went to the database on each new instance: 0.8 to 1.2 s each.

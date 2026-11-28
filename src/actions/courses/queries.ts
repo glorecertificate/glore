@@ -12,7 +12,7 @@ import { fetchCourses, queryCatalog } from '@/actions/courses/helpers'
 import { db } from '@/db/client'
 import { safeQuery } from '@/db/helpers'
 import { skillGroups } from '@/db/schema'
-import { CacheTag } from '@/lib/cache'
+import { CacheTag, SHELL_LIFE } from '@/lib/cache'
 
 export const listCourses = async ({ cache: useCache = true }: { cache?: boolean } = {}) => {
   const authUser = await getAuthUser()
@@ -25,7 +25,7 @@ export const listCourses = async ({ cache: useCache = true }: { cache?: boolean 
 export const listSkillGroups = cache(async () => {
   'use cache'
   cacheTag(CacheTag.SkillGroups)
-  cacheLife('max')
+  cacheLife(SHELL_LIFE)
 
   return await db.query.skillGroups.findMany({
     columns: { id: true, name: true, slug: true },

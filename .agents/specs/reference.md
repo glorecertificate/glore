@@ -172,7 +172,7 @@ export const findUser = async (id: string, { cache = true } = {}) => {
 ## App settings
 
 - `app_settings` (`key`, `value jsonb`, `updated_by_id`, `updated_at`) holds the team-edited contact email, phone, website, social links, and legal entity. The editor is in `admin.md`.
-- `loadSettings({ cache })` in `src/lib/settings.ts` reads it inside a `'use cache'` function tagged `CacheTag.Settings` with `cacheLife('max')`. A failed read logs and returns `DEFAULT_SETTINGS`.
+- `loadSettings({ cache })` in `src/lib/settings.ts` reads it inside a `'use cache: remote'` function tagged `CacheTag.Settings` with `cacheLife('max')`. A failed read logs and returns `DEFAULT_SETTINGS`. A manual SQL edit to `app_settings` or `message_overrides` shows only after a deploy or an `updateTag` of its tag.
 - It uses no request API, so emails and cron call it. Saving calls `updateTag(CacheTag.Settings)`.
 
 ## Static data

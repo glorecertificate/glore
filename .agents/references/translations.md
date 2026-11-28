@@ -69,10 +69,10 @@ Nothing an editor saves can break a page.
   - the `messageSignature` tokens match the current `en`
   - compilation succeeds in production.
 - `messageSignature` moves from `scripts/i18n/catalogs.mts` to `src/lib/icu.ts`, shared by the script, the editor, and the loader. `icu-minify` becomes a direct dependency.
-- Overrides load in an inner `'use cache'` function with `cacheLife('max')` and `cacheTag(messagesTag(locale))`. The merge is memoized per locale and overrides version.
+- Overrides load in an inner `'use cache: remote'` function with `cacheLife('max')` and `cacheTag(messagesTag(locale))`. The merge is memoized per locale and overrides version.
 - Publishing calls `updateTag(messagesTag(locale))`. An `en` publish expires every locale. Draft preview uses an editor-only cookie and `{ cache: false }`.
 - Legal reads the current published version through `legalTag(slug)` and keeps the `en` fallback banner. Settings read through `CacheTag.Settings`.
-- If entries go stale across Vercel instances, the override loader moves to `'use cache: remote'`.
+- The override loader uses `'use cache: remote'` (#273), so all Vercel instances share one entry per locale.
 
 ## Stale overrides
 

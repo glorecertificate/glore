@@ -130,3 +130,9 @@ The report goes to `.playwright/perf/report.md`. A ✓ meets the target, a ✗ m
 - A `dynamic()` tab chunk loads on first visit and shows a fallback. Preload it from the list (`preloadAdminOrganizationDetail`), and on mount of the detail and `/organization` pages once on idle, so a tab switch never waits for a chunk. The `/organization` page loads its tabs one per idle slot, because loading them together evaluates every chunk in one long frame and adds to mobile TBT.
 - Route fallbacks use `DashboardLoading`: the header shows in the first frame, and the content area stays empty. `NavigationProgress` (dashboard layout) shows a 3px brand bar at the top after 150 ms. The owner chose the bar over the spinner on 2026-11-28: a wait under 150 ms reads as instant.
 - The bar runs while a `RouteLoading` fallback is mounted, or from a link click to another path until the URL commits. It starts at 25%, trickles toward 90%, completes at 100%, and fades out. It stays at least 300 ms. A back navigation to a page in memory shows no bar.
+
+## Cold starts
+
+- A new Vercel instance on qa took 5.35 s to the first byte, and a warm one 0.35 s (2026-11-28). Root layout reads with the default `'use cache'` went to the database on each new instance: 0.8 to 1.2 s each.
+- With `'use cache: remote'` (#273) those reads take 50 to 140 ms on a new instance, and a cold request after 29 min idle took 1.96 s.
+- The rest is the instance boot and the page's own reads. Signed-in pages read the session from the database, so they still wait for a Neon compute that woke from its 5 min suspend.

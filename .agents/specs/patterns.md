@@ -203,7 +203,7 @@ The two layers stay separate because UI shapes diverge from table columns.
 
 - `loadMessages` layers `en` under the locale, then applies published `message_overrides` rows.
 - An override must pass three checks: the key exists in `en`, its `messageSignature` matches `en`, and `icu-minify/compile` works in builds.
-- Overrides load in an inner `'use cache'` function tagged `messagesTag(locale)`. Publishing calls `updateTag` for it, and an `en` publish for every locale.
+- Overrides load in an inner `'use cache: remote'` function tagged `messagesTag(locale)`. Publishing calls `updateTag` for it, and an `en` publish for every locale.
 - Raw text for override hashes comes from `messages/*.json` on disk, because builds precompile the bundled catalogs.
 - Protected keys (`PROTECTED_NAMESPACES` and `Email` subjects) need `requireAdmin`, others `requireEditor`.
 - `classifyOverride` returns `orphaned`, `incompatible`, `outdated`, or `redundant`.

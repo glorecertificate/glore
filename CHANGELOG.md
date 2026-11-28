@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.7.8](https://github.com/glorecertificate/glore/compare/v0.7.7...v0.7.8) (2026-11-28)
+
+### Performance
+
+- Read root layout settings and message overrides from the shared runtime cache (#273) ([c9beb57](https://github.com/glorecertificate/glore/commit/c9beb57df8c14617216e27638c752b8cc3a1425e)), references [#273](https://github.com/glorecertificate/glore/issues/273)
+
+### Other
+
+- Remove the temporary cold start timing logs (#274) ([d2aa46f](https://github.com/glorecertificate/glore/commit/d2aa46ffb784a880127e0403eb130955a4896d75)), references [#274](https://github.com/glorecertificate/glore/issues/274)
+
 ## [0.7.7](https://github.com/glorecertificate/glore/compare/v0.7.6...v0.7.7) (2026-11-28)
 
 ### Features

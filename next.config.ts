@@ -29,6 +29,7 @@ const envSchema = z.object({
   GEMINI_API_KEY: z.string().min(1).optional(),
   GEMINI_MODEL: z.string().min(1).optional(),
   MAIL_TRANSPORT: z.enum(['smtp', 'log', 'mailpit']).optional(),
+  NEXT_PUBLIC_CF_ANALYTICS_TOKEN: z.string().min(1).optional(),
   R2_ACCOUNT_ID: z.string().regex(/^[0-9a-f]{32}$/u),
   R2_ACCESS_KEY_ID: z.string().regex(/^[0-9a-f]{32}$/u),
   R2_SECRET_ACCESS_KEY: z.string().regex(/^[0-9a-f]{64}$/u),
@@ -66,7 +67,7 @@ const headers =
           key: 'Content-Security-Policy',
           value: [
             "default-src 'self'",
-            `script-src 'self' 'unsafe-inline'${isDevServer ? " 'unsafe-eval'" : ''}`,
+            `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${isDevServer ? " 'unsafe-eval'" : ''}`,
             "style-src 'self' 'unsafe-inline'",
             "img-src 'self' data: blob: https:",
             "font-src 'self' data:",

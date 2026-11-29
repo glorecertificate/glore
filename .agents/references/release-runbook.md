@@ -47,6 +47,7 @@ The schema is `envSchema` in `next.config.ts`. Production builds always send mai
 - `CRON_SECRET`: 16 or more characters. Set as a Secret: recreate it as Config, or the release build fails `envSchema`. Without it the daily cron (`/api/v1/cron/daily`, 03:00 UTC) refuses every call.
 - `DATABASE_URL`: the Neon `production` connection string with `sslmode=require`. Confirm it targets `production`, not a copy.
 - `GEMINI_API_KEY`. Set `GEMINI_MODEL` only to override the default fallback chain.
+- `NEXT_PUBLIC_CF_ANALYTICS_TOKEN`: the token of the production site in Cloudflare Web Analytics. The `preview` and `qa` sites have their own tokens.
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SENDER`, `SMTP_USER`, `SMTP_PASSWORD`.
 - `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME` for the production bucket.
 - `R2_PUBLIC_URL`: a custom domain on the bucket. It is still an `r2.dev` URL, which Cloudflare rate-limits. Approval mails and `/verify` link to it. Move it with the steps in "File links".

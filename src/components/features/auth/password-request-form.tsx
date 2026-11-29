@@ -59,11 +59,6 @@ export const PasswordRequestForm = ({
       toast.error(t('tooManyAttempts'))
       return
     }
-    if (error?.code === 'NOT_FOUND') {
-      setErrored(true)
-      form.setError('username', { message: t('userNotFound'), type: 'validate' }, { shouldFocus: true })
-      return
-    }
     if (error) {
       toast.error(t('networkError'))
       return

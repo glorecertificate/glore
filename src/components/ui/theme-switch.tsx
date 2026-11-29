@@ -122,7 +122,7 @@ export const ThemeSwitch = ({
           tooltip={tooltip}
           {...item}
         >
-          {name.toLowerCase()}
+          {item.label}
         </ThemeSwitchButton>
       ))}
     </div>

@@ -11,7 +11,7 @@ import { db } from '@/db/client'
 import { safeQuery } from '@/db/helpers'
 import { isPublicArticle, parseDocArticle, parseDocCategory, redactArticle } from '@/db/queries/doc'
 import { docArticles, docCategories } from '@/db/schema'
-import { CacheTag, LIVE_LIFE } from '@/lib/cache'
+import { CacheTag, LIVE_LIFE, SHELL_LIFE } from '@/lib/cache'
 import { type IntlRecord } from '@/lib/i18n'
 
 const getArticlesWith = () => ({
@@ -44,7 +44,7 @@ export const queryDocCategories = async (includeUnpublished: boolean) => {
 export const fetchDocCategories = cache(async (includeUnpublished = false) => {
   'use cache'
   cacheTag(CacheTag.DocCategories)
-  cacheLife('max')
+  cacheLife(SHELL_LIFE)
 
   return await safeQuery(() => queryDocCategories(includeUnpublished))
 })

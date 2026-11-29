@@ -92,7 +92,6 @@ Commands, seeds, translations, committing, skills, worktrees, verification, and 
 
 - CI installs with the pnpm release-age gate in `code.md`, "Release age". Never commit a bump on the day its version was published.
 - Node.js follows Vercel Functions (24.x and 22.x, checked 2026-10-23). `.node-version`, `engines.node` (`24.x`), and `@types/node` (`^24`) move together, so `pnpm outdated` always lists `@types/node`.
-- `@platejs/dnd` is pinned to `53.1.0`: 53.3 types `dragEntry` as possibly undefined, which breaks the vendored `table-node.tsx`. Lift the pin when the editor block is re-pulled.
 - `pnpm run bump` upgrades pnpm and runs `pnpm update -Li`. Commit pnpm and Node, each major, and the lint toolchain separately.
 
 ## Skills

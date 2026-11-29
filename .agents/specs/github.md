@@ -75,7 +75,7 @@ Both workflows use `anthropics/claude-code-action` with the Claude GitHub app, s
 
 ## Workflows
 
-- `ci.yml` (push, PR, and merge queue for `main`) runs `check.yml` (`check` and `test`) and `e2e.yml`. Then `deploy.yml` deploys `qa` on a push to `main`, and on a PR only when it has the `preview` label.
+- `ci.yml` (push, PR, and merge queue for `main`) runs `check.yml` (`check`, `test`, and `history`, the linear history check on PRs only) and `e2e.yml`. Then `deploy.yml` deploys `qa` on a push to `main`, and on a PR only when it has the `preview` label.
 - A push to `main` migrates and deploys `qa`, and points `qa.glorecertificate.xyz` at it. A PR deploy never migrates. Both deploys skip while the repository variable `VERCEL_QA_PROJECT_ID` is empty.
 - `promote.yml` (manual, from `main`) is the only workflow that changes the preview. It takes a commit of `main` whose CI push run passed, migrates, deploys, and records the commit as a GitHub deployment of `preview` with the task `promote`. The automatic record of the job holds the latest `main`, not that commit.
 - On a push, `ci.yml` never cancels a run in progress, so a newer push cannot stop a migration.

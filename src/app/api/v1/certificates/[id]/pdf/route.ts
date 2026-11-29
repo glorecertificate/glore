@@ -14,6 +14,7 @@ export const GET = async (request: Request, { params }: { params: Promise<{ id: 
   const { data, error } = await findCertificate(id)
   if (error || !data) return new Response(null, { status: 404 })
   if (data.isRevoked) return new Response(null, { status: 410 })
+  if (!data.isApproved) return new Response(null, { status: 404 })
 
   const disposition = new URL(request.url).searchParams.has('download') ? 'attachment' : 'inline'
   const pdf = await certificatePdf(id)

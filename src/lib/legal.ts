@@ -9,7 +9,7 @@ import { db } from '@/db/client'
 import { queryPendingLegal } from '@/db/mutations/legal'
 import { type LegalDocument, type PendingLegal } from '@/db/queries/legal'
 import { legalDocuments, legalTranslations, legalVersions } from '@/db/schema'
-import { legalTag, userTag } from '@/lib/cache'
+import { SHELL_LIFE, legalTag, userTag } from '@/lib/cache'
 import { LEGAL_DOCUMENTS } from '@/lib/constants'
 import { DEFAULT_LOCALE } from '@/lib/i18n'
 
@@ -57,7 +57,7 @@ const queryCurrentLegal = async (slug: LegalDocument): Promise<CurrentLegal | nu
 const fetchCurrentLegal = async (slug: LegalDocument) => {
   'use cache'
   cacheTag(legalTag(slug))
-  cacheLife('max')
+  cacheLife(SHELL_LIFE)
 
   return await queryCurrentLegal(slug)
 }

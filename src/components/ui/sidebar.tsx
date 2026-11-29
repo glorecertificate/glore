@@ -12,7 +12,7 @@ import { LucideIcon } from '@/components/icons/lucide'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { Input, type InputProps } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
-import { Sheet, SheetContent } from '@/components/ui/sheet'
+import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { useDevice } from '@/hooks/use-device'
 import { useShortcut } from '@/hooks/use-shortcut'
@@ -240,6 +240,7 @@ export const Sidebar = ({
 }) => {
   const { isMobile, isTablet, isDraggingRail, open, setOpen, setOpenMobile, state } = useSidebar()
   const { openMobile } = useSidebarDrawer()
+  const t = useTranslations('Components.Sidebar')
 
   if (collapsible === 'none') {
     return (
@@ -267,6 +268,7 @@ export const Sidebar = ({
             } as React.CSSProperties
           }
         >
+          <SheetTitle className="sr-only">{t('title')}</SheetTitle>
           <div className="flex size-full flex-col">{children}</div>
         </SheetContent>
       </Sheet>

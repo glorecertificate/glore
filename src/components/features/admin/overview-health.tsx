@@ -24,7 +24,7 @@ export const AdminOverviewHealth = ({ health }: { health: ContentHealth | null }
         </CardAction>
       </CardHeader>
       {!health && (
-        <Empty className="cursor-wait border-t border-border-subtle">
+        <Empty className="cursor-wait border-t border-solid border-border-subtle">
           <Spinner aria-hidden size="lg" variant="colored" />
         </Empty>
       )}

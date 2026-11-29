@@ -57,7 +57,7 @@ Route groups, public verification, route gates, API routes, and the proxy lifecy
 
 - Pre-onboarding: `/onboarding`, `/onboarding/error`.
 - `/legal/accept`: the dashboard layout (never the proxy) redirects here until a material terms version is accepted, except when impersonating.
-- Dashboard layout, no extra gate: `/dashboard`, `/about`, `/help`, `/settings`.
+- Dashboard layout, no extra gate: `/dashboard`, `/about`, `/docs`, `/settings`. `/help` redirects to `/docs` (`next.config.ts`).
 - `/notifications`: inbox with status and topic filters.
 - `/courses`.
 - `/courses/[slug]`: overview for members, editor for editors.
@@ -97,6 +97,7 @@ Dashboard layout with an extra gate:
 | ------------------------------- | -------- | ------------------------------------------------------------------------------------------------ |
 | `/api/auth/[...all]`            | GET/POST | Better Auth catch-all; `/api/auth/admin/*` answers 404                                           |
 | `/api/v1/ai/command`            | POST     | AI command (editors, rate limited)                                                               |
+| `/api/v1/ai/translate`          | POST     | AI content translation of structured JSON (editors, rate limited)                                |
 | `/api/v1/join`                  | GET      | Team invitation join endpoint                                                                    |
 | `/api/v1/invitations/[id]`      | GET      | Recipient opens a pending invitation (redirects to token)                                        |
 | `/api/v1/manifest`              | GET      | Dynamic PWA manifest (locale-aware, cached 1h)                                                   |

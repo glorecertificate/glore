@@ -164,7 +164,7 @@ draft -> submitted -> in_review -> approved -> revoked
 ## PDF
 
 - The PDF is generated on approval and stored at `certificates/{handle}.pdf` in R2, public through `documentUrl`.
-- `/api/v1/certificates/<id>/pdf` re-renders on demand for a viewer that `canViewCertificate` allows (holder, organization managers, the reviewer, a tutor of the pool for an unassigned request, platform admins) and is limited to 30 requests a minute per IP (`certificate-pdf:<ip>`, answers 429).
+- `/api/v1/certificates/<id>/pdf` re-renders on demand for a viewer that `canViewCertificate` allows (holder, organization managers, the reviewer, a tutor of the pool for an unassigned request, platform admins) and is limited to 30 requests a minute per IP (`certificate-pdf:<ip>`, answers 429). It renders approved certificates only: any other status answers 404, so personal data never leaves in a draft.
 - `@react-pdf/renderer` renders it from the A4 template (Roboto, navy and green tokens, vector logo, `DD.MM.YYYY` dates).
 - Every certificate keeps the Erasmus+ footer in every language. The labels follow the certificate language.
 - It holds a QR code and short URL pointing to `/verify/<code>`, plus the signatory block.

@@ -166,7 +166,6 @@ export const OrganizationCertificates = ({
         emptyDescription={filtered ? t('emptyFilteredDescription') : t('emptyDescription')}
         emptyTitle={filtered ? t('emptyFilteredTitle') : t('emptyTitle')}
         loading={loading}
-        skeleton
         filters={
           <FilterBar
             active={filtered}

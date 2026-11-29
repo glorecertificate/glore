@@ -9,7 +9,7 @@ Detail moved out of `.agents/specs/ui.md` to keep that spec within its token bud
 - While `loading`, it shows a spinner in place of the header row and the rows, and hides the count. Column widths depend on the rows.
 - Pass `pagination` (page, pageCount, total, onPageChange) for server-paged rows.
 - `pageResetKey` returns a client-paged table to its first page when the value changes, with a render-time state compare. Pass the search and filter values. Never use `key` for this, because `filters` renders inside the table and would remount.
-- `skeleton` with `loading` keeps the real header and shows `pageSize` placeholder rows that follow the column layout, instead of a spinner. Use it for server-paged lists.
+- `loading` keeps the real header and shows a spinner in the body, because the row count is not known before the data. `DataTable` has no placeholder rows.
 - `selectable` adds a checkbox column with select all on the page. Selection spans pages by row id. Control it with `selectedIds` and `onSelectionChange`, or leave it to the table. `rowLabel(row)` names each checkbox and is required with `selectable`.
 - Without `pagination`, the selection is the stored ids that still exist in `rows`. `onSelectionChange` fires only on user actions, never on a prune, so a controlled parent filters its own ids by the rows it holds before it acts; `bulkActions` always receives the pruned ids. With `pagination`, the caller clears the selection when a filter or the query changes, because the table cannot see the other pages.
 - While rows are selected, the toolbar shows the count, `bulkActions(ids)`, and "Clear selection". Escape inside the table clears the selection. Below `sm`, a labeled checkbox above the list selects the page.

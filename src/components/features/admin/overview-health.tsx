@@ -3,8 +3,9 @@ import { useTranslations } from 'next-intl'
 import { type ContentHealth } from '@/actions/dashboard/core'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardAction, CardHeader, CardTitle } from '@/components/ui/card'
+import { Empty } from '@/components/ui/empty'
 import { Link } from '@/components/ui/link'
-import { SkeletonText } from '@/components/ui/skeleton'
+import { Spinner } from '@/components/ui/spinner'
 
 const ROWS = 4
 
@@ -23,9 +24,9 @@ export const AdminOverviewHealth = ({ health }: { health: ContentHealth | null }
         </CardAction>
       </CardHeader>
       {!health && (
-        <div className="border-t border-border-subtle px-5 py-4 text-sm">
-          <SkeletonText>{t('healthClear')}</SkeletonText>
-        </div>
+        <Empty className="cursor-wait border-t border-border-subtle">
+          <Spinner aria-hidden size="lg" variant="colored" />
+        </Empty>
       )}
       {health && rows.length === 0 && (
         <p className="border-t border-border-subtle px-5 py-6 text-sm text-muted-foreground">{t('healthClear')}</p>

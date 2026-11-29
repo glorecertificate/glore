@@ -52,13 +52,6 @@ const getMemberId = (member: CatalogMember) => member.id
 
 const getMemberName = (member: CatalogMember) => member.name
 
-const rowActions = () => (
-  <Button size="icon-sm" type="button" variant="ghost">
-    <span className="sr-only">{'actions'}</span>
-    {'...'}
-  </Button>
-)
-
 const bulkActions = () => (
   <Button size="sm" type="button" variant="outline">
     {'Approve'}
@@ -125,21 +118,6 @@ export const DataCatalog = () => (
           label="loading"
           loading
           rows={[]}
-        />
-      </CatalogRow>
-      <CatalogRow label="loading, skeleton">
-        <DataTable
-          className="w-full"
-          columns={COLUMNS}
-          emptyDescription="emptyDescription"
-          emptyTitle="emptyTitle"
-          getRowId={getMemberId}
-          label="loading skeleton"
-          loading
-          pageSize={4}
-          rowActions={rowActions}
-          rows={[]}
-          skeleton
         />
       </CatalogRow>
       <CatalogRow label="selectable, bulkActions">

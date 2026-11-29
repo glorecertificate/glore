@@ -26,7 +26,6 @@ export const MESSAGE_SCOPES = {
     'CertificateShare',
     'CertificateStatus',
     'CertificateWizard',
-    'Components.Breadcrumb',
     'Components.Chart',
     'Components.CopyButton',
     'Components.CountrySelect',

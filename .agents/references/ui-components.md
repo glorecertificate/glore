@@ -37,9 +37,9 @@ Detail moved out of `.agents/specs/ui.md` to keep that spec within its token bud
 
 ### Page container
 
-- `DashboardPage` renders `Header` and `Main`, and both use the `page` spacing token as the side gutter: 16px, 24px from `sm`, 32px from `lg`.
+- `DashboardPage` renders `DashboardHeader`, which is a `PageBand`, and `Main`. Both use the `page` spacing token as the side gutter: 16px, 24px from `sm`, 32px from `lg`.
 - Use `px-page` or `-mx-page` for a page gutter. Never hard-code one.
-- `Header` puts its children in an inner container as wide as `Main`, so the sidebar trigger and the content share one edge. Its `className` styles that inner container.
+- `PageBand` puts its children in an inner container as wide as `Main` (`MAIN_WIDTHS`), so the sidebar trigger and the content share one edge.
 - `Main` sets the vertical rhythm: content starts 16px below the header (24px from `sm`), and the page ends with 48px (64px from `sm`). A page root sets no outer padding.
 - `width` on `DashboardPage` sets the content column, and a narrower column centers. The band gets the same `width`, so the breadcrumb, title, actions, and content share one edge. A page with a custom `header` passes that `width` to its `DashboardHeader`.
 - When the desktop sidebar collapses to the icon rail, the band hides its sidebar toggle, and the rail's expand button is the only toggle.

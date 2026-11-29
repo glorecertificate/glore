@@ -1,5 +1,7 @@
 # GloRe Certificate app specification
 
+Users, purpose, copy evidence, and the accessibility standard: `.agents/references/product.md`. Account screens and dashboards: `.agents/references/screens/account.md` and `.agents/references/screens/dashboards.md`.
+
 ## Domain context
 
 - GloRe (short for "Global Recognition") certifies the soft skills people gain through volunteering.

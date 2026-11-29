@@ -122,7 +122,7 @@ const CourseCard = ({ className, course, ...props }: React.ComponentProps<'div'>
 | `~/messages/*` | `./messages/*` |
 | `~/scripts/*`  | `./scripts/*`  |
 
-- `src/lib/types.ts` holds `Any`, `AnyRecord`, and `AnyFunction` (the only sanctioned `any` site).
+- `src/lib/types.ts` holds `Any` and `AnyRecord` (the only sanctioned `any` site).
 - It also holds `AuthView`, `CamelCase<S>`, `Icon<T>` and `IconProps<T>`, `IconName` (re-export), `Enum<T>`, `HttpUrl`, and `Theme` and `ResolvedTheme`.
 - It also holds a `usePathname` override that returns `Route`.
 - `src/db/types.ts` holds `TableMap` (snake_case table name to Drizzle table), `TableName`, `TableInsert<T>`, and `TableUpdate<T>` (a `Partial<Insert>`).
@@ -153,7 +153,7 @@ The two layers stay separate because UI shapes diverge from table columns.
 ### Utilities
 
 - Check these before writing a new helper.
-- `src/lib/utils.ts` exports `cn`, `isValidUsername`, `publicFile`, `serializeJsonLd`, `camelize`, `keysOf`, `pluck`, `omit`, `debounce`, `throttle`, and `sleep`.
+- `src/lib/utils.ts` exports `cn`, `isValidUsername`, `fullName`, `publicFile`, `serializeJsonLd`, `hexToRgb`, `camelize`, `keysOf`, `pluck`, `omit`, `debounce`, `tempId`, and `isTempId`.
 - `debounce` defaults to 500ms and has `.cancel()` and `.flush()`.
 - `tempId()` and `isTempId()` serve client-created records.
 - Course-tree primary keys are `integer` identity columns, so `tempId()` returns a negative placeholder. Never use `Date.now()`, which overflows `int4`.
@@ -162,7 +162,7 @@ The two layers stay separate because UI shapes diverge from table columns.
 
 ### Hooks
 
-- `src/hooks/` holds `use-composed-refs`, `use-cookies`, `use-debounce`, `use-device`, `use-form-disabled`, `use-metadata`, `use-mounted`, `use-return-focus`, `use-scroll`, `use-search`, `use-sidebar-resize`, and `use-theme`.
+- `src/hooks/` holds `use-composed-refs`, `use-cookies`, `use-debounce`, `use-device`, `use-form-disabled`, `use-metadata`, `use-mounted`, `use-return-focus`, `use-search`, `use-sidebar-resize`, and `use-theme`.
 - `use-action-error`: returns `(error, fallback)`, which resolves the impersonation lock code to `Common.impersonationLocked` and otherwise the fallback message.
 - `use-country-name`: returns `(code)`, which resolves a country code of any case to its `Intl.Countries` name (`countryName` in `lib/country.ts`) and falls back to the upper-cased code.
 - `use-file-upload`: presigned R2 PUT flow.

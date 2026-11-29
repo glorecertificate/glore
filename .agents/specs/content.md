@@ -1,6 +1,6 @@
 # Courses and translation
 
-Course authoring, the AI writing assistant, content and interface translation, and skill level descriptions. Roles and the other features: `app.md`. Message catalogs and `useTranslations`: `patterns.md`, "Internationalization".
+Course authoring, the AI writing assistant, content and interface translation, and skill level descriptions. Roles and the other features: `app.md`. Message catalogs and `useTranslations`: `patterns.md`, "Internationalization". Team-edited copy design: `.agents/references/translations.md`. Course screens: `.agents/references/screens/courses.md`.
 
 ## Courses
 

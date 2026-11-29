@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.7.9](https://github.com/glorecertificate/glore/compare/v0.7.8...v0.7.9) (2026-11-29)
+
+### Features
+
+- Measure usage with cloudflare web analytics (#283) ([09d680e](https://github.com/glorecertificate/glore/commit/09d680ed7a6524ad9ec889e36d0651b74decdf7d)), references [#283](https://github.com/glorecertificate/glore/issues/283)
+
+### Fixes
+
+- Address the pre-release review findings (#281) ([f8d51ef](https://github.com/glorecertificate/glore/commit/f8d51ef038bdf9e3546fe8ec0f3bbe85410548d4)), references [#281](https://github.com/glorecertificate/glore/issues/281)
+- Drop stale-while-revalidate from the courses shell so the learn page settles on desktop (#278) ([3a62be1](https://github.com/glorecertificate/glore/commit/3a62be1c49d7fe43d68a2da0b96ec5524d764d2f)), references [#278](https://github.com/glorecertificate/glore/issues/278)
+- Show a spinner for tables and lists whose row count is unknown (#279) ([8eaee48](https://github.com/glorecertificate/glore/commit/8eaee48790eb9ed565149ce52ff246675570951e)), references [#279](https://github.com/glorecertificate/glore/issues/279)
+
+### Other
+
+- Remove unused kit code and link orphan references from the specs (#280) ([0f5fa70](https://github.com/glorecertificate/glore/commit/0f5fa7077888e32aade3077a0e8bdeb4667d3ce4)), references [#280](https://github.com/glorecertificate/glore/issues/280)
+- Remove vercel speed insights (#284) ([f4a3b42](https://github.com/glorecertificate/glore/commit/f4a3b420692c022fc467ded8904c722bb91e5823)), references [#284](https://github.com/glorecertificate/glore/issues/284)
+- Track work on the project board and remove the unused labels (#282) ([5c93161](https://github.com/glorecertificate/glore/commit/5c931614f1c49535e20ccb15056843a957953f35)), references [#282](https://github.com/glorecertificate/glore/issues/282)
+
 ## [0.7.8](https://github.com/glorecertificate/glore/compare/v0.7.7...v0.7.8) (2026-11-28)
 
 ### Performance

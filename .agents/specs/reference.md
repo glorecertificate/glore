@@ -92,6 +92,7 @@ export const findUser = async (id: string, { cache = true } = {}) => {
 
 - Tags are the `CacheTag` enum plus per-record helpers (`userTag`, `courseTag`, `progressUserTag`, `legalTag`, `certificates*Tag`, `messagesTag`) in `src/lib/cache.ts`. Read it for the current set and owners.
 - Put `'use cache'` (with `cacheLife('max')` for long-lived data) on the inner fetch function, never on the exported one.
+- A fetch that a prerendered shell reads uses `cacheLife(SHELL_LIFE)` (`src/lib/cache.ts`), never `'max'` or any profile with `revalidate` below `expire`. Such a profile makes the route answer with `stale-while-revalidate`, and Chromium then sends a background revalidation of each repeated tree prefetch that stays pending (`performance.md`, "Prefetch cache headers").
 - Data that every request reads in the root layout (settings, message overrides) uses `'use cache: remote'`. A new Vercel instance then reads it from the shared Runtime Cache, not the database.
 - The exported function takes `{ cache: false }` to bypass, and React `cache()` dedupes per request.
 - In a server action whose caller must see its own write, use `updateTag(tag)`. `updateTag` throws outside server actions.

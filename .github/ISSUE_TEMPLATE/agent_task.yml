@@ -5,7 +5,7 @@ type: Task
 body:
   - type: markdown
     attributes:
-      value: 'Use this for work you intend to hand to a coding agent. Fill every required field so the issue is self-contained: the agent acts on it cold, with no memory of any prior conversation. To start the agent, set the issue Status to Ready, set Effort, and add the `agent` label.'
+      value: 'Use this for work you intend to hand to a coding agent. Fill every required field so the issue is self-contained: the agent acts on it cold, with no memory of any prior conversation. Set Effort, then set the Status to Ready when the issue is complete.'
   - type: dropdown
     id: type
     attributes:

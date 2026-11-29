@@ -14,9 +14,9 @@ Pull request #20, then `main` (preview), then validation, then a manual release,
 
 - A push to `main` migrates and deploys `qa` only. The preview changes only through `promote.yml`, and production only from a `v*` tag.
 - To promote, run the `Promote to preview` workflow, or `gh workflow run promote.yml -f commit=<sha>`. An empty commit means the latest `main`.
-- A PR deploys to the `qa` project only with the `preview` label (`github.md`, "Workflows"). The Neon Vercel integration is disconnected, so each project uses its unscoped Preview `DATABASE_URL`. Never add a branch-scoped `DATABASE_URL`.
+- A PR never deploys (`github.md`, "Workflows"). The Neon Vercel integration is disconnected, so each project uses its unscoped Preview `DATABASE_URL`. Never add a branch-scoped `DATABASE_URL`.
 - The `Default branch` ruleset and its required checks are in `github.md`, "Deploys". Admins can bypass it.
-- A PR deploy never migrates. No test or seed writes to the preview.
+- No test or seed writes to the preview.
 - A `v*` tag runs `release.yml`, which checks that the preview had that commit, then migrates and deploys production with `vercel deploy --target=production`.
 - The production build prerenders against the production database, so `deploy.yml` migrates it before `vercel build` (`migrate: true`).
 - `deploy.yml` builds on the runner from `vercel pull`, which cannot read Secret variables. Every variable the build validates must use the Config type.

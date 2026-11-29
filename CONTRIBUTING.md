@@ -169,7 +169,7 @@ Admins edit the contact email, phone, website, social links, and legal entity at
 
 The app runs on [Vercel](https://vercel.com). Vercel's own Git deployments are off, so each commit deploys once, from GitHub Actions:
 
-- The [CI workflow](https://github.com/glorecertificate/glore/actions/workflows/ci.yml) deploys each push to `main` to `qa`, after the checks and the e2e tests pass. A pull request gets a `qa` deploy only when it has the `preview` label.
+- The [CI workflow](https://github.com/glorecertificate/glore/actions/workflows/ci.yml) deploys each push to `main` to `qa`, after the checks and the e2e tests pass. A pull request never deploys.
 - The [Promote workflow](https://github.com/glorecertificate/glore/actions/workflows/promote.yml) deploys a tested commit of `main` to [preview.glorecertificate.xyz](https://preview.glorecertificate.xyz). It runs only by hand.
 - The [Release workflow](https://github.com/glorecertificate/glore/actions/workflows/release.yml) deploys to production when a `v*` tag is pushed, if that commit was promoted. Production is at the `url` in [`config/metadata.json`](config/metadata.json).
 
@@ -195,4 +195,4 @@ The database stores each uploaded file with its full public URL. When the bucket
 
 The project uses the MCP servers in [`.mcp.json`](.mcp.json) and agent skills for the database, auth, the interface, emails, and more. Run `pnpm run skills` to install the skills for Claude or another compatible agent.
 
-On GitHub, the Claude review check reviews each pull request. To start Claude on a task, mention `@claude` in an issue or pull request comment, or add the `agent` label to an issue.
+On GitHub, the Claude review check reviews each pull request. To start Claude on a task, mention `@claude` in an issue or pull request comment.

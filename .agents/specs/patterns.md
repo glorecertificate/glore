@@ -122,7 +122,7 @@ const CourseCard = ({ className, course, ...props }: React.ComponentProps<'div'>
 | `~/messages/*` | `./messages/*` |
 | `~/scripts/*`  | `./scripts/*`  |
 
-- `src/lib/types.ts` holds `Any`, `AnyRecord`, and `AnyFunction` (the only sanctioned `any` site).
+- `src/lib/types.ts` holds `Any` and `AnyRecord` (the only sanctioned `any` site).
 - It also holds `AuthView`, `CamelCase<S>`, `Icon<T>` and `IconProps<T>`, `IconName` (re-export), `Enum<T>`, `HttpUrl`, and `Theme` and `ResolvedTheme`.
 - It also holds a `usePathname` override that returns `Route`.
 - `src/db/types.ts` holds `TableMap` (snake_case table name to Drizzle table), `TableName`, `TableInsert<T>`, and `TableUpdate<T>` (a `Partial<Insert>`).

@@ -24,6 +24,6 @@ Layout rules shared by the admin pages. Admin behavior and guards: `.agents/spec
 ## Paging and settings
 
 - A client-paged `DataTable` (organizations, team) takes `pageResetKey` built from its filters so paging resets without remounting the filters.
-- The server-paged lists run nuqs updates in `startTransition`, so the current rows stay visible with `aria-busy` and reduced opacity, and the skeleton shows only on first load.
+- The server-paged lists run nuqs updates in `startTransition`, so the current rows stay visible with `aria-busy` and reduced opacity, and the spinner shows only on first load.
 - Settings sections are cards with a sticky save bar that shows the unsaved state.
 - Audit categories use `StatusBadge` with a per-category icon and tone map (`CATEGORY_META`).

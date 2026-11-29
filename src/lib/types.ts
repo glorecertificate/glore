@@ -16,7 +16,6 @@ declare module 'next/navigation' {
 */
 export type Any = any
 export type AnyRecord = Record<string | number | symbol, any>
-export type AnyFunction = (...args: any[]) => any
 export type Enum<T extends string> = T | `${T}`
 export type HttpUrl = `http://${string}` | `https://${string}`
 export type CamelCase<S extends string> = S extends `${infer T}_${infer U}`

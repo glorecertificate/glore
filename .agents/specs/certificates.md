@@ -1,6 +1,6 @@
 # Certificates
 
-Certificate lifecycle, screens, and PDF. Public verification and the public profile: `routes.md`. Roles and the other domain rules: `app.md`.
+Certificate lifecycle, screens, and PDF. Public verification and the public profile: `routes.md`. Roles and the other domain rules: `app.md`. Screen anatomy: `.agents/references/screens/certificates.md`.
 
 ## Lifecycle
 

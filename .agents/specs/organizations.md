@@ -1,6 +1,6 @@
 # Organizations
 
-Organization domain rules: invitations, members, ownership, settings, insights, and applications. Product context: `app.md`.
+Organization domain rules: invitations, members, ownership, settings, insights, and applications. Product context: `app.md`. Screen anatomy: `.agents/references/screens/organization-admin.md`.
 
 ## Invitations and invite links
 

@@ -1,5 +1,5 @@
 import { CAMEL_CASE_REGEX, EMAIL_REGEX, USERNAME_REGEX } from '@/lib/constants'
-import { type Any, type AnyFunction, type AnyRecord, type CamelCase, type Rgb } from '@/lib/types'
+import { type AnyRecord, type CamelCase, type Rgb } from '@/lib/types'
 
 /*
   App
@@ -87,29 +87,6 @@ export const debounce = <T extends unknown[]>(callback: (...args: T) => void, de
     callback(...args)
   }
   return debounced
-}
-
-export const throttle = <F extends AnyFunction>(callback: F, limit: number): F => {
-  let throttling: boolean
-  let timeout: ReturnType<typeof setTimeout>
-  let timestamp: number
-  return function throttled(this: Any, ...args: Any[]) {
-    if (!throttling) {
-      callback.apply(this, args)
-      timestamp = Date.now()
-      throttling = true
-      return
-    }
-    clearTimeout(timeout)
-    timeout = setTimeout(
-      () => {
-        if (Date.now() - timestamp < limit) return
-        callback.apply(this, args)
-        timestamp = Date.now()
-      },
-      limit - (Date.now() - timestamp)
-    )
-  } as F
 }
 
 /*

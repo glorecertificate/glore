@@ -1,100 +1,10 @@
 'use client'
 
-import { createContext, useEffect, useEffectEvent, useRef } from 'react'
-
-import { type CreateTypes, type GlobalOptions, type Options, Shape } from 'canvas-confetti'
+import { type GlobalOptions, type Options } from 'canvas-confetti'
 
 import { Button, type ButtonProps } from '@/components/ui/button'
 
-const DEFAULT_SHAPES: Shape[] = ['square', 'circle']
-
-const ConfettiContext = createContext<{ fire: (options?: Options) => void } | null>(null)
-
 const loadConfetti = async () => (await import('canvas-confetti')).default
-
-export const Confetti = ({
-  angle = 90,
-  children,
-  colors,
-  decay = 0.9,
-  disableForReducedMotion,
-  drift = 0,
-  flat,
-  gravity = 1,
-  manual = false,
-  origin,
-  particleCount = 50,
-  ref,
-  resize,
-  scalar = 1,
-  shapes = DEFAULT_SHAPES,
-  spread = 45,
-  startVelocity = 45,
-  ticks = 200,
-  useWorker,
-  zIndex = 100,
-  ...props
-}: React.ComponentProps<'canvas'> &
-  GlobalOptions &
-  Options & {
-    manual?: boolean
-  }) => {
-  const instanceRef = useRef<CreateTypes | null>(null)
-
-  const globalOptions = { disableForReducedMotion, resize: true, useWorker }
-  const options = {
-    angle,
-    colors,
-    decay,
-    disableForReducedMotion,
-    drift,
-    flat,
-    gravity,
-    origin,
-    particleCount,
-    scalar,
-    shapes,
-    spread,
-    startVelocity,
-    ticks,
-    zIndex,
-  }
-
-  const canvasRef = (node: HTMLCanvasElement | null) => {
-    if (node !== null) {
-      if (!instanceRef.current) {
-        void (async () => {
-          const canvasConfetti = await loadConfetti()
-          instanceRef.current = canvasConfetti.create(node, globalOptions)
-        })()
-      }
-      return
-    }
-
-    if (instanceRef.current) {
-      instanceRef.current.reset()
-      instanceRef.current = null
-    }
-  }
-
-  const fire = useEffectEvent(async (opts?: Options) => {
-    await instanceRef.current?.({ ...options, ...opts })
-  })
-
-  useEffect(() => {
-    if (!manual) {
-      void fire()
-    }
-  }, [manual])
-
-  return (
-    // eslint-disable-next-line react-compiler/rules-of-hooks
-    <ConfettiContext.Provider value={{ fire }}>
-      <canvas ref={canvasRef} {...props} />
-      {children}
-    </ConfettiContext.Provider>
-  )
-}
 
 export const ConfettiButton = ({
   effect = 'confetti',

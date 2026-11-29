@@ -120,7 +120,7 @@ export const AdminOverview = ({
 const PLACEHOLDER_PIPELINE = Object.fromEntries(PIPELINE_STATUSES.map(status => [status, 0])) as Pipeline
 
 const PLACEHOLDER_OVERVIEW: AdminOverviewData = {
-  certificates: { drafts: 0, pipeline: PLACEHOLDER_PIPELINE, total: 1 },
+  certificates: { drafts: 0, pipeline: PLACEHOLDER_PIPELINE, total: 10 },
   decisions: { oldestApplication: { createdAt: '2026-01-01 00:00:00', id: 0 }, teamInvitations: 1 },
   generatedAt: '',
   monthly: [],

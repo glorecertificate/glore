@@ -20,7 +20,6 @@ import {
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from '@/components/ui/empty'
 import { FilterRailChips, FilterRailPanel, type FilterRailProps, FilterRailToolbar } from '@/components/ui/filter-rail'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Skeleton } from '@/components/ui/skeleton'
 import { Spinner } from '@/components/ui/spinner'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { useReveal } from '@/hooks/use-reveal'
@@ -63,8 +62,6 @@ export interface DataTablePagination {
   total: number
 }
 
-const SKELETON_WIDTHS = ['w-3/4', 'w-1/2', 'w-2/3', 'w-1/3'] as const
-
 export type DataTableRowId = string | number
 
 export const DataTable = <T,>({
@@ -89,7 +86,6 @@ export const DataTable = <T,>({
   rows,
   selectable = false,
   selectedIds,
-  skeleton = false,
   toolbar,
   ...props
 }: Omit<React.ComponentProps<'div'>, 'children'> & {
@@ -112,7 +108,6 @@ export const DataTable = <T,>({
   rows: T[]
   toolbar?: React.ReactNode
   selectedIds?: DataTableRowId[]
-  skeleton?: boolean
 } & ({ rowLabel: (row: T) => string; selectable: true } | { rowLabel?: (row: T) => string; selectable?: false })) => {
   const t = useTranslations('Components.DataTable')
   const locale = useLocale()
@@ -138,7 +133,6 @@ export const DataTable = <T,>({
   const columnCount = columns.length + (rowActions ? 1 : 0) + (selectable ? 1 : 0)
   const corner = Boolean(rowActions) && rowActionsPlacement === 'corner'
   const actionsClassName = corner ? cn(MOBILE_ACTIONS_CORNER, selectable && 'max-sm:right-11') : MOBILE_ACTIONS
-  const showSkeleton = loading && skeleton
   const storedSelection = selectedIds ?? ownSelection
   const knownIds = pagination ? null : new Set(rows.map(getRowId))
   const selection = knownIds ? storedSelection.filter(id => knownIds.has(id)) : storedSelection
@@ -238,7 +232,7 @@ export const DataTable = <T,>({
               )}
             >
               {refreshing && <Spinner size="sm" />}
-              {!loading && t('count', { count: total })}
+              {loading ? <span className="invisible">{t('count', { count: 0 })}</span> : t('count', { count: total })}
             </span>
           )}
           {toolbar}
@@ -282,7 +276,7 @@ export const DataTable = <T,>({
         {rail && <FilterRailChips groups={rail.groups} />}
         <div className="overflow-hidden rounded-lg border">
           <Table aria-label={label} className={MOBILE_TABLE}>
-            {(!loading || showSkeleton) && (
+            {!loading && (
               <TableHeader className={MOBILE_HEAD}>
                 <TableRow>
                   {selectable && (
@@ -340,40 +334,7 @@ export const DataTable = <T,>({
               </TableHeader>
             )}
             <TableBody className={cn(MOBILE_BODY, reveal && 'animate-reveal')}>
-              {showSkeleton ? (
-                Array.from({ length: limit }, (_, index) => (
-                  <TableRow aria-hidden className={MOBILE_ROW} key={index}>
-                    {selectable && (
-                      <TableCell className={MOBILE_SELECT}>
-                        <Skeleton className="size-4" />
-                      </TableCell>
-                    )}
-                    {columns.map((item, position) => (
-                      <TableCell
-                        className={cn(
-                          MOBILE_CELL,
-                          position === 0 &&
-                            cn(
-                              MOBILE_LEAD,
-                              selectable && 'max-sm:pr-8',
-                              corner && (selectable ? 'max-sm:pr-20' : 'max-sm:pr-11')
-                            ),
-                          item.className
-                        )}
-                        data-label={item.header}
-                        key={item.id}
-                      >
-                        <Skeleton className={cn('h-5', SKELETON_WIDTHS[(index + position) % SKELETON_WIDTHS.length])} />
-                      </TableCell>
-                    ))}
-                    {rowActions && (
-                      <TableCell className={cn(MOBILE_CELL, actionsClassName)}>
-                        <Skeleton className="ml-auto h-5 w-8 max-sm:ml-0" />
-                      </TableCell>
-                    )}
-                  </TableRow>
-                ))
-              ) : loading ? (
+              {loading ? (
                 <TableRow className="max-sm:block">
                   <TableCell className="max-sm:block" colSpan={columnCount}>
                     <Empty className="cursor-wait">

@@ -27,6 +27,5 @@ export const TableSkeleton = ({
     loading
     rowActions={noCell}
     rows={[]}
-    skeleton
   />
 )

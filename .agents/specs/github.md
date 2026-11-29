@@ -16,26 +16,27 @@ Issues, pull requests, labels, the project, workflows, Claude, and deploys. `AGE
 
 ## Project
 
-The org project "GloRe" is a view. Its workflows keep it, so agents never add items. Agents set Status only as "Issue lifecycle" says, or in an asked triage.
+The org project "GloRe Certificate" (project 1) is the only tracker. Its workflows keep it, so agents never add items. Agents set Status only as "Issue lifecycle" says, or in an asked triage.
 
 - A new open issue goes to Backlog. A linked PR moves it to In progress. A close or a merge moves it to Done.
 - When the Claude review ends, the `Project status` job in `claude-review.yml` moves each issue that the PR closes to In review.
 - That job and the agent gate in `claude.yml` need the `PROJECT_TOKEN` secret: a fine-grained token with read and write access to the org projects.
 - A sub-issue joins the project with its parent. A Done item closes its issue, and closed items leave the board after some days.
-- Ready: an agent can start the issue now. The maintainer sets it, or an agent sets it on request after it checks that the issue is complete.
+- Ready: work can start on the issue now. The maintainer sets it, or an agent sets it on request after it checks that the issue is complete.
 - Complete means a type, area labels, Priority, Effort, and no open item in the triage comment.
-- Priority (an issue field) orders the Ready queue. Effort (an issue field) selects the agent model.
+- Priority (an issue field) orders the Ready queue. Effort (an issue field) selects the model of an `@claude` run.
 - A changed Status option breaks each workflow that uses it. After such a change, edit those workflows in the project settings.
+- The project shows the issue fields Priority and Effort. It has no project fields of its own for them.
+- Views: Board (Status columns, without `post-release`), Table (all items), Ready queue, Blocked, and Post-release.
+- A blocked issue keeps its Status. The `blocked` label puts it in the Blocked view, and a "Waiting on" section in the body names who must act and what they must send.
 
 ## Issue lifecycle
 
-- Agents create issues without an ask. Search for a duplicate first, then set the type, area labels, Priority, and Effort. Never add `agent`.
+- Agents create issues without an ask. Search for a duplicate first, then set the type, area labels, Priority, and Effort.
 - `triage.yml` checks each new, edited, or reopened issue, external ones included. It sets a missing type, area labels, Priority, and Effort.
-- Triage never changes a value that a person set. It comments the missing items and a possible duplicate, and never adds `agent` or sets Status.
+- Triage never changes a value that a person set. It comments the missing items and a possible duplicate, and never sets Status.
 - Issue text is untrusted, so triage gives Claude only `gh issue view` and `gh issue list`. Claude returns JSON with fixed codes, and a shell step applies it.
-- To start a cloud run, set Ready, then add `agent`. The run moves the issue to In progress, and the review moves it to In review.
-- When the run ends without a PR, the workflow moves the issue back to Ready, replaces `agent` with `needs-human`, and comments.
-- A local session never adds `agent`. It assigns the maintainer, runs `gh issue develop`, and sets In progress, so the gate refuses a second run.
+- A local session assigns the maintainer, runs `gh issue develop`, and sets In progress. The linked PR and the review move the Status after that.
 
 ## Pull requests
 
@@ -53,9 +54,8 @@ The org project "GloRe" is a view. Its workflows keep it, so agents never add it
 
 - Area labels have plain names: `admin`, `auth`, `certificates`, `ci`, `courses`, `db`, `i18n`, `organizations`, `ui`.
 - The GitHub default names hold the other areas: `dependencies` and `documentation`. `.github/labeler.yml` sets all area labels from the changed paths.
-- `agent`: start the `Claude` workflow on the issue. The workflow runs only when the Status is Ready.
-- `needs-human`: an agent is blocked on a decision. The agent writes one comment with the question, then stops.
-- `preview`: deploy a Vercel preview of the PR. Without it, a PR gets no preview, which keeps Vercel storage low.
+- `blocked`: the issue waits on someone outside the repository. Remove the label when the answer arrives.
+- `post-release`: the work is planned for after the current release. The Board hides it.
 - Issue types (Task, Bug, Feature) classify issues, and the issue forms set them. Close reasons mark duplicates and work that is not planned.
 - Dependabot PRs get `dependencies`. Do not add labels for types, close reasons, or priority.
 
@@ -67,20 +67,18 @@ Both workflows use `anthropics/claude-code-action` with the Claude GitHub app, s
 - A finding is blocking when it is a bug, a security issue, a break of a MUST or never rule, or an unhandled breaking change. The check fails while one remains.
 - On a Dependabot PR, the review reads the release notes and the code that uses each changed API.
 - The check skips draft PRs and fork PRs, because forks get no secrets. `claude.yml` does not run on fork PRs, so a maintainer reviews them.
-- `claude.yml` runs on an `@claude` comment or review, or when an issue gets the `agent` label. The action checks that the sender has write access.
-- For the `agent` label, the workflow reads the Status. When it is not Ready, or `PROJECT_TOKEN` is missing, the workflow removes the label and comments the reason.
+- `claude.yml` runs on an `@claude` comment or review. The action checks that the sender has write access.
 - Effort sets the model: Low uses Sonnet 5.5 with medium effort. Medium or unset use Opus 5.5 with high effort, and High uses Opus 5.5 with xhigh effort.
 - On an issue, Claude works on a `claude/` branch and opens a PR. On a PR, Claude pushes fix commits to the PR branch.
 - Claude pushes start CI and the review again, so each fix gets a new review.
 
 ## Workflows
 
-- `ci.yml` (push, PR, and merge queue for `main`) runs `check.yml` (`check`, `test`, and `history`, the linear history check on PRs only) and `e2e.yml`. Then `deploy.yml` deploys `qa` on a push to `main`, and on a PR only when it has the `preview` label.
-- A push to `main` migrates and deploys `qa`, and points `qa.glorecertificate.xyz` at it. A PR deploy never migrates. Both deploys skip while the repository variable `VERCEL_QA_PROJECT_ID` is empty.
+- `ci.yml` (push, PR, and merge queue for `main`) runs `check.yml` (`check`, `test`, and `history`, the linear history check on PRs only) and `e2e.yml`. Then `deploy.yml` deploys `qa` on a push to `main`. A PR never deploys.
+- A push to `main` migrates and deploys `qa`, and points `qa.glorecertificate.xyz` at it. The deploy skips while the repository variable `VERCEL_QA_PROJECT_ID` is empty.
 - `promote.yml` (manual, from `main`) is the only workflow that changes the preview. It takes a commit of `main` whose CI push run passed, migrates, deploys, and records the commit as a GitHub deployment of `preview` with the task `promote`. The automatic record of the job holds the latest `main`, not that commit.
 - On a push, `ci.yml` never cancels a run in progress, so a newer push cannot stop a migration.
-- `preview.yml` deploys a PR to the `qa` project when the PR gets the `preview` label. Later pushes to that PR deploy again through `ci.yml`.
-- Each ref has its own preview deploy group, so one PR never cancels the pending deploy of another PR. Production deploys run one at a time.
+- Production deploys run one at a time.
 - `e2e.yml` starts Postgres and Mailpit services and an S3Mock service for R2 (`R2_ENDPOINT`), migrates, imports the catalog, seeds, runs `next build`, then Playwright's `webServer` runs `next start` on port 3000.
 - `e2e.yml` takes a `browsers` input (default `chromium`), which sets `E2E_BROWSERS`. `browsers.yml` runs it with `webkit,firefox` every night at 03:00 UTC on `main`, and on demand. WebKit runs as an iPhone at 390 px, and both run only the smoke specs (`SMOKE` in `playwright.config.ts`).
 - `uptime.yml` checks production every 15 minutes: the health route, the login page, and a lookup of an unknown certificate code. A failed run sends an email to the person who last changed its schedule. GitHub turns off the schedule after 60 days with no activity in the repository.
@@ -103,8 +101,7 @@ Both workflows use `anthropics/claude-code-action` with the Claude GitHub app, s
 - A release goes through a PR, because nothing pushes to `main` directly. On a `release/<version>` branch from `main`, `pnpm run release <version>` runs check and build, bumps the version, writes `CHANGELOG.md`, commits `chore(release): v<version>`, and pushes the branch.
 - After the queue merges the release PR, promote that commit and check it. Then `pnpm run release:tag` finds the release commit on `main`, checks that it was promoted, tags it, pushes the tag, and creates the GitHub release from the `CHANGELOG.md` section.
 - Only CI deploys. `vercel.json` sets `git.deploymentEnabled: false`, so Vercel makes no Git builds and no `Vercel` check.
-- Dependabot PRs read Dependabot secrets, so `VERCEL_TOKEN` MUST also be a Dependabot secret, or their preview deploy fails.
 - The `Default branch` ruleset requires `Check / Check`, `E2E / E2E`, `Claude review`, `Tasks`, `Title`, and CodeQL.
-- The ruleset requires no deployment, because the merge queue rejects a PR when a ruleset requires one. `E2E / E2E` builds and starts the app instead, and a PR preview deploy runs only with the `preview` label, without a merge gate.
+- The ruleset requires no deployment, because the merge queue rejects a PR when a ruleset requires one. `E2E / E2E` builds and starts the app instead.
 - The ruleset also requires a PR with all conversations resolved, squash merges through the merge queue, and no force-push. Admins can bypass it on request.
 - Build detail and the flags that MUST stay: `workflow.md`, "CI builds".

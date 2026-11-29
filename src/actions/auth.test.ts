@@ -56,8 +56,10 @@ describe.skipIf(!isLocalDatabase)('password and session security', () => {
     ).map(row => row.id)
 
   const flush = async () => {
-    const tasks = deferred.splice(0)
-    await Promise.all(tasks.map(task => task()))
+    while (deferred.length > 0) {
+      const tasks = deferred.splice(0)
+      await Promise.all(tasks.map(task => task()))
+    }
   }
 
   beforeAll(async () => {
@@ -128,7 +130,7 @@ describe.skipIf(!isLocalDatabase)('password and session security', () => {
 
   it('sends the recovery mail after the response so known and unknown users answer alike', async () => {
     const requested = await actions.resetPassword(fixture.emails.resetter)
-    expect(requested.error).toBeNull()
+    expect(requested).toEqual({ data: {}, error: null })
     expect(sent).toHaveLength(0)
 
     await flush()

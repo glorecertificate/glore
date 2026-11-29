@@ -6,7 +6,7 @@ import { type Route } from 'next'
 import { updateTag } from 'next/cache'
 import { headers } from 'next/headers'
 import { redirect, unstable_rethrow } from 'next/navigation'
-import { connection } from 'next/server'
+import { after, connection } from 'next/server'
 import { cache } from 'react'
 
 import { APIError } from 'better-auth/api'
@@ -133,12 +133,14 @@ export const resetPassword = async (username: string) => {
   const email = await findLoginEmail(username)
   if (!email) return { data: {}, error: null }
 
-  try {
-    await auth.api.requestPasswordReset({ body: { email, redirectTo: `${process.env.APP_URL}${AUTH_ROOT}` } })
-    return { data: {}, error: null }
-  } catch {
-    return { data: null, error: { code: 'AUTH_ERROR', message: 'Failed to send reset email' } }
-  }
+  after(async () => {
+    try {
+      await auth.api.requestPasswordReset({ body: { email, redirectTo: `${process.env.APP_URL}${AUTH_ROOT}` } })
+    } catch (error) {
+      console.error('[auth] failed to request a password reset', error instanceof Error ? error.message : error)
+    }
+  })
+  return { data: {}, error: null }
 }
 
 export const updatePassword = async (token: string, password: string) => {

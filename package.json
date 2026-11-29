@@ -116,7 +116,6 @@
     "@react-pdf/renderer": "^4.9.0",
     "@tanstack/react-virtual": "^3.14.26",
     "@udecode/cn": "^52.3.4",
-    "@vercel/speed-insights": "^2.1.0",
     "ai": "7.0.173",
     "babel-plugin-react-compiler": "^1.0.0",
     "better-auth": "^1.7.25",

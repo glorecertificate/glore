@@ -4,7 +4,6 @@ import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google'
 import Script from 'next/script'
 import { Suspense } from 'react'
 
-import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { getMessages, getTranslations } from 'next-intl/server'
 
@@ -90,7 +89,13 @@ const AppLayoutContent = async ({ children }: LayoutProps<'/'>) => {
         </SearchParamsProvider>
         {process.env.NODE_ENV === 'production' && (
           <>
-            <Analytics />
+            {process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN && (
+              <Script
+                data-cf-beacon={JSON.stringify({ token: process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN })}
+                src="https://static.cloudflareinsights.com/beacon.min.js"
+                strategy="afterInteractive"
+              />
+            )}
             <SpeedInsights />
           </>
         )}

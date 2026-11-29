@@ -134,6 +134,7 @@ export const findUser = async (id: string, { cache = true } = {}) => {
 - `MAIL_TRANSPORT` replaces SMTP in dev. In production only `mailpit` counts, and only when `APP_URL` is `localhost`, `127.0.0.1`, or `*.localhost`, so the mail specs run against a local `next start`.
 - Values: `mailpit` delivers to the `pnpm run mail:up` inbox (`localhost:1025`), `log` only logs `[mail] <template> to <recipient>: <subject>`. `smtp` is the default and sends through Nodemailer.
 - `VERCEL_ENV` is set by Vercel. `next.config.ts` builds `/dev/ui` only when it is `preview` (and on the dev server), so production and CI builds exclude the route and its chunks.
+- `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` is the Cloudflare Web Analytics site token of one environment: production, preview, or qa. Each environment has its own site. The root layout loads the beacon only in production builds that have the token, so dev and CI send nothing. The CSP allows `https://static.cloudflareinsights.com`.
 - `TEST_EMAIL` is read only by scripts (`db:seed:demo`), so it stays out of the schema.
 
 ### Validation and files

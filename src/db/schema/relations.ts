@@ -3,7 +3,13 @@ import { relations } from 'drizzle-orm'
 import { accounts } from './accounts'
 import { activityEvents } from './activity-events'
 import { assessments, evaluations, questionOptions, questions } from './assessments'
-import { certificateReviews, certificateSkills, certificates, organizationRatings } from './certificates'
+import {
+  certificateCorrections,
+  certificateReviews,
+  certificateSkills,
+  certificates,
+  organizationRatings,
+} from './certificates'
 import { contributions, courseRatings, courses, lessons } from './courses'
 import { docArticles, docCategories } from './docs'
 import { notifications } from './notifications'
@@ -258,6 +264,7 @@ export const certificatesRelations = relations(certificates, ({ one, many }) => 
   }),
   skills: many(certificateSkills),
   reviews: many(certificateReviews),
+  corrections: many(certificateCorrections),
   rating: one(organizationRatings, {
     fields: [certificates.id],
     references: [organizationRatings.certificateId],
@@ -267,6 +274,11 @@ export const certificatesRelations = relations(certificates, ({ one, many }) => 
 export const certificateReviewsRelations = relations(certificateReviews, ({ one }) => ({
   certificate: one(certificates, { fields: [certificateReviews.certificateId], references: [certificates.id] }),
   reviewer: one(users, { fields: [certificateReviews.reviewerId], references: [users.id] }),
+}))
+
+export const certificateCorrectionsRelations = relations(certificateCorrections, ({ one }) => ({
+  certificate: one(certificates, { fields: [certificateCorrections.certificateId], references: [certificates.id] }),
+  correctedBy: one(users, { fields: [certificateCorrections.correctedById], references: [users.id] }),
 }))
 
 export const organizationRatingsRelations = relations(organizationRatings, ({ one }) => ({

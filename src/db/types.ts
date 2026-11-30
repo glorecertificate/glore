@@ -15,6 +15,7 @@ import {
   type accounts,
   type activityEvents,
   type assessments,
+  type certificateCorrections,
   type certificateReviews,
   type certificateSkills,
   type certificates,
@@ -55,6 +56,7 @@ interface TableMap {
   activity_events: typeof activityEvents
   assessments: typeof assessments
   certificates: typeof certificates
+  certificate_corrections: typeof certificateCorrections
   certificate_reviews: typeof certificateReviews
   certificate_skills: typeof certificateSkills
   content_translations: typeof contentTranslations

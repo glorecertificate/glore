@@ -1920,7 +1920,8 @@
       "rejected": "{actor} rechazó la solicitud",
       "withdrawn": "Retirado por la persona voluntaria",
       "approved": "Aprobado por {actor}",
-      "revoked": "Revocado por {actor}"
+      "revoked": "Revocado por {actor}",
+      "corrected": "Corregido por {actor}"
     },
     "makeFeatured": "Destacar en el perfil público",
     "featured": "Este es ahora tu certificado destacado, el que muestra tu perfil público.",
@@ -2029,6 +2030,7 @@
     "publicNotFoundMessage": "Este perfil no existe o no es público.",
     "publicVerified": "Certificado verificado",
     "publicIssuedBy": "Emitido por GloRe Certificate",
+    "publicCorrectedOn": "Corregido el {date}",
     "publicScanToVerify": "Escanea para verificar",
     "publicJoinTitle": "Obtén tu propio certificado",
     "publicJoinDescription": "Únete a GloRe Network, completa los cursos de habilidades y recibe un certificado que cualquiera puede verificar.",
@@ -2215,11 +2217,14 @@
     "code": "Código del certificado",
     "copyCode": "Copiar código de verificación",
     "issued": "Fecha de emisión",
+    "version": "Versión",
+    "versionValue": "{version}, corregida el {date}",
     "signatory": "Firmado por",
     "qrLabel": "Código QR de esta página de verificación",
     "credentialName": "Certificado GloRe de {name}",
     "ogDescription": "Certificado de {name} por su voluntariado en {org}. Comprueba el certificado en GloRe.",
     "validDetail": "Emitido el {date} y verificado por GloRe",
+    "correctedDetail": "Corregido el {date}. El código no cambia.",
     "volunteerAt": "Voluntario en {organization}",
     "lookupAgain": "Comprobar otro código"
   },
@@ -2332,7 +2337,9 @@
     "headingHighlight": "habilidades blandas",
     "headingAfter": " han sido demostradas por la persona voluntaria:",
     "level": "nivel:",
-    "verify": "Verifica este certificado"
+    "verify": "Verifica este certificado",
+    "version": "Versión",
+    "correctedOn": "corregida el"
   },
   "Organization": {
     "title": "Organización",
@@ -2544,6 +2551,7 @@
     "activity_certificate_approved": "{tutor} aprobó el certificado de {target}",
     "activity_certificate_rejected": "{actor} rechazó la solicitud de {target}",
     "activity_certificate_revoked": "{actor} revocó el certificado de {target}",
+    "activity_certificate_corrected": "{actor} corrigió el certificado de {target}",
     "activity_certificate_withdrawn": "{target} retiró una solicitud de certificado",
     "activity_certificate_review_reminder": "Recordatorio enviado a {tutor} sobre la solicitud de {target}",
     "activity_certificate_review_escalated": "La revisión de la solicitud de {target} va con retraso",
@@ -3234,6 +3242,7 @@
         "account_reinstated": "{actor} levantó la suspensión de <link>{target}</link>",
         "account_suspended": "{actor} suspendió a <link>{target}</link>",
         "certificate_revoked": "{actor} revocó el certificado <link>{target}</link>",
+        "certificate_corrected": "{actor} corrigió el certificado <link>{target}</link>",
         "impersonation_started": "{actor} empezó a ver la plataforma como <link>{target}</link>",
         "impersonation_stopped": "{actor} dejó de ver la plataforma como <link>{target}</link>",
         "messages_published": "{actor} publicó <link>{target}</link>",
@@ -3552,12 +3561,16 @@
     "certificate/decision": {
       "subject_rejected": "Tu solicitud de certificado no ha sido aprobada",
       "subject_revoked": "Tu certificado ha sido revocado",
+      "subject_corrected": "Se corrigió tu certificado",
       "preview_rejected": "Tu tutor no ha aprobado tu solicitud de certificado de GloRe.",
       "preview_revoked": "Tu certificado de GloRe ha sido revocado.",
+      "preview_corrected": "Se corrigió tu certificado GloRe.",
       "intro_rejected": "Tu tutor no ha aprobado tu solicitud de certificado.",
       "intro_revoked": "Tu certificado ha sido revocado.",
+      "intro_corrected": "Se corrigió tu certificado.",
       "details_rejected": "El motivo está abajo. Cuando lo hayas resuelto, puedes enviar una nueva solicitud.",
       "details_revoked": "Sigue en tu lista de certificados marcado como revocado, y su página de verificación ahora muestra la revocación.",
+      "details_corrected": "Su código y su enlace de verificación no cambian. La página de verificación y el PDF ya muestran los datos corregidos.",
       "reasonLabel": "Motivo",
       "button": "Ver los detalles",
       "footer": "Recibes este correo porque has solicitado un certificado en GloRe."
@@ -4160,6 +4173,10 @@
       "certificate_revoked": {
         "title": "Se revocó un certificado",
         "body": "Ábrelo para leer el motivo."
+      },
+      "certificate_corrected": {
+        "title": "Se corrigió un certificado",
+        "body": "Ábrelo para ver la nueva versión."
       },
       "certificate_withdrawn": {
         "title": "Se retiró una solicitud de certificado",

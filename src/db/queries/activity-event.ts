@@ -31,6 +31,7 @@ interface EventPayloads {
   'certificate.rejected': CertificateRef & { reason: string }
   'certificate.revoked': Omit<CertificateRef, 'holderId'> & { holderId: string | null; reason: string }
   'certificate.withdrawn': CertificateRef & { tutorId: string | null }
+  'certificate.corrected': CertificateRef & { reason: string; version: number }
   'certificate.review_reminder': CertificateRef & { days: number; tutorId: string }
   'certificate.review_escalated': CertificateRef & { days: number; tutorId: string | null }
   'learning.eligible': { userId: string }

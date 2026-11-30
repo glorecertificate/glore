@@ -75,6 +75,7 @@ import {
   VOLUNTEERING_LEFT,
   WHITE,
   baselineTop,
+  correctionLine,
   dateTop,
   footerShift,
   formatDate,
@@ -278,6 +279,7 @@ export const CertificatePage = ({
   const partnerSize = partnerFontSize(organization.name, partnerSpan)
   const footer = footerShift(Boolean(organization.signatureUrl))
   const verification = useCertificateVerification(input.issuedAt ? input.code : null)
+  const correction = correctionLine(labels, input.correction)
 
   return (
     <figure
@@ -515,6 +517,18 @@ export const CertificatePage = ({
             >
               {verification.url}
             </p>
+            {correction && (
+              <p
+                style={{
+                  fontSize: unit(VERIFY_LABEL_SIZE),
+                  lineHeight: ROBOTO_LINE_HEIGHT,
+                  margin: 0,
+                  marginTop: unit(2),
+                }}
+              >
+                {correction}
+              </p>
+            )}
           </div>
         )}
 

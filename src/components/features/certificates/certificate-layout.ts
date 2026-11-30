@@ -11,6 +11,11 @@ export interface CertificatePdfSkill {
   steps: number
 }
 
+export interface CertificateCorrection {
+  correctedAt: string
+  version: number
+}
+
 export interface CertificatePdfData {
   activity: {
     duration: number | null
@@ -20,6 +25,7 @@ export interface CertificatePdfData {
     tasks: string[]
   }
   code: string | null
+  correction?: CertificateCorrection | null
   holder: {
     birthPlace: string | null
     birthday: string | null
@@ -42,6 +48,7 @@ export interface CertificatePdfData {
 
 export interface CertificatePdfLabels {
   at: string
+  correctedOn: string
   date: string
   dateOfBirth: string
   from: string
@@ -60,6 +67,7 @@ export interface CertificatePdfLabels {
   title: string
   to: string
   verify: string
+  version: string
   volunteering: string
 }
 
@@ -360,6 +368,14 @@ export const formatDate = (value: string | null) => {
   return `${day}.${month}.${year}`
 }
 
+export const correctionLine = (
+  labels: Pick<CertificatePdfLabels, 'correctedOn' | 'version'>,
+  correction: CertificateCorrection | null | undefined
+) => {
+  if (!(correction && labels.version && labels.correctedOn)) return null
+  return `${labels.version} ${correction.version} · ${labels.correctedOn} ${formatDate(correction.correctedAt)}`
+}
+
 export const nameSize = (value: string) => Math.min(36, Math.floor(400 / Math.max(value.length, 1)))
 
 export const skillNameSize = (value: string) => Math.min(11, Math.floor(3300 / Math.max(value.length, 1)) / 10)
@@ -431,6 +447,7 @@ export const skillDots = (skill: Pick<CertificatePdfSkill, 'level' | 'steps'>) =
 
 export const PDF_LABEL_KEYS = [
   'at',
+  'correctedOn',
   'date',
   'dateOfBirth',
   'from',
@@ -448,6 +465,7 @@ export const PDF_LABEL_KEYS = [
   'title',
   'to',
   'verify',
+  'version',
   'volunteering',
 ] as const
 

@@ -125,6 +125,25 @@ export const requireManagedCertificate = async (authUser: { id: string; role?: s
   return cert
 }
 
+interface Corrector {
+  id: string
+  role?: string | null
+}
+
+interface CorrectableCertificate {
+  organizationId: number
+  reviewerId: string | null
+  userId: string
+}
+
+export const canCorrectCertificate = async (authUser: Corrector, certificate: CorrectableCertificate) => {
+  if (authUser.role === 'admin') return true
+  if (certificate.userId === authUser.id) return false
+  const role = await membershipRole(authUser.id, certificate.organizationId)
+  if (role === 'admin' || role === 'representative') return true
+  return role === 'tutor' && certificate.reviewerId === authUser.id
+}
+
 const assertTutorRole = (role: string | null) => {
   if (role === null) throw new CertificateError('NOT_FOUND', 'Certificate not found')
   if (role !== 'tutor') throw new CertificateError('FORBIDDEN', 'Not a tutor in this organization')

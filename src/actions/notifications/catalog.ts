@@ -161,6 +161,23 @@ export const EVENT_DEFINITIONS: { [K in EventType]: EventDefinition<K> } = {
     },
     url: certificateUrl,
   },
+  'certificate.corrected': {
+    inApp: async event => [event.data.holderId, ...(await managers(event))],
+    email: {
+      category: 'mandatory',
+      to: event => users(event.data.holderId),
+      template: (event, mail, link) => ({
+        name: 'certificate/decision',
+        props: {
+          kind: 'corrected',
+          reason: event.data.reason,
+          url: fallbackLink(link),
+          userName: mail.name ?? undefined,
+        },
+      }),
+    },
+    url: certificateUrl,
+  },
   'certificate.withdrawn': {
     inApp: event => (event.data.tutorId ? [event.data.tutorId] : []),
     url: certificateUrl,

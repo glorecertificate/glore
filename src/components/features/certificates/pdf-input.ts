@@ -13,6 +13,10 @@ export const snapshotPdfInput = (snapshot: CertificateSnapshot, code: string | n
   return {
     activity: snapshot.activity,
     code,
+    correction:
+      snapshot.version && snapshot.version > 1 && snapshot.correctedAt
+        ? { correctedAt: snapshot.correctedAt, version: snapshot.version }
+        : null,
     holder: { ...snapshot.holder, nationality: nationalityName(snapshot.holder.nationality, locale) },
     issuedAt: snapshot.issuedAt || null,
     organization: {

@@ -41,7 +41,7 @@ const record = (overrides: Partial<AuditRecord> & Pick<AuditRecord, 'action'>): 
 describe('audit categories', () => {
   it('lists every audited action once', () => {
     expect(AUDITED_ACTIONS).toHaveLength(new Set(AUDITED_ACTIONS).size)
-    expect(AUDITED_ACTIONS).toHaveLength(17)
+    expect(AUDITED_ACTIONS).toHaveLength(18)
   })
 
   it('maps each action back to its category', () => {

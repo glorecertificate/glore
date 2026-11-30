@@ -85,6 +85,7 @@ import {
   VOLUNTEERING,
   VOLUNTEERING_LEFT,
   WHITE,
+  correctionLine,
   dateTop,
   footerShift,
   formatDate,
@@ -189,6 +190,7 @@ const styles = StyleSheet.create({
   qr: { left: QR_BOX.left, position: 'absolute', top: QR_BOX.top },
   verify: { fontSize: 7.5, ...VERIFY_BOX, position: 'absolute' },
   verifyCode: { fontWeight: 900, marginTop: 2 },
+  verifyNote: { marginTop: 2 },
   headingRight: {
     fontWeight: 700,
     left: HEADING_RIGHT.left,
@@ -438,6 +440,9 @@ export const CertificateDocument = ({ data, labels }: CertificateDocumentProps) 
           <View style={[styles.verify, { top: VERIFY_BOX.top + footer }]}>
             <Text>{labels.verify}</Text>
             <Text style={[styles.verifyCode, { fontSize: verifySize(data.verifyUrl) }]}>{data.verifyUrl}</Text>
+            {correctionLine(labels, data.correction) ? (
+              <Text style={styles.verifyNote}>{correctionLine(labels, data.correction)}</Text>
+            ) : null}
           </View>
         ) : null}
 

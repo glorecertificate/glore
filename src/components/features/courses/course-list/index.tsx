@@ -5,7 +5,6 @@ import { Suspense } from 'react'
 
 import { useTranslations } from 'next-intl'
 
-import { CourseListCard } from '@/components/features/courses/course-list/card'
 import { LearnerCourseCard } from '@/components/features/courses/course-list/learner-card'
 import {
   useCourseListFilters,
@@ -22,6 +21,10 @@ import { TabsContent } from '@/components/ui/tabs'
 import { cn } from '@/lib/utils'
 
 const PREFETCHED_CARDS = 2
+
+const CourseListCard = dynamic(
+  async () => (await import('@/components/features/courses/course-list/card')).CourseListCard
+)
 
 const CourseListSortableGrid = dynamic(
   async () => (await import('@/components/features/courses/course-list/sortable-grid')).CourseListSortableGrid

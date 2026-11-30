@@ -3,11 +3,9 @@
 import { useTranslations } from 'next-intl'
 
 import { SkillCompassDialog } from '@/components/features/courses/skill-compass/dialog'
-import { LucideIcon } from '@/components/icons/lucide'
 import { CompassIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/components/ui/link'
-import { type IconName } from '@/lib/types'
 
 export interface CompassOption {
   completed: boolean
@@ -18,7 +16,7 @@ export interface CompassOption {
 }
 
 interface CompassRecommendation {
-  icon: string | null
+  iconNode: React.ReactNode
   id: number
   slug: string
   title: string
@@ -63,13 +61,13 @@ export const SkillCompassCard = ({
       {recommendations.length > 0 && (
         <ul className="flex flex-wrap items-center gap-2">
           <li className="type-label text-muted-foreground">{t('recommendedTitle')}</li>
-          {recommendations.map(({ icon, id, slug, title }) => (
+          {recommendations.map(({ iconNode, id, slug, title }) => (
             <li key={id}>
               <Link
                 className="flex min-h-8 items-center gap-2 rounded-lg border px-3 text-sm font-medium transition-colors hover:bg-surface-hover"
                 href={`/courses/${slug}`}
               >
-                <LucideIcon className="size-4 shrink-0 text-brand-text" name={(icon ?? 'book-open') as IconName} />
+                {iconNode}
                 <span className="truncate">{title}</span>
               </Link>
             </li>

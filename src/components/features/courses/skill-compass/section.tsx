@@ -6,8 +6,10 @@ import { getLocale } from 'next-intl/server'
 import { findSkillCompass, findSkillOptions } from '@/actions/courses/data'
 import { getViewerContext } from '@/actions/viewer'
 import { SkillCompassCard } from '@/components/features/courses/skill-compass/card'
+import { LucideIcon } from '@/components/icons/lucide'
 import { recommendFromCompass } from '@/db/queries/learning'
 import { CacheTag, LIVE_LIFE, progressUserTag } from '@/lib/cache'
+import { type IconName } from '@/lib/types'
 
 const COMPASS_RECOMMENDATIONS = 3
 
@@ -35,7 +37,12 @@ export const SkillCompassSection = async () => {
     <SkillCompassCard
       goals={compass.goals}
       options={options.map(({ completed, icon, id, slug, title }) => ({ completed, icon, id, slug, title }))}
-      recommendations={recommendations.map(({ icon, id, slug, title }) => ({ icon, id, slug, title }))}
+      recommendations={recommendations.map(({ icon, id, slug, title }) => ({
+        iconNode: <LucideIcon className="size-4 shrink-0 text-brand-text" name={(icon ?? 'book-open') as IconName} />,
+        id,
+        slug,
+        title,
+      }))}
       strengths={compass.strengths}
     />
   )

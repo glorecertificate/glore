@@ -3,9 +3,9 @@ import { type Route } from 'next'
 import { useFormatter, useTranslations } from 'next-intl'
 
 import { type VolunteerSummary, type nextSkillCourse } from '@/actions/dashboard/core'
-import { CertificatePreview } from '@/components/features/certificates/certificate-preview'
 import { CertificateStatusBadge } from '@/components/features/certificates/certificate-status-badge'
 import { CertificatePreviewDialog } from '@/components/features/dashboard/certificate-preview-dialog'
+import { IssuedCertificatePreview } from '@/components/features/dashboard/issued-certificate-preview'
 import { WIZARD_STEP_LABELS } from '@/components/features/dashboard/journey-steps'
 import { DownloadIcon, Share2Icon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
@@ -132,7 +132,7 @@ export const JourneyStage = ({
       )}
       {phase === 'issued' && certificate?.code && (
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-          <CertificatePreview certificate={certificate} className="w-40 shrink-0" />
+          <IssuedCertificatePreview certificate={certificate} className="w-40 shrink-0" />
           <CodeBlock code={certificate.code} href={`${VERIFY_ROOT}/${certificate.code}` as Route} />
         </div>
       )}

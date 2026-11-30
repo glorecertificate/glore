@@ -28,6 +28,7 @@ import {
   wipeDemoScope,
 } from './seed-demo-db.mts'
 import { SKILL_COMPASS, planDemo } from './seed-demo-story.ts'
+import { seedLevelDescriptions } from './seed-levels.mts'
 
 const fail = (message: string) => {
   console.error(message)
@@ -46,6 +47,7 @@ const seedDemo = async () => {
   const client = await pool.connect()
   const now = new Date()
   const plan = planDemo(now)
+  let levels = { created: 0, unchanged: 0 }
 
   try {
     const { rows } = await client.query<{ value: string | null }>(
@@ -68,6 +70,7 @@ const seedDemo = async () => {
       ]),
     ]
     const catalog = await loadCatalog(context, slugs)
+    levels = await seedLevelDescriptions(client)
     await client.query('delete from rate_limits')
     const organizations = await upsertDemoOrganizations(context)
     const users = new Map<string, string>()
@@ -116,6 +119,7 @@ const seedDemo = async () => {
   console.info(
     `Seeded ${plan.certificates.length} certificates, ${plan.events.length} events, ${plan.notifications.length} notifications.`
   )
+  console.info(`Level descriptions: created ${levels.created}, unchanged ${levels.unchanged}.`)
 }
 
 if (import.meta.main) await seedDemo()

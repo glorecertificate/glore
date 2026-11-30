@@ -2803,6 +2803,7 @@
   },
   "Register": {
     "metaTitle": "Apply to join GloRe",
+    "metaDescription": "Apply to join the GloRe network. Tell us about your organization and its volunteering, and our team will review your application.",
     "stepOf": "Step {current} of {total}",
     "step_organization": "Organization",
     "step_representative": "Representative",
@@ -4256,7 +4257,9 @@
   },
   "Legal": {
     "privacy": "Privacy policy",
+    "privacyDescription": "How GloRe collects, uses, and protects your personal data, and how you can exercise your rights.",
     "terms": "Terms of use",
+    "termsDescription": "The rules for using GloRe: accounts, courses, certificates, and the responsibilities of volunteers and organizations.",
     "navigation": "Legal documents",
     "home": "Go to GloRe",
     "updated": "Last updated {date}",

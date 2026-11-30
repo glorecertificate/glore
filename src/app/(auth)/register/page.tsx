@@ -8,6 +8,7 @@ import { generateIntlMetadata } from '@/lib/metadata'
 export const generateMetadata = generateIntlMetadata({
   namespace: 'Register',
   title: 'metaTitle',
+  description: 'metaDescription',
 })
 
 const RegisterPage = () => (

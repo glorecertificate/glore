@@ -2803,6 +2803,7 @@
   },
   "Register": {
     "metaTitle": "Candidati a GloRe",
+    "metaDescription": "Candidati alla rete GloRe. Raccontaci della tua organizzazione e del suo volontariato: il nostro team esaminerà la candidatura.",
     "stepOf": "Passaggio {current} di {total}",
     "step_organization": "Organizzazione",
     "step_representative": "Rappresentante",
@@ -4256,7 +4257,9 @@
   },
   "Legal": {
     "privacy": "Informativa sulla privacy",
+    "privacyDescription": "Come GloRe raccoglie, usa e protegge i tuoi dati personali, e come puoi esercitare i tuoi diritti.",
     "terms": "Termini d'uso",
+    "termsDescription": "Le regole per usare GloRe: account, corsi, certificati e le responsabilità di volontari e organizzazioni.",
     "navigation": "Documenti legali",
     "home": "Vai a GloRe",
     "updated": "Ultimo aggiornamento: {date}",

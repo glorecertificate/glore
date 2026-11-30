@@ -2803,6 +2803,7 @@
   },
   "Register": {
     "metaTitle": "Solicita unirte a GloRe",
+    "metaDescription": "Solicita unirte a la red GloRe. Cuéntanos sobre tu organización y su voluntariado, y nuestro equipo revisará tu solicitud.",
     "stepOf": "Paso {current} de {total}",
     "step_organization": "Organización",
     "step_representative": "Representante",
@@ -4256,7 +4257,9 @@
   },
   "Legal": {
     "privacy": "Política de privacidad",
+    "privacyDescription": "Cómo GloRe recoge, usa y protege tus datos personales, y cómo puedes ejercer tus derechos.",
     "terms": "Condiciones de uso",
+    "termsDescription": "Las reglas para usar GloRe: cuentas, cursos, certificados y las responsabilidades de voluntarios y organizaciones.",
     "navigation": "Documentos legales",
     "home": "Ir a GloRe",
     "updated": "Última actualización: {date}",

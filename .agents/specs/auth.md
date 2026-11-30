@@ -36,7 +36,7 @@ Better Auth setup, cookies, the sign-up guard, hardening, and fresh session read
 
 ## Hardening
 
-- `disabledPaths` closes `/sign-up/email`, `/sign-in/email`, `/sign-in/username`, and `/update-user` over HTTP, so accounts only come from invites through `auth.api` and sign-in only goes through the `login` action, which applies the per-identifier limit (`isAuthRateLimited`).
+- `disabledPaths` closes `/sign-up/email`, `/sign-in/email`, `/sign-in/username`, and `/update-user` over HTTP, so accounts only come from invites through `auth.api` and sign-in only goes through the `login` action, which applies three limits: an IP bucket on every attempt, and, per login or reset, an IP plus identifier bucket and an identifier bucket (5 times larger). Login counts failed attempts only into the two identifier buckets, and a username or an email resolves to the account email as the key, so a stranger cannot lock out a victim from another address. `clientAddress` and Better Auth read `x-vercel-forwarded-for` first, then `x-real-ip`, and `x-forwarded-for` only outside production.
 - Rate limits share the `rate_limits` table: Better Auth through `rateLimit.storage: 'database'`, app keys through `src/lib/rate-limit.ts`.
 - `rateLimit.customRules` keys are endpoint paths without the `/api/auth` base path (`/request-password-reset`, `/reset-password`, `/change-password`), because Better Auth strips the base path before matching.
 - `src/lib/auth.test.ts` fails when a key stops matching a real endpoint.

@@ -25,7 +25,8 @@ const SRC = join(import.meta.dirname, '..')
 const GUARDS = new Set<string>([
   'adminAction',
   'authorizeMessage',
-  'isAuthRateLimited',
+  'isAuthLimited',
+  'recordAuthAttempt',
   'readLegalEditor',
   'requireLegalAdmin',
   'requireLegalEditor',

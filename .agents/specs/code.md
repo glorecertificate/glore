@@ -5,6 +5,7 @@ Formatter, linter, and import conventions. Configured in `.oxfmtrc.json` (oxfmt)
 ## Config traps
 
 - `next.config.ts` MUST never import from `src/`, since that restarts dev on every edit.
+- The env check in `next.config.ts` throws when `VERCEL_ENV` is `production` and `CRON_SECRET` is unset, because `isAuthorizedCron` would otherwise skip the daily cron without notice.
 - A default export is a named `const` first, then `export default Name`, because inline default exports break HMR.
 - Omit return types and inferrable annotations, except where narrowing needs them.
 - Keep both configs as JSON: oxlint and oxfmt auto-discover only the JSON names, and a `.ts` config silently falls back to built-in defaults without an explicit `-c`.

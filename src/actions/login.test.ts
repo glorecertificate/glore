@@ -20,6 +20,7 @@ vi.mock('better-auth/crypto', async importOriginal => ({
   hashPassword,
 }))
 vi.mock('@/lib/rate-limit', () => ({
+  checkRateLimit: () => Promise.resolve({ limited: false, remaining: 1 }),
   clientAddress: () => Promise.resolve('127.0.0.1'),
   isRateLimited: () => Promise.resolve(false),
 }))

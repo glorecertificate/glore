@@ -23,7 +23,7 @@ import { APP_ROOT, AUTH_ROOT } from '@/lib/constants'
 import { applyUserLocale, clearUserCookies } from '@/lib/cookie-store'
 import { sendMail } from '@/lib/email'
 import { safeNextPath } from '@/lib/next-path'
-import { clientAddress, isRateLimited } from '@/lib/rate-limit'
+import { checkRateLimit, clientAddress, isRateLimited } from '@/lib/rate-limit'
 
 const AUTH_RATE_LIMIT_WINDOW = 15 * 60 * 1000
 const PASSWORD_CHANGE_RATE_LIMIT_WINDOW = 60 * 60 * 1000
@@ -69,13 +69,29 @@ const findLoginEmail = async (username: string) => {
   return user?.email ?? null
 }
 
-const isAuthRateLimited = async (scope: string, identifier: string, max: number) => {
-  const address = await clientAddress()
-  const [byAddress, byIdentifier] = await Promise.all([
-    isRateLimited(`${scope}:ip:${address}`, max * 4, AUTH_RATE_LIMIT_WINDOW),
-    isRateLimited(`${scope}:id:${identifier.trim().toLowerCase().slice(0, 254)}`, max, AUTH_RATE_LIMIT_WINDOW),
-  ])
-  return byAddress || byIdentifier
+const IDENTIFIER_BUDGET = 5
+
+const normalizeIdentifier = (identifier: string) => identifier.trim().toLowerCase().slice(0, 254)
+
+const authBuckets = (scope: string, address: string, key: string, max: number) => [
+  { key: `${scope}:pair:${address}:${key}`, max },
+  { key: `${scope}:id:${key}`, max: max * IDENTIFIER_BUDGET },
+]
+
+const isAuthLimited = async (scope: string, address: string, key: string, max: number) => {
+  const checks = await Promise.all(
+    authBuckets(scope, address, key, max).map(bucket =>
+      checkRateLimit(bucket.key, bucket.max, AUTH_RATE_LIMIT_WINDOW, 0)
+    )
+  )
+  return checks.some(({ limited }) => limited)
+}
+
+const recordAuthAttempt = async (scope: string, address: string, key: string, max: number) => {
+  const checks = await Promise.all(
+    authBuckets(scope, address, key, max).map(bucket => checkRateLimit(bucket.key, bucket.max, AUTH_RATE_LIMIT_WINDOW))
+  )
+  return checks.some(({ limited }) => limited)
 }
 
 const signIn = async (email: string, password: string) => {
@@ -96,18 +112,28 @@ export const login = async ({
   password: string
   username: string
 }) => {
-  if (await isAuthRateLimited('login', username, 10)) {
+  const address = await clientAddress()
+  if (await isRateLimited(`login:ip:${address}`, 40, AUTH_RATE_LIMIT_WINDOW)) {
     return { error: { code: 'RATE_LIMITED', message: 'Too many attempts' } }
   }
 
   const email = await findLoginEmail(username)
+  const key = email ?? normalizeIdentifier(username)
+  if (await isAuthLimited('login', address, key, 10)) {
+    return { error: { code: 'RATE_LIMITED', message: 'Too many attempts' } }
+  }
+
   if (!email) {
     await hashPassword(password)
+    await recordAuthAttempt('login', address, key, 10)
     return { error: { code: 'AUTH_ERROR', message: 'Login failed' } }
   }
 
   const user = await signIn(email, password)
-  if (!user) return { error: { code: 'AUTH_ERROR', message: 'Login failed' } }
+  if (!user) {
+    await recordAuthAttempt('login', address, key, 10)
+    return { error: { code: 'AUTH_ERROR', message: 'Login failed' } }
+  }
 
   await applyUserLocale(user.locale)
   redirect((safeNextPath(next) ?? APP_ROOT) as Route)
@@ -129,11 +155,17 @@ export const refreshAuthSession = async () => {
 }
 
 export const resetPassword = async (username: string) => {
-  if (await isAuthRateLimited('reset', username, 3)) {
+  const address = await clientAddress()
+  if (await isRateLimited(`reset:ip:${address}`, 12, AUTH_RATE_LIMIT_WINDOW)) {
     return { data: null, error: { code: 'RATE_LIMITED', message: 'Too many attempts' } }
   }
 
   const email = await findLoginEmail(username)
+  const key = email ?? normalizeIdentifier(username)
+  if (await recordAuthAttempt('reset', address, key, 3)) {
+    return { data: null, error: { code: 'RATE_LIMITED', message: 'Too many attempts' } }
+  }
+
   if (!email) return { data: {}, error: null }
 
   after(async () => {

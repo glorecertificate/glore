@@ -11,10 +11,9 @@ import { z } from 'zod'
 
 import { eraseAccount } from '@/actions/account/deletion'
 import { expireTeam } from '@/actions/admin/expire'
-import { adminAction, requireAdminWithLimit, revalidateUserAccess } from '@/actions/admin/helpers'
+import { adminAction, requireAdmin, requireAdminWithLimit, revalidateUserAccess } from '@/actions/admin/helpers'
 import { queryTeamMembers } from '@/actions/admin/team-core'
 import { notify } from '@/actions/notifications/notify'
-import { getCurrentUser } from '@/actions/user'
 import { db, transaction } from '@/db/client'
 import { safeQuery } from '@/db/helpers'
 import { adminError, setPlatformRole } from '@/db/mutations/moderation'
@@ -58,8 +57,8 @@ const fetchTeamMembers = async () => {
 }
 
 export const getTeamMembers = async ({ cache = true }: { cache?: boolean } = {}) => {
-  const currentUser = await getCurrentUser()
-  if (!currentUser.isAdmin) return { data: null, error: 'Forbidden' }
+  const { error } = await adminAction(requireAdmin)
+  if (error) return { data: null, error: 'Forbidden' }
 
   if (!cache) return { data: await queryTeamMembers(), error: null }
   return await fetchTeamMembers()

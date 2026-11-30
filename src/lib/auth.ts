@@ -233,6 +233,12 @@ export const auth = betterAuth({
     },
   },
   advanced: {
+    ipAddress: {
+      ipAddressHeaders:
+        process.env.NODE_ENV === 'production'
+          ? ['x-vercel-forwarded-for']
+          : ['x-vercel-forwarded-for', 'x-forwarded-for'],
+    },
     cookiePrefix: 'gl',
     generateId: () => crypto.randomUUID(),
   },

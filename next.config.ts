@@ -50,6 +50,9 @@ const envSchema = z.object({
 
 if (!process.env.SKIP_ENV_VALIDATION) {
   envSchema.parse(process.env)
+  if (process.env.VERCEL_ENV === 'production' && !process.env.CRON_SECRET) {
+    throw new Error('CRON_SECRET is required in production')
+  }
 }
 
 declare global {
@@ -59,6 +62,18 @@ declare global {
 }
 
 const hostname = URL.parse(process.env.R2_PUBLIC_URL ?? '')?.hostname
+const r2PublicOrigin = URL.parse(process.env.R2_PUBLIC_URL ?? '')?.origin
+const r2UploadOrigin = URL.parse(
+  process.env.R2_ENDPOINT ?? `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`
+)?.origin
+const connectSources = [
+  "'self'",
+  r2UploadOrigin,
+  r2PublicOrigin,
+  'https://*.ingest.de.sentry.io',
+  'https://cloudflareinsights.com',
+].filter(Boolean)
+const imageSources = ["'self'", 'data:', 'blob:', r2PublicOrigin].filter(Boolean)
 const remotePatterns = hostname ? [{ protocol: 'https', hostname } as const] : []
 
 const headers =
@@ -73,11 +88,11 @@ const headers =
             "default-src 'self'",
             `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${isDevServer ? " 'unsafe-eval'" : ''}`,
             "style-src 'self' 'unsafe-inline'",
-            "img-src 'self' data: blob: https:",
+            `img-src ${imageSources.join(' ')}`,
             "font-src 'self' data:",
             "media-src 'self' blob: https:",
             "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.dailymotion.com https://player.youku.com https://coub.com",
-            "connect-src 'self' https:",
+            `connect-src ${connectSources.join(' ')}`,
             "frame-ancestors 'none'",
             "base-uri 'self'",
             "form-action 'self'",

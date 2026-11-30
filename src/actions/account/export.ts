@@ -4,6 +4,7 @@ import 'server-only'
 
 import { eq, inArray } from 'drizzle-orm'
 
+import { impersonationLocked } from '@/actions/admin/impersonation-state'
 import { getAuthUser } from '@/actions/auth'
 import { fetchLevelDescriptions } from '@/actions/courses/level-descriptions'
 import { db } from '@/db/client'
@@ -175,6 +176,8 @@ const buildAccountExport = async (userId: string) => {
 export const exportAccountData = async () => {
   const user = await getAuthUser()
   if (!user) return { data: null, error: { code: 'UNAUTHORIZED', message: 'Not authenticated' } }
+  const locked = await impersonationLocked()
+  if (locked) return { data: null, error: locked }
   if (await isRateLimited(`export:${user.id}`, 5, HOUR)) {
     return { data: null, error: { code: 'RATE_LIMITED', message: 'Too many exports' } }
   }

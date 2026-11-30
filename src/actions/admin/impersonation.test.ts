@@ -284,7 +284,7 @@ describe.skipIf(!isLocalDatabase)('impersonation', () => {
     await started(jar, fixture.ids.user)
 
     as(jar)
-    expect(await account.deleteAccount('')).toMatchObject({ error: { code: 'NOT_ALLOWED_WHILE_IMPERSONATING' } })
+    expect(await account.deleteAccount('', '')).toMatchObject({ error: { code: 'NOT_ALLOWED_WHILE_IMPERSONATING' } })
     expect(await fixture.findUser('user')).toBeDefined()
 
     await stop(jar)

@@ -19,7 +19,6 @@ import { auth } from '@/lib/auth'
 import { CacheTag, certificatesUserTag, userTag } from '@/lib/cache'
 import { SESSION_ROOT, SETTINGS_ROOT, USERNAME_REGEX } from '@/lib/constants'
 import { getCookie } from '@/lib/cookie-store'
-import { sendMail } from '@/lib/email'
 import { LOCALES } from '@/lib/i18n'
 import { isRateLimited } from '@/lib/rate-limit'
 import { isReservedUsername } from '@/lib/username'
@@ -120,17 +119,10 @@ export const updateAccount = async (values: z.input<typeof accountSchema>) => {
   }
 
   if (pendingEmail) {
+    await db.update(users).set({ emailVerified: true }).where(eq(users.id, currentUser.id))
     await auth.api.changeEmail({
       body: { newEmail: pendingEmail, callbackURL: SETTINGS_ROOT },
       headers: await headers(),
-    })
-    await sendMail({
-      locale: currentUser.locale ?? undefined,
-      to: currentUser.email,
-      template: {
-        name: 'account/email-changed',
-        props: { newEmail: pendingEmail, oldEmail: currentUser.email, userName: currentUser.firstName },
-      },
     })
   }
 

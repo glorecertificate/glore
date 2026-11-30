@@ -2751,7 +2751,7 @@
     "account": "Cuenta",
     "accountUpdated": "Cuenta actualizada",
     "accountUpdateError": "No se pudo actualizar la cuenta. Inténtalo de nuevo.",
-    "emailChangeRequested": "Revisa {email} y abre el enlace para confirmar tu nueva dirección.",
+    "emailChangeRequested": "Revisa tu dirección actual y abre el enlace de aprobación. Después verifica {email}.",
     "usernameDescription": "Puedes iniciar sesión con él en lugar de tu correo. También es la dirección de tu perfil público, así que si lo cambias, los enlaces antiguos dejan de funcionar.",
     "reset": "Restablecer",
     "avatarUploadError": "No se pudo subir tu foto. Inténtalo de nuevo.",
@@ -2778,7 +2778,7 @@
     "data": "Tus datos",
     "usernameFormat": "Usa solo letras, números y puntos (nunca dos seguidos).",
     "usernameReserved": "Este nombre de usuario está reservado. Elige otro.",
-    "emailDescription": "Enviamos un enlace de confirmación a la nueva dirección y el cambio se aplica cuando lo abras.",
+    "emailDescription": "Enviamos primero un enlace de aprobación a tu dirección actual y después un enlace de verificación a la nueva. El cambio se aplica cuando abres ambos.",
     "sessions": "Sesiones activas",
     "sessionsDescription": "Dispositivos con la sesión iniciada en tu cuenta. Cierra la de cualquiera que no reconozcas.",
     "sessionsError": "No se pudieron cargar tus sesiones. Inténtalo de nuevo.",
@@ -2828,7 +2828,11 @@
     "sessionsShowAll": "Mostrar las {count} sesiones",
     "sessionsShowLess": "Mostrar menos sesiones",
     "bioCount": "{count} de {max}",
-    "settingsSections": "Secciones de ajustes"
+    "settingsSections": "Secciones de ajustes",
+    "deleteAccountPasswordLabel": "Tu contraseña",
+    "deleteAccountPasswordPlaceholder": "Introduce tu contraseña",
+    "deleteAccountPasswordRequired": "Introduce tu contraseña",
+    "deleteAccountPasswordIncorrect": "La contraseña es incorrecta"
   },
   "Register": {
     "metaTitle": "Solicita unirte a GloRe",
@@ -3486,12 +3490,15 @@
       "details": "Si no has hecho este cambio, restablece tu contraseña ahora o ponte en contacto con el equipo de soporte.",
       "footer": "Recibes este correo porque se ha cambiado la contraseña de tu cuenta de GloRe. Si no has hecho este cambio, <emailLink>contáctanos ahora</emailLink>."
     },
-    "account/email-changed": {
-      "subject": "Se solicitó un cambio de correo electrónico en tu cuenta",
-      "preview": "Alguien pidió cambiar el correo electrónico de tu cuenta de GloRe.",
-      "intro": "Recibimos una solicitud para cambiar el correo electrónico de tu cuenta de GloRe a {email}.",
-      "details": "El cambio se aplicará cuando se confirme {newEmail}. Mientras tanto, sigue iniciando sesión con {oldEmail}.",
-      "security": "Si no has hecho este cambio, ponte en contacto con el soporte ahora.",
+    "account/confirm-email-change": {
+      "subject": "Aprueba el cambio de tu correo electrónico",
+      "preview": "Aprueba o ignora la solicitud de cambiar el correo electrónico de tu cuenta de GloRe.",
+      "intro": "Recibimos una solicitud para cambiar el correo electrónico de tu cuenta de GloRe a {newEmail}.",
+      "details": "El cambio solo sigue adelante si lo apruebas desde esta dirección. Mientras tanto, sigue iniciando sesión con {oldEmail}.",
+      "buttonInstruction": "Para aprobar el cambio, toca o haz clic en el botón de abajo:",
+      "button": "Aprobar el cambio de correo",
+      "manualLink": "Si el botón anterior no funciona, abre el siguiente enlace en tu navegador:",
+      "security": "Si no has pedido este cambio, ignora este correo y cambia tu contraseña ahora. Nada cambia sin tu aprobación.",
       "footer": "Recibes este correo porque se ha pedido cambiar el correo de tu cuenta de GloRe. Si no has sido tú, <emailLink>contáctanos ahora</emailLink>."
     },
     "auth/verify-email": {

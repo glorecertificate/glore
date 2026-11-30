@@ -2751,7 +2751,7 @@
     "account": "Account",
     "accountUpdated": "Account updated",
     "accountUpdateError": "Could not update your account. Try again.",
-    "emailChangeRequested": "Check {email} and open the link to confirm your new address.",
+    "emailChangeRequested": "Check your current address and open the approval link. Then verify {email}.",
     "usernameDescription": "You can log in with it instead of your email. It is also your public profile address, so old links stop working if you change it.",
     "reset": "Reset",
     "avatarUploadError": "Could not upload your photo. Try again.",
@@ -2778,7 +2778,7 @@
     "data": "Your data",
     "usernameFormat": "Use only letters, numbers, and single dots.",
     "usernameReserved": "This username is reserved. Choose another one.",
-    "emailDescription": "We email a confirmation link to the new address, and the change applies once you open it.",
+    "emailDescription": "We email an approval link to your current address first, then a verification link to the new one. The change applies once you open both.",
     "sessions": "Active sessions",
     "sessionsDescription": "Devices logged in to your account. Log out of any you do not recognize.",
     "sessionsError": "Could not load your sessions. Try again.",
@@ -2828,7 +2828,11 @@
     "sessionsShowAll": "Show all {count} sessions",
     "sessionsShowLess": "Show fewer sessions",
     "bioCount": "{count} of {max}",
-    "settingsSections": "Settings sections"
+    "settingsSections": "Settings sections",
+    "deleteAccountPasswordLabel": "Your password",
+    "deleteAccountPasswordPlaceholder": "Enter your password",
+    "deleteAccountPasswordRequired": "Enter your password",
+    "deleteAccountPasswordIncorrect": "Password is incorrect"
   },
   "Register": {
     "metaTitle": "Apply to join GloRe",
@@ -3486,12 +3490,15 @@
       "details": "If you did not make this change, reset your password now or contact support.",
       "footer": "You're receiving this email because the password of your GloRe account was changed. If you didn't make this change, <emailLink>contact us now</emailLink>."
     },
-    "account/email-changed": {
-      "subject": "An email change was requested for your account",
-      "preview": "Someone asked to change the email address of your GloRe account.",
-      "intro": "We received a request to change your GloRe account email to {email}.",
-      "details": "The change takes effect once {newEmail} is confirmed. Until then, keep logging in with {oldEmail}.",
-      "security": "If you did not make this change, contact support now.",
+    "account/confirm-email-change": {
+      "subject": "Approve the change of your email address",
+      "preview": "Approve or ignore the request to change the email address of your GloRe account.",
+      "intro": "We received a request to change your GloRe account email to {newEmail}.",
+      "details": "The change only goes ahead if you approve it from this address. Until then, keep logging in with {oldEmail}.",
+      "buttonInstruction": "To approve the change, tap or click the button below:",
+      "button": "Approve email change",
+      "manualLink": "If the button above does not work, open the following link in your browser:",
+      "security": "If you did not request this change, ignore this email and change your password now. Nothing changes without your approval.",
       "footer": "You're receiving this email because someone asked to change the email of your GloRe account. If you didn't ask for it, <emailLink>contact us now</emailLink>."
     },
     "auth/verify-email": {

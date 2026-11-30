@@ -9,7 +9,7 @@ import { render } from 'react-email'
 
 import { db } from '@/db/client'
 import { users } from '@/db/schema/users'
-import AccountEmailChangedEmail from '@/emails/account/email-changed'
+import AccountConfirmEmailChangeEmail from '@/emails/account/confirm-email-change'
 import AccountPasswordChangedEmail from '@/emails/account/password-changed'
 import AccountStatusEmail from '@/emails/account/status'
 import AccountWelcomeEmail from '@/emails/account/welcome'
@@ -55,7 +55,7 @@ const JOIN_REQUEST_SUBJECTS = {
 } as const
 
 const TEMPLATES = {
-  'account/email-changed': define(AccountEmailChangedEmail, t => t('subject')),
+  'account/confirm-email-change': define(AccountConfirmEmailChangeEmail, t => t('subject')),
   'account/password-changed': define(AccountPasswordChangedEmail, t => t('subject')),
   'account/status': define(AccountStatusEmail, (t, { kind }) => t(`subject_${kind}`)),
   'account/welcome': define(AccountWelcomeEmail, t => t('subject')),

@@ -187,6 +187,15 @@ export const auth = betterAuth({
     },
     changeEmail: {
       enabled: true,
+      async sendChangeEmailConfirmation({ newEmail, url, user }) {
+        await sendMail({
+          to: user.email,
+          template: {
+            name: 'account/confirm-email-change',
+            props: { newEmail, oldEmail: user.email, url, userName: user.name || undefined },
+          },
+        })
+      },
     },
   },
   emailVerification: {

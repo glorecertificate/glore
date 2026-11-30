@@ -3,7 +3,10 @@
 import Link from 'next/link'
 import { useState } from 'react'
 
+import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
+import { useForm } from 'react-hook-form'
+import { z } from 'zod'
 
 import { deleteAccount, getDeletionBlockers } from '@/actions/account/delete'
 import { ImpersonationLockNote } from '@/components/features/admin/impersonation-lock-note'
@@ -24,9 +27,11 @@ import {
 import { Banner } from '@/components/ui/banner'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { PasswordInput } from '@/components/ui/password-input'
 import { toast } from '@/components/ui/toast'
+import { useActionError } from '@/hooks/use-action-error'
 import { usePoll } from '@/hooks/use-poll'
 
 const REFRESH_INTERVAL = 5 * 60_000
@@ -34,27 +39,50 @@ const REFRESH_INTERVAL = 5 * 60_000
 export const DeleteAccount = () => {
   const { impersonating, user } = useSession()
   const t = useTranslations('Users')
+  const actionError = useActionError()
   const [open, setOpen] = useState(false)
-  const [confirmation, setConfirmation] = useState('')
-  const [deleting, setDeleting] = useState(false)
   const { data } = usePoll(getDeletionBlockers, { interval: REFRESH_INTERVAL })
 
-  const blockers = data?.data ?? []
-  const matches = confirmation.trim().toLowerCase() === user.email.toLowerCase()
+  const blockers = data?.data?.blockers ?? []
+  const passwordRequired = data?.data?.passwordRequired ?? true
+
+  const schema = z.object({
+    confirmation: z.string(),
+    password: passwordRequired ? z.string().min(1, { message: t('deleteAccountPasswordRequired') }) : z.string(),
+  })
+
+  const form = useForm<z.infer<typeof schema>>({
+    defaultValues: { confirmation: '', password: '' },
+    mode: 'onTouched',
+    resolver: zodResolver(schema),
+  })
+
+  const deleting = form.formState.isSubmitting
+  const matches = form.watch('confirmation').trim().toLowerCase() === user.email.toLowerCase()
+  const filled = !passwordRequired || form.watch('password').length > 0
 
   const handleOpenChange = (next: boolean) => {
     setOpen(next)
-    setConfirmation('')
+    form.reset()
   }
 
-  const handleDelete = async (event: React.MouseEvent) => {
-    event.preventDefault()
-    setDeleting(true)
-    const result = await deleteAccount(confirmation)
-    if (result?.error) {
-      setDeleting(false)
-      toast.error(result.error.code === 'SOLE_ORG_ADMIN' ? t('deleteAccountBlockedAdmin') : t('deleteAccountError'))
+  const onSubmit = async (values: z.infer<typeof schema>) => {
+    const result = await deleteAccount(values.confirmation, values.password)
+    if (!result?.error) return
+    if (result.error.code === 'INVALID_PASSWORD') {
+      form.setError('password', { message: t('deleteAccountPasswordIncorrect') })
+      return
     }
+    toast.error(
+      result.error.code === 'SOLE_ORG_ADMIN'
+        ? t('deleteAccountBlockedAdmin')
+        : actionError(result.error, t('deleteAccountError'))
+    )
+  }
+
+  const handleDelete = (event: React.MouseEvent) => {
+    event.preventDefault()
+    void form.handleSubmit(onSubmit)()
   }
 
   return (
@@ -98,20 +126,46 @@ export const DeleteAccount = () => {
             <AlertDialogTitle>{t('deleteAccountConfirmTitle')}</AlertDialogTitle>
             <AlertDialogDescription>{t('deleteAccountConfirmDescription')}</AlertDialogDescription>
           </AlertDialogHeader>
-          <div className="space-y-2">
-            <Label htmlFor="delete-confirmation">{t('deleteAccountConfirmLabel', { email: user.email })}</Label>
-            <Input
-              autoComplete="off"
-              disabled={deleting}
-              id="delete-confirmation"
-              onChange={event => setConfirmation(event.target.value)}
-              value={confirmation}
-            />
-          </div>
+          <Form {...form}>
+            <div className="space-y-4">
+              <FormField
+                control={form.control}
+                name="confirmation"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('deleteAccountConfirmLabel', { email: user.email })}</FormLabel>
+                    <FormControl>
+                      <Input autoComplete="off" disabled={deleting} {...field} />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+              {passwordRequired && (
+                <FormField
+                  control={form.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('deleteAccountPasswordLabel')}</FormLabel>
+                      <FormControl>
+                        <PasswordInput
+                          autoComplete="current-password"
+                          disabled={deleting}
+                          placeholder={t('deleteAccountPasswordPlaceholder')}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
+            </div>
+          </Form>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={deleting}>{t('cancel')}</AlertDialogCancel>
             <AlertDialogAction
-              disabled={!matches}
+              disabled={!matches || !filled}
               loading={deleting}
               loadingText={t('deleting')}
               onClick={handleDelete}

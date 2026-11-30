@@ -54,7 +54,10 @@ Better Auth setup, cookies, the sign-up guard, hardening, and fresh session read
 - Login and password reset answer unknown users exactly like wrong passwords and real resets, in content and in work: `login` hashes the password for an unknown user, and `resetPassword` runs the whole reset request in `after()`, so known and unknown users return after the same lookup and nothing waits on SMTP.
 - `updatePassword` and `changePassword` map library errors (including `PASSWORD_TOO_WEAK`) to `INVALID_TOKEN`, `INVALID_PASSWORD`, `INVALID_INPUT`, or `AUTH_ERROR` with fixed messages, never the library text.
 - A reset through the emailed link sends the `account/password-changed` mail from `onPasswordReset`, after the response, like `changePassword` does.
-- Email changes go through `auth.api.changeEmail`, which mails a verification link to the new address through `emailVerification.sendVerificationEmail`.
+- Email changes need two approvals, so a stolen session cannot take over an account. `updateAccount` calls `auth.api.changeEmail`. With `user.changeEmail.sendChangeEmailConfirmation`, the library mails an approval link to the CURRENT address (`account/confirm-email-change`). Opening it mails the verification link to the new address (`auth/verify-email`). Opening that one moves the address. Nothing changes before both steps.
+- The library skips the first step for a user with `emailVerified` false (invited team accounts), so `updateAccount` sets it to true before `changeEmail`. The approval from the current address stays required.
+- `account/email-changed` is gone: the approval mail replaces the old notice, so one mail serves one purpose.
+- `deleteAccount(confirmation, password)` also needs the current password for a user with a credential account (`accounts.providerId = 'credential'` and a password). `auth.api.verifyPassword` checks it, a wrong one returns `INVALID_PASSWORD` (the form shows `deleteAccountPasswordIncorrect` under the field), and it shares the `delete-account:<id>` limit (5 an hour). A user without a credential password deletes with the email confirmation alone (none exist today: every invite sets a password). `getDeletionBlockers` returns `{ blockers, passwordRequired }`.
 
 ## Stale sessions
 

@@ -183,6 +183,7 @@ Layout, lists, dialogs, and focus rules of the admin pages: `.agents/references/
 
 - Impersonation is not read-only. Only the locked actions above refuse.
 - Everything else the user can do stays open (profile edits, notification preferences, course progress, certificate drafts and requests, member and invitation management for an org admin), so the support reason in the start event is the control.
+- Accepted risk (#289): admin pages read the viewer through the private `getSessionUser` cache (`revalidate: 60`, `expire: 600`), so a demoted or banned admin can see cached admin lists for up to 10 minutes. Every write and every `listAdmin*` action calls `requireAdmin`, so no change goes through.
 - The Better Auth cookie cache (5 minutes) keeps serving a session deleted in the database, so a closed impersonation can linger in the browser for up to 5 minutes. The expiry is embedded in the cache and exact.
 - Events written while impersonating name the impersonated user as actor. Only start and stop carry the admin.
 

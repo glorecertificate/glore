@@ -58,13 +58,23 @@ describe.skipIf(!isLocalDatabase)('email change confirmation', () => {
     vi.unstubAllEnvs()
   })
 
-  it('moves the address when the link is opened and expires the cached user', async () => {
+  it('moves the address after the current address approves and the new one verifies and expires the cached user', async () => {
     const jar = await fixture.signIn('mover')
     current.jar = jar
     const newEmail = `moved-${fixture.suffix}@admin-lane.test`
 
     const requested = await userActions.updateAccount({ email: newEmail })
     expect(requested).toMatchObject({ pendingEmail: newEmail })
+    expect((await fixture.findUser('mover')).email).toBe(fixture.emails.mover)
+
+    expect(mail.sent.find(item => item.to === newEmail)).toBeUndefined()
+    const approval = mail.sent.find(
+      item => item.template.name === 'account/confirm-email-change' && item.to === fixture.emails.mover
+    )?.template.props.url
+    const approvalToken = approval ? new URL(approval).searchParams.get('token') : null
+    expect(approvalToken).toBeTruthy()
+
+    await fixture.auth.api.verifyEmail({ headers: jar.headers(), query: { token: approvalToken ?? '' } })
     expect((await fixture.findUser('mover')).email).toBe(fixture.emails.mover)
 
     const url = mail.sent.find(item => item.template.name === 'auth/verify-email' && item.to === newEmail)?.template

@@ -34,7 +34,7 @@ Activity events, the `notify` pipeline, in-app notifications, mail, and the emai
 
 - Templates live in `src/emails/<group>/<name>.tsx` (React Email) and register in `TEMPLATES` in `src/lib/email.ts`.
 - Style them with `EMAIL_CLASSES` from `src/emails/classes.ts` (light and `dark:` token classes), never a hex value.
-- `account/{email-changed,password-changed,status,welcome}`.
+- `account/{confirm-email-change,password-changed,status,welcome}`.
 - `auth/{invite (invitation email proof),recovery,verify-email}`.
 - `certificate/{assigned,decision,reminder,review}`.
 - `learning/eligible`.

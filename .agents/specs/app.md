@@ -100,7 +100,7 @@ Courses, the AI writing assistant, content translation, and skill level descript
 ### File storage and email
 
 - Cloudflare R2 (`@aws-sdk/client-s3`) stores user avatars, org logos, editor media, and certificate PDFs. Certificate PDFs are public through `documentUrl`.
-- SMTP through Nodemailer sends mail at registration, password reset, organization and team invitations, certificate assignment, review decisions, join-request decisions, and password and email changes.
+- SMTP through Nodemailer sends mail at registration, password reset, organization and team invitations, certificate assignment, review decisions, join-request decisions, and password changes and email change approvals.
 
 ### Admin panel
 
@@ -147,11 +147,11 @@ Courses, the AI writing assistant, content translation, and skill level descript
 
 - `/settings` has the tabs below.
 - Profile: avatar, name, bio, phone, birthday, sex, pronouns, city, country, spoken languages.
-- Account: language, email change by confirmation link, username checked against `RESERVED_USERNAMES` in `src/lib/username.ts`.
+- Account: language, email change approved from the current address, then verified at the new one (`auth.md`), username checked against `RESERVED_USERNAMES` in `src/lib/username.ts`.
 - Privacy: public profile switch (off by default) and featured certificate.
 - Notifications: optional email categories learning, organization, and reminders. Mandatory mail and the inbox stay on.
 - Security: password and active sessions with revoke.
-- Data: JSON export and delete account.
+- Data: JSON export and delete account, which asks for the current password.
 - Deleting works with certificates and course authorship, deletes drafts and open requests, keeps issued certificates valid (`certificates.md`, "Account deletion"), and mails a confirmation.
 - Only the sole administrator of an organization is blocked from deleting, and gets a transfer prompt.
 

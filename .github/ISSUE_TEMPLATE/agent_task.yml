@@ -5,7 +5,7 @@ type: Task
 body:
   - type: markdown
     attributes:
-      value: 'Use this for work you intend to hand to a coding agent. Fill every required field so the issue is self-contained: the agent acts on it cold, with no memory of any prior conversation. Set Effort, then set the Status to Ready when the issue is complete. To hand it to a cloud run, comment `@claude implement this issue`.'
+      value: 'Use this for work you intend to hand to a coding agent. Fill every required field so the issue is self-contained: the agent acts on it cold, with no memory of any prior conversation. Set Effort, then set the status to Todo when the issue is complete. To hand it to a cloud run, comment `@claude implement this issue`.'
   - type: dropdown
     id: type
     attributes:

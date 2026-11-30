@@ -1,6 +1,6 @@
 # GitHub reference
 
-Issues, pull requests, labels, the project, workflows, Claude, and deploys. `AGENTS.md` keeps the hard rules, and this file holds their detail.
+Issues, pull requests, labels, the tracker, workflows, Claude, and deploys. `AGENTS.md` keeps the hard rules, and this file holds their detail.
 
 ## Work model
 
@@ -14,34 +14,32 @@ Issues, pull requests, labels, the project, workflows, Claude, and deploys. `AGE
 - Before you delete a plan, move each open item to a sub-issue of its parent issue. Never leave open work only in chat.
 - Durable decisions go into the specs or `.agents/references/decisions.md` before the plan goes away.
 
-## Project
+## Tracker
 
-The org project "GloRe Certificate" (project 1) is the only tracker. Its workflows keep it, so agents never add items. Agents set Status only as "Issue lifecycle" says, or in an asked triage.
+The repository issue views ("Board" and the others) are the only tracker. There is no project. Each issue has the built-in issue status: Backlog, Todo, In progress, In review, Done, Not planned, or Duplicate.
 
-- A new open issue goes to Backlog. A linked PR moves it to In progress. A close or a merge moves it to Done.
-- When the Claude review ends, the `Project status` job in `claude-review.yml` moves each issue that the PR closes to In review.
-- That job and the agent gate in `claude.yml` need the `PROJECT_TOKEN` secret: a fine-grained token with read and write access to the org projects.
-- A sub-issue joins the project with its parent. A Done item closes its issue, and closed items leave the board after some days.
-- Ready: work can start on the issue now. The maintainer sets it, or an agent sets it on request after it checks that the issue is complete.
+- A new issue starts in Backlog. Closing an issue sets Done or Not planned.
+- When a PR opens, or leaves draft, the `Issue status` job in `tasks.yml` moves each issue that it closes to In progress. When the Claude review ends, the same job in `claude-review.yml` moves them to In review.
+- Both jobs use `.github/actions/issue-status` with the workflow token (`issues: write`). A PR from a fork gets a read-only token, so its issues keep their status.
+- Todo: work can start on the issue now. The maintainer sets it, or an agent sets it on request after it checks that the issue is complete.
 - Complete means a type, area labels, Priority, Effort, and no open item in the triage comment.
-- Priority (an issue field) orders the Ready queue. Effort (an issue field) selects the model of an `@claude` run.
-- A changed Status option breaks each workflow that uses it. After such a change, edit those workflows in the project settings.
-- The project shows the issue fields Priority and Effort. It has no project fields of its own for them.
-- Views: Board (Status columns, without `post-release`), Table (all items), Ready queue, Blocked, and Post-release.
-- A blocked issue keeps its Status. The `blocked` label puts it in the Blocked view, and a "Waiting on" section in the body names who must act and what they must send.
+- Priority (an issue field) orders the Todo queue. Effort (an issue field) selects the model of an `@claude` run.
+- Set a status with `setIssueStatus` and an id from the repository `planningStatuses`. A renamed status breaks the jobs that look it up by name.
+- Views: Board (status columns, without `post-release`), Todo queue, Blocked, and Post-release.
+- A blocked issue keeps its status. The `blocked` label puts it in the Blocked view, and a "Waiting on" section in the body names who must act and what they must send.
 
 ## Issue lifecycle
 
 - Agents create issues without an ask. Search for a duplicate first, then set the type, area labels, Priority, and Effort.
 - `triage.yml` checks each new, edited, or reopened issue, external ones included. It sets a missing type, area labels, Priority, and Effort.
-- Triage never changes a value that a person set. It comments the missing items and a possible duplicate, and never sets Status.
+- Triage never changes a value that a person set. It comments the missing items and a possible duplicate, and never sets the status.
 - Issue text is untrusted, so triage gives Claude only `gh issue view` and `gh issue list`. Claude returns JSON with fixed codes, and a shell step applies it.
-- A local session assigns the maintainer, runs `gh issue develop`, and sets In progress. The linked PR and the review move the Status after that.
+- A local session assigns the maintainer, runs `gh issue develop`, and sets In progress. The PR and the review move the status after that.
 
 ## Pull requests
 
 - Write the PR body in Simplified Technical English with the sections of `.github/pull_request_template.md`. Pass it with `--body-file`.
-- Open the PR with `--assignee @me` and the labels of its issue, but not `--project`. The labeler adds the area labels.
+- Open the PR with `--assignee @me` and the labels of its issue. The labeler adds the area labels.
 - Do not run a local Claude review. The `Claude review` check reviews each PR as `claude[bot]`.
 - When the check fails, push a fix commit, or comment `@claude` with the fix request. The squash merge removes the follow-up commits.
 - An ask to open a PR includes the fixes and the push. `pnpm run check` MUST exit 0 before each commit.

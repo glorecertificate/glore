@@ -120,7 +120,7 @@ jobs:
             } as $text
             | ([.missing | unique[] | $text[.]] + (if .duplicate > 0 then ["Check whether it is a duplicate of #\(.duplicate)."] else [] end)) as $items
             | (if ($items | length) == 0 then ["Add the details that a person needs to start without a question."] else $items end) as $lines
-            | "<!-- triage -->\nTriage found these items to fix before the issue can move to Ready:\n\n" + ([$lines[] | "- " + .] | join("\n"))' <<< "$RESULT")"
+            | "<!-- triage -->\nTriage found these items to fix before the issue can move to Todo:\n\n" + ([$lines[] | "- " + .] | join("\n"))' <<< "$RESULT")"
           if [ -n "$comment" ]; then
             gh api -X PATCH "repos/$REPO/issues/comments/$comment" -f body="$body" > /dev/null
             exit 0

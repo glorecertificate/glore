@@ -1,0 +1,40 @@
+name: Issue status
+description: Set the status of each issue that a pull request closes.
+inputs:
+  token:
+    description: A token with write access to issues.
+    required: true
+  pr:
+    description: The pull request number.
+    required: true
+  status:
+    description: The status name, for example In progress or In review.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Set the status
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        OWNER: ${{ github.repository_owner }}
+        REPO: ${{ github.event.repository.name }}
+        PR: ${{ inputs.pr }}
+        STATUS: ${{ inputs.status }}
+      run: |
+        data="$(gh api graphql -F pr="$PR" -f owner="$OWNER" -f repo="$REPO" -f query='
+          query($owner: String!, $repo: String!, $pr: Int!) {
+            repository(owner: $owner, name: $repo) {
+              planningStatuses(first: 20) { nodes { id name } }
+              pullRequest(number: $pr) { closingIssuesReferences(first: 10) { nodes { id number } } }
+            }
+          }')"
+        status_id="$(jq -r --arg status "$STATUS" '.data.repository.planningStatuses.nodes[] | select(.name == $status) | .id' <<< "$data")"
+        [ -n "$status_id" ] || { echo "::warning::The repository has no $STATUS status."; exit 0; }
+        jq -r '.data.repository.pullRequest.closingIssuesReferences.nodes[] | "\(.id) \(.number)"' <<< "$data" | while read -r issue number; do
+          gh api graphql -f issue="$issue" -f status="$status_id" -f query='
+            mutation($issue: ID!, $status: ID!) {
+              setIssueStatus(input: { issueId: $issue, statusId: $status }) { clientMutationId }
+            }' > /dev/null || { echo "::warning::Could not move issue #$number to $STATUS."; continue; }
+          echo "Moved issue #$number to $STATUS." >> "$GITHUB_STEP_SUMMARY"
+        done

@@ -3,6 +3,7 @@ import 'server-only'
 import { updateTag } from 'next/cache'
 import { unstable_rethrow } from 'next/navigation'
 
+import { captureException } from '@sentry/nextjs'
 import { and, eq } from 'drizzle-orm'
 import { type ZodError } from 'zod'
 
@@ -64,6 +65,7 @@ export const certificateAction = async <T>(work: () => Promise<T>) => {
     return { data: await work(), error: null }
   } catch (e) {
     unstable_rethrow(e)
+    if (e instanceof CertificateError && e.code === 'STORAGE_FAILED') captureException(e)
     if (e instanceof CertificateError) return { data: null, error: { code: e.code, message: e.message } }
     return { data: null, error: queryError(e) }
   }

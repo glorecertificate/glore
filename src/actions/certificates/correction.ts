@@ -126,7 +126,7 @@ export const correctCertificate = async (id: number, input: CertificateCorrectio
       )
     } catch (error) {
       console.error('[certificates] corrected PDF upload failed', error)
-      throw new CertificateError('STORAGE_FAILED', 'The PDF could not be stored. Nothing changed.')
+      throw new CertificateError('STORAGE_FAILED', 'The PDF could not be stored. Nothing changed.', { cause: error })
     }
 
     const corrected = await (async () => {

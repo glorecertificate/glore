@@ -42,8 +42,8 @@ type CertificateErrorCode =
 export class CertificateError extends Error {
   readonly code: CertificateErrorCode
 
-  constructor(code: CertificateErrorCode, message: string) {
-    super(message)
+  constructor(code: CertificateErrorCode, message: string, options?: ErrorOptions) {
+    super(message, options)
     this.name = 'CertificateError'
     this.code = code
   }

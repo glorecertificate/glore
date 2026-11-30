@@ -304,11 +304,17 @@ export const approveCertificate = async (id: number, input: CertificateApprovalV
         await transaction(tx => revertCertificateApproval(tx, { approvedAt: issuedAt, backup, eventId, reviewId }))
       } catch (revertError) {
         console.error('[certificates] approval revert failed', revertError)
-        throw new CertificateError('STORAGE_FAILED', 'The PDF could not be stored and the approval could not be undone')
+        throw new CertificateError(
+          'STORAGE_FAILED',
+          'The PDF could not be stored and the approval could not be undone',
+          { cause: revertError }
+        )
       } finally {
         expireCertificateCaches(source, authUser.id)
       }
-      throw new CertificateError('STORAGE_FAILED', 'The PDF could not be stored. The approval was undone.')
+      throw new CertificateError('STORAGE_FAILED', 'The PDF could not be stored. The approval was undone.', {
+        cause: error,
+      })
     }
 
     await notify(approvedEvent(certificate, documentUrl))

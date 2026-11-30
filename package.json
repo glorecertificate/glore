@@ -114,6 +114,7 @@
     "@radix-ui/react-toolbar": "^1.2.1",
     "@radix-ui/react-tooltip": "^1.4.1",
     "@react-pdf/renderer": "^4.9.0",
+    "@sentry/nextjs": "^11.20.0",
     "@tanstack/react-virtual": "^3.14.26",
     "@udecode/cn": "^52.3.4",
     "ai": "7.0.173",

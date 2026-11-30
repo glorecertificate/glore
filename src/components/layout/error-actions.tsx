@@ -10,6 +10,7 @@ import { type ErrorProps } from '@/components/layout/error-fallback'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
 import { APP_ROOT } from '@/lib/constants'
+import { reportClientError } from '@/lib/error-reporting'
 
 const subscribe = () => () => {}
 const getCanGoBack = () =>
@@ -29,6 +30,7 @@ export const ErrorActions = ({ error, reset }: ErrorProps) => {
   const logError = useEffectEvent(() => {
     if (error) {
       console.error(error)
+      if (!error.digest) void reportClientError(error)
     }
   })
 

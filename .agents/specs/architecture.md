@@ -84,6 +84,7 @@ src/
 │   ├── cookies.ts      # Cookie type definitions, prefix helpers
 │   ├── cron.ts         # isAuthorizedCron
 │   ├── email.ts        # Nodemailer SMTP transport (sendMail), TEMPLATES, renderEmail
+│   ├── error-reporting.ts # Browser Sentry: loads after the load event, reportClientError()
 │   ├── http.ts         # Size-limited body reads, closed Better Auth paths
 │   ├── impersonation-guard.ts # Better Auth plugin: blocks security changes while impersonating, drops the admin cookie on sign out
 │   ├── i18n.ts         # i18n config, Locale/Messages types, clientMessages(), pickMessages(), mergeMessages(), localizeRecord()
@@ -101,6 +102,8 @@ src/
 │   ├── phone.ts        # Phone number helpers
 │   ├── rate-limit.ts   # Rate limiting helpers
 │   ├── secret-token.ts # Invitation tokens: SHA-256 hash for lookup, AES-GCM seal to rebuild links
+│   ├── sentry-client.ts # Browser Sentry init, loaded only through error-reporting.ts
+│   ├── sentry-options.ts # Shared Sentry init options and the scrubEvent beforeSend
 │   ├── storage.ts      # R2 helpers (r2Put, r2Delete, r2List, r2PresignAvatar, ...)
 │   ├── types.ts        # Shared types (Icon, IconProps, Any, Enum, ...)
 │   ├── unsubscribe.ts  # Signed one-click unsubscribe tokens
@@ -109,6 +112,8 @@ src/
 │   ├── username.ts     # Reserved usernames and slug rules
 │   └── utils.ts        # cn(), debounce(), camelize(), tempId()/isTempId(), ...
 ├── i18n.ts             # next-intl request config
+├── instrumentation-client.ts # Starts browser error reporting after the load event
+├── instrumentation.ts  # Server Sentry init and onRequestError
 └── proxy.ts            # NextProxy middleware (auth guard, saved course-list filter redirect)
 ```
 

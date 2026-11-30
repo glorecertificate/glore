@@ -238,6 +238,7 @@ One pass of the five journeys with VoiceOver in Safari on macOS. The keyboard-on
 
 - Run `pnpm run content:import --target <target>` first: the seed reads the course catalog and stops before writing if it is missing.
 - The seed is idempotent and resets what it owns in one transaction.
+- It inserts the missing skill level descriptions and never changes existing ones, so tutors can approve the seeded certificates.
 - It upserts organizations and accounts, then deletes and rebuilds their certificates, invitations, links, requests, events, notifications, and progress.
 - Dates are relative to the run.
 - Approved certificates carry a snapshot and no stored PDF: the download renders from it.

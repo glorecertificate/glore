@@ -6,4 +6,11 @@ allowBuilds:
   msgpackr-extract: true
   sharp: true
 overrides:
+  '@fastify/busboy@<3.2.2': ^3.2.2
+  esbuild@<0.25.0: ^0.25.12
+  js-yaml@>=4 <4.3.2: ^4.3.2
   kysely: ^0.28.17
+  minimatch@>=10 <11.0.1: ^11.0.7
+  smol-toml@<1.9.0: ^1.9.1
+  tar@<7.5.18: ^7.5.22
+  undici@>=4 <6.29.1: ^6.29.1

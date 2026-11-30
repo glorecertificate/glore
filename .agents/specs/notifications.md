@@ -41,3 +41,13 @@ Activity events, the `notify` pipeline, in-app notifications, mail, and the emai
 - `organization/{application-decision,invitation (invite and reminder),join-request,join-request-received,membership,registration-request}`.
 - `team/{invite,role-changed}`.
 - Each has `PreviewProps` for `pnpm run email` and `Email.<name>` copy in all catalogs.
+
+## Error reporting (Sentry)
+
+- The Sentry project `glore` (org `guello`, EU) gets the reports and emails the owner per new issue.
+- Server: `src/instrumentation.ts` and `onRequestError`. Browser: `src/lib/error-reporting.ts` loads the SDK after `load`, which adds no script before hydration but loses uncaught errors before `load`.
+- `scrubEvent` (`src/lib/sentry-options.ts`) cuts Drizzle `params` from each event, drops breadcrumb data, keeps only the request method and path, and masks `invite`, `join`, and `reset-password` tokens.
+- Events carry only `user: { id }` (the opaque user id, never email, name, or IP; `sendDefaultPii` stays `false`, and `scrubEvent` cuts any other `user` field). Server: `getAuthUser()` sets it on the request's isolation scope and adds the tag `impersonating: true` when `session.impersonatedBy` is set, so actions, guards, and route handlers report it. Render-path loaders and `'use cache'` functions never set it, so render errors from `onRequestError` carry no user. Browser: `SessionProvider` calls `reportClientUser` in an effect and clears it on unmount (logout). Before the SDK starts on `load`, the call only stores the user, and `loadClient` applies it, so the SDK never loads earlier.
+- `ErrorActions` skips errors with a `digest`, which `onRequestError` already reported.
+- Reported: `queryError` database errors except `CONFLICT` (a fixed message for SQLSTATE `22xxx`), app errors except `CONFLICT`, `NOT_FOUND`, and `UNAUTHORIZED`, `STORAGE_FAILED` with its `cause`, and failed `getAuthUser` lookups. Expected codes stay quiet.
+- New failure paths call `captureException` (server) or `reportClientError` (browser), never for expected outcomes.

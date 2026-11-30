@@ -128,12 +128,7 @@ export const findUser = async (id: string, { cache = true } = {}) => {
 
 ### Error reporting (Sentry)
 
-- The Sentry project `glore` (org `guello`, EU) gets the reports and emails the owner per new issue.
-- Server: `src/instrumentation.ts` and `onRequestError`. Browser: `src/lib/error-reporting.ts` loads the SDK after `load`, which adds no script before hydration but loses uncaught errors before `load`.
-- `scrubEvent` (`src/lib/sentry-options.ts`) cuts Drizzle `params` from each event, drops breadcrumb data, keeps only the request method and path, and masks `invite`, `join`, and `reset-password` tokens.
-- `ErrorActions` skips errors with a `digest`, which `onRequestError` already reported.
-- Reported: `queryError` database errors except `CONFLICT` (a fixed message for SQLSTATE `22xxx`), app errors except `CONFLICT`, `NOT_FOUND`, and `UNAUTHORIZED`, `STORAGE_FAILED` with its `cause`, and failed `getAuthUser` lookups. Expected codes stay quiet.
-- New failure paths call `captureException` (server) or `reportClientError` (browser), never for expected outcomes.
+- Moved to `notifications.md`, "Error reporting (Sentry)". Env vars: "Environment variables" below.
 
 ## Environment variables
 
@@ -145,7 +140,7 @@ export const findUser = async (id: string, { cache = true } = {}) => {
 - `VERCEL_ENV` is set by Vercel. `next.config.ts` builds `/dev/ui` only when it is `preview` (and on the dev server), so production and CI builds exclude the route and its chunks.
 - `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` is the Cloudflare Web Analytics site token of one environment: production, preview, or qa. Each environment has its own site. The root layout loads the beacon only in production builds that have the token, so dev and CI send nothing. The CSP allows `https://static.cloudflareinsights.com`.
 - `NEXT_PUBLIC_SENTRY_DSN` is set in Vercel for production, preview, and `qa`. Unset, nothing reports.
-- `NEXT_PUBLIC_SENTRY_ENVIRONMENT` comes from `deploy.yml` (`qa`, `preview`, `production`), because `VERCEL_ENV` is `preview` for both `qa` and the preview. Unset, it is `development`.
+- `NEXT_PUBLIC_SENTRY_ENVIRONMENT` comes from `deploy.yml` (`qa`, `preview`, `production`), because `VERCEL_ENV` is `preview` for both `qa` and the preview. Unset, it is `development`. `next.config.ts` passes it as `release.deploy.env` to `withSentryConfig`, so Sentry deploys say `qa` and not `preview`. Unset, the plugin default (`VERCEL_ENV`) stays. `VERCEL_URL`, set by Vercel, gives the deploy URL.
 - `SENTRY_AUTH_TOKEN` (repository secret) lets the build upload source maps. Unset, it makes none.
 - `TEST_EMAIL` is read only by scripts (`db:seed:demo`), so it stays out of the schema.
 

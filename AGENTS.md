@@ -18,24 +18,24 @@ Budget: this file stays under 2,000 estimated tokens and each spec under 4,500. 
 
 Read only the specs whose rows apply (`.agents/specs/`).
 
-| Work                                                      | Spec               |
-| --------------------------------------------------------- | ------------------ |
-| Product, roles, features, domain rules                    | `app.md`           |
-| Certificate lifecycle, screens, PDF                       | `certificates.md`  |
-| Invitations, members, ownership, settings, applications   | `organizations.md` |
-| Admin area, moderation, impersonation                     | `admin.md`         |
-| Courses, AI writing, content and interface translation    | `content.md`       |
-| Routes, verification, gates, API routes, proxy            | `routes.md`        |
-| Auth, sessions, cookies, sign-up guard, hardening         | `auth.md`          |
-| Queries, transactions, cache, env vars, storage, cron     | `reference.md`     |
-| `src/` tree, naming, layers, server/client                | `architecture.md`  |
-| Activity events, notify, notifications, email templates   | `notifications.md` |
-| Components, types, hooks, utils, i18n, forms              | `patterns.md`      |
-| Release UI kit, shell, theming, motion                    | `ui.md`            |
-| Formatter, imports, lint rules, git hooks, release age    | `code.md`          |
-| Issues, PRs, labels, Claude workflows, CI, deploys        | `github.md`        |
-| Commands, seeds, i18n, git, skills, MCP, lanes, tests, QA | `workflow.md`      |
-| Performance targets, measurement, perf CI                 | `performance.md`   |
+| Work                                                            | Spec               |
+| --------------------------------------------------------------- | ------------------ |
+| Product, roles, features, domain rules                          | `app.md`           |
+| Certificate lifecycle, screens, PDF                             | `certificates.md`  |
+| Invitations, members, ownership, settings, applications         | `organizations.md` |
+| Admin area, moderation, impersonation                           | `admin.md`         |
+| Courses, AI writing, content and interface translation          | `content.md`       |
+| Routes, verification, gates, API routes, proxy                  | `routes.md`        |
+| Auth, sessions, cookies, sign-up guard, hardening               | `auth.md`          |
+| Queries, transactions, cache, env vars, storage, cron           | `reference.md`     |
+| `src/` tree, naming, layers, server/client                      | `architecture.md`  |
+| Activity events, notify, notifications, email templates, Sentry | `notifications.md` |
+| Components, types, hooks, utils, i18n, forms                    | `patterns.md`      |
+| Release UI kit, shell, theming, motion                          | `ui.md`            |
+| Formatter, imports, lint rules, git hooks, release age          | `code.md`          |
+| Issues, PRs, labels, Claude workflows, CI, deploys              | `github.md`        |
+| Commands, seeds, i18n, git, skills, MCP, lanes, tests, QA       | `workflow.md`      |
+| Performance targets, measurement, perf CI                       | `performance.md`   |
 
 Work lives in GitHub issues. Plan files in `.agents/plans/` are gitignored: a draft PR body or a parent issue holds the shared plan (`github.md`).
 

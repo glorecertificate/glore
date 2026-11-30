@@ -9,7 +9,7 @@ import { redirect, unstable_rethrow } from 'next/navigation'
 import { after, connection } from 'next/server'
 import { cache } from 'react'
 
-import { captureException } from '@sentry/nextjs'
+import { captureException, setTag, setUser } from '@sentry/nextjs'
 import { APIError } from 'better-auth/api'
 import { hashPassword } from 'better-auth/crypto'
 import { and, eq, ne, or } from 'drizzle-orm'
@@ -50,7 +50,10 @@ export const getAuthUser = cache(async () => {
       headers: await headers(),
       query: { disableCookieCache: true, disableRefresh: true },
     })
-    return session?.user ?? null
+    if (!session) return null
+    setUser({ id: session.user.id })
+    if (session.session.impersonatedBy) setTag('impersonating', true)
+    return session.user
   } catch (e) {
     unstable_rethrow(e)
     console.error('[auth] session lookup failed', e)

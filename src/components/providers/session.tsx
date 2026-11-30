@@ -2,11 +2,12 @@
 
 import { type Route } from 'next'
 import { useRouter } from 'next/navigation'
-import { createContext, use, useRef, useState, useTransition } from 'react'
+import { createContext, use, useEffect, useRef, useState, useTransition } from 'react'
 
 import { type User } from '@/db/queries/user'
 import { useCookies } from '@/hooks/use-cookies'
 import { APP_ROOT, ORGANIZATION_PARAM } from '@/lib/constants'
+import { reportClientUser } from '@/lib/error-reporting'
 import { prefetchFull } from '@/lib/prefetch'
 
 interface SessionContextValue {
@@ -32,6 +33,14 @@ const useSessionContext = (value: SessionContextValue) => {
     setPrev(value.user)
     setUser(value.user)
   }
+
+  const impersonating = value.impersonating ?? false
+  const userId = userState.id
+
+  useEffect(() => {
+    void reportClientUser(userId, impersonating)
+    return () => void reportClientUser(null)
+  }, [impersonating, userId])
 
   const organization = userState.organizations.find(({ id }) => id === orgId) ?? null
   const role = organization?.role ?? null
@@ -85,7 +94,7 @@ const useSessionContext = (value: SessionContextValue) => {
   }
 
   return {
-    impersonating: value.impersonating ?? false,
+    impersonating,
     user,
     setUser,
     organization,

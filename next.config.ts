@@ -46,6 +46,7 @@ const envSchema = z.object({
   SMTP_USER: z.email(),
   SMTP_PASSWORD: z.string().min(1),
   VERCEL_ENV: z.enum(['development', 'preview', 'production']).optional(),
+  VERCEL_URL: z.string().min(1).optional(),
 })
 
 if (!process.env.SKIP_ENV_VALIDATION) {
@@ -198,6 +199,12 @@ const createNextConfig = (phase: PHASE_TYPE) => {
 
   if (isDevServer) return config
 
+  const deployEnv = process.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT
+  const deploy = deployEnv && {
+    env: deployEnv,
+    url: process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
+  }
+
   return withSentryConfig(config, {
     authToken: process.env.SENTRY_AUTH_TOKEN,
     bundleSizeOptimizations: {
@@ -209,6 +216,7 @@ const createNextConfig = (phase: PHASE_TYPE) => {
     },
     org: 'guello',
     project: 'glore',
+    release: deploy ? { deploy } : undefined,
     silent: !process.env.SENTRY_AUTH_TOKEN,
     sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN },
     telemetry: false,

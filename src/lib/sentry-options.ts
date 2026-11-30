@@ -27,6 +27,7 @@ const scrubEvent = (event: ErrorEvent) => ({
   },
   message: redact(event.message),
   transaction: redact(event.transaction),
+  user: event.user?.id === undefined ? undefined : { id: String(event.user.id) },
   request: event.request && { method: event.request.method, url: redact(event.request.url?.split('?')[0]) },
 })
 

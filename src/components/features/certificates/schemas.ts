@@ -288,3 +288,32 @@ export const reviewFormSchema = z
   })
 
 export type ReviewFormValues = z.infer<typeof reviewFormSchema>
+
+export const correctionFormSchema = z
+  .object({
+    activityDuration: z
+      .number({ message: 'required' })
+      .int('invalidNumber')
+      .min(1, 'invalidNumber')
+      .max(MAX_DURATION_HOURS, 'invalidNumber'),
+    activityEndDate: z.iso.date({ message: 'required' }),
+    activityLocation: z.string().trim().min(1, 'required').max(255, 'tooLong'),
+    activityStartDate: z.iso.date({ message: 'required' }),
+    birthPlace: z.string().trim().max(100, 'tooLong'),
+    birthday: z.string(),
+    firstName: z.string().trim().min(1, 'required').max(100, 'tooLong'),
+    lastName: z.string().trim().max(100, 'tooLong'),
+    nationality: z.string(),
+    reason: z.string().trim().min(10, 'reasonTooShort').max(2000, 'tooLong'),
+    tasks: z
+      .array(z.object({ text: z.string().trim().min(1, 'required').max(MAX_TASK_LENGTH, 'tooLong') }))
+      .min(1, 'required')
+      .max(MAX_CERTIFICATE_TASKS, 'tooLong'),
+  })
+  .superRefine((values, context) => {
+    if (values.activityEndDate < values.activityStartDate) {
+      context.addIssue({ code: 'custom', message: 'endBeforeStart', path: ['activityEndDate'] })
+    }
+  })
+
+export type CorrectionFormValues = z.infer<typeof correctionFormSchema>

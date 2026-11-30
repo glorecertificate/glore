@@ -25,11 +25,17 @@ export const CertificateBand = async ({ id }: { id: number }) => {
     user.organizations.some(
       ({ id: orgId, role }) => orgId === certificate.organizationId && (role === 'admin' || role === 'representative')
     )
-  const holder = !isOwner && certificate.holder ? fullName(certificate.holder) : null
+  const canCorrect =
+    !isOwner &&
+    (canManage ||
+      (certificate.reviewerId === user.id &&
+        user.organizations.some(({ id: orgId, role }) => orgId === certificate.organizationId && role === 'tutor')))
+  const holderName = (certificate.isApproved && certificate.snapshot?.holder) || certificate.holder
+  const holder = !isOwner && holderName ? fullName(holderName) : null
 
   return (
     <DashboardHeader
-      actions={<CertificateActions canManage={canManage} certificate={certificate} />}
+      actions={<CertificateActions canCorrect={canCorrect} canManage={canManage} certificate={certificate} />}
       description={
         <span className="flex flex-col gap-3">
           <span>{holder ? `${holder} · ${certificate.organization.name}` : certificate.organization.name}</span>

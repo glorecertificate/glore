@@ -49,8 +49,8 @@ describe.skipIf(!isLocalDatabase)('certificate correction', () => {
 
   const reason = 'The holder name was misspelled on the certificate'
 
-  const issued = async () => {
-    const cert = await fixture.insertCertificate({ reviewer: 'tutorA', status: 'in_review' })
+  const issued = async (user: Parameters<Fixture['insertCertificate']>[0]['user'] = 'author') => {
+    const cert = await fixture.insertCertificate({ reviewer: 'tutorA', status: 'in_review', user })
     fixture.as('tutorA')
     const { error } = await review.approveCertificate(cert.id, {})
     if (error) throw new Error(`Approval failed: ${error.code}`)
@@ -113,6 +113,15 @@ describe.skipIf(!isLocalDatabase)('certificate correction', () => {
     expect((await correction.correctCertificate(cert.id, values)).error?.code).toBe('UNAUTHORIZED')
     expect((await fixture.reload(cert.id)).version).toBe(1)
     expect(putMock).not.toHaveBeenCalled()
+  })
+
+  it('denies a platform admin who holds the certificate', async () => {
+    const cert = await issued('platformAdmin')
+    fixture.as('platformAdmin')
+
+    const { error } = await correction.correctCertificate(cert.id, await valuesOf(cert.id, { lastName: 'Rossi' }))
+    expect(error?.code).toBe('FORBIDDEN')
+    expect((await fixture.reload(cert.id)).version).toBe(1)
   })
 
   it('denies the approving tutor once they are no longer a tutor of the organization', async () => {

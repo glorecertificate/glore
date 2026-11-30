@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl'
 import { featureCertificate, withdrawCertificate } from '@/actions/certificates/requests'
 import { revokeCertificate } from '@/actions/certificates/review'
 import { ImpersonationLockNote } from '@/components/features/admin/impersonation-lock-note'
+import { CorrectCertificateDialog } from '@/components/features/certificates/correct-dialog'
 import { MIN_REASON_LENGTH, ReasonDialog } from '@/components/features/certificates/reason-dialog'
 import { LucideIcon } from '@/components/icons/lucide'
 import { useSession } from '@/components/providers/session'
@@ -32,7 +33,15 @@ import { cn } from '@/lib/utils'
 const TOUCH =
   'relative h-9.5 pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-1.5'
 
-export const CertificateActions = ({ canManage, certificate }: { canManage: boolean; certificate: Certificate }) => {
+export const CertificateActions = ({
+  canCorrect,
+  canManage,
+  certificate,
+}: {
+  canCorrect: boolean
+  canManage: boolean
+  certificate: Certificate
+}) => {
   const t = useTranslations('CertificateDetail')
   const tWizard = useTranslations('CertificateWizard')
 
@@ -42,6 +51,7 @@ export const CertificateActions = ({ canManage, certificate }: { canManage: bool
   const [pending, startTransition] = useTransition()
   const [withdrawing, setWithdrawing] = useState(false)
   const [revoking, setRevoking] = useState(false)
+  const [correcting, setCorrecting] = useState(false)
 
   const isOwner = certificate.userId === user.id
   const canReview =
@@ -50,6 +60,7 @@ export const CertificateActions = ({ canManage, certificate }: { canManage: bool
   const canWithdraw = isOwner && certificate.isOpen
   const canFeature = isOwner && certificate.isApproved && !certificate.isDefault
   const canRevoke = canManage && certificate.isApproved
+  const canCorrectIssued = canCorrect && certificate.isApproved && Boolean(certificate.snapshot)
   const pdfHref = certificate.documentUrl ?? `/api/v1/certificates/${certificate.id}/pdf?download=1`
 
   const withdraw = () =>
@@ -78,7 +89,7 @@ export const CertificateActions = ({ canManage, certificate }: { canManage: bool
       return refresh()
     })
 
-  const hasMenu = canFeature || canWithdraw || canRevoke
+  const hasMenu = canFeature || canWithdraw || canCorrectIssued || canRevoke
   const canRequestNew = isOwner && (certificate.isRevoked || certificate.isRejected || certificate.isWithdrawn)
 
   return (
@@ -133,6 +144,12 @@ export const CertificateActions = ({ canManage, certificate }: { canManage: bool
                 {t('withdraw')}
               </DropdownMenuItem>
             )}
+            {canCorrectIssued && (
+              <DropdownMenuItem disabled={impersonating} onSelect={() => setCorrecting(true)}>
+                <LucideIcon name="file-pen-line" />
+                {t('correct')}
+              </DropdownMenuItem>
+            )}
             {canRevoke && (
               <DropdownMenuItem disabled={impersonating} onSelect={() => setRevoking(true)} variant="destructive">
                 <LucideIcon name="shield-off" />
@@ -142,7 +159,7 @@ export const CertificateActions = ({ canManage, certificate }: { canManage: bool
           </DropdownMenuContent>
         </DropdownMenu>
       )}
-      {(canFeature || canRevoke) && <ImpersonationLockNote className="basis-full" />}
+      {(canFeature || canCorrectIssued || canRevoke) && <ImpersonationLockNote className="basis-full" />}
 
       <AlertDialog onOpenChange={setWithdrawing} open={withdrawing}>
         <AlertDialogContent>
@@ -174,6 +191,10 @@ export const CertificateActions = ({ canManage, certificate }: { canManage: bool
         placeholder={t('revokePlaceholder')}
         title={t('revokeTitle')}
       />
+
+      {canCorrectIssued && (
+        <CorrectCertificateDialog certificate={certificate} onOpenChange={setCorrecting} open={correcting} />
+      )}
     </div>
   )
 }

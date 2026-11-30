@@ -1948,7 +1948,27 @@
     "issued": "Issued",
     "code": "Code",
     "moreActions": "More actions",
-    "requestNew": "Request a new certificate"
+    "requestNew": "Request a new certificate",
+    "correct": "Correct certificate",
+    "correctTitle": "Correct this certificate",
+    "correctDescription": "Fix a mistake in the holder or volunteering details. The certificate keeps its code, gets a new version number, and the holder gets an email.",
+    "correctLocked": "Skills, levels, the organization, the signatory and the issue date stay the same. To change them, revoke the certificate and issue a new one.",
+    "correctHolder": "Holder",
+    "correctFirstName": "First name",
+    "correctActivity": "Volunteering",
+    "correctReason": "Reason for the correction",
+    "correctReasonPlaceholder": "For example: the holder's last name was misspelled.",
+    "correctReasonHint": "The holder sees this reason.",
+    "correctConfirm": "Issue correction",
+    "correcting": "Correcting…",
+    "corrected": "Version {version} is issued",
+    "correctError": "The certificate could not be corrected. Try again.",
+    "correctActivityError": "The corrected activity is too short for a certificate.",
+    "correctConflict": "Someone else corrected this certificate. Reload the page and try again.",
+    "correctUnchanged": "Change at least one detail before you issue a correction.",
+    "version": "Version",
+    "versionValue": "{version}, corrected on {date}",
+    "correctTasksDescription": "Up to {max} tasks. Each one appears on the certificate."
   },
   "CertificateEligibility": {
     "title": "You cannot request a certificate yet",
@@ -1972,7 +1992,8 @@
     "minSkills": "Choose at least 3 skills.",
     "maxSkills": "Choose at most 4 skills.",
     "levelRequired": "Choose a description for this skill.",
-    "commentRequired": "Add a comment or a section note so the volunteer knows what to change."
+    "commentRequired": "Add a comment or a section note so the volunteer knows what to change.",
+    "reasonTooShort": "Write at least 10 characters."
   },
   "CertificateList": {
     "backTo": "Back to all certificates",

@@ -63,13 +63,14 @@ draft -> submitted -> in_review -> approved -> revoked
 
 ### Correction
 
-- Org managers, platform admins, and the tutor who approved it (while still a tutor of the org) correct an `approved` certificate with `correctCertificate` (`actions/certificates/correction.ts`). The holder cannot, and `canCorrectCertificate` (`helpers.ts`) is the gate.
+- Org managers, platform admins, and the approving tutor (while still an org tutor) correct an `approved` certificate with `correctCertificate` (`correction.ts`). `canCorrectCertificate` (`helpers.ts`) gates it and always refuses the holder.
 - Editable: holder name, birthday, birth place, nationality, activity dates, hours, location, and tasks. Skills, levels, descriptions, organization, signatory, and issue date stay locked, because `certificateCorrectionSchema` is strict.
 - It needs a reason of 10 or more characters, rechecks the activity rule, and refuses unchanged details.
 - The code stays. `version` goes up and `correctedAt` is set on the row and the snapshot. `certificate_corrections` keeps the replaced snapshot, the changed fields, the author, and the reason.
-- The new PDF uploads to `certificates/{handle}-v{version}-{random}.pdf` before the transaction, so each attempt owns its key, and is deleted again if the transaction fails. The update matches the expected `version`, so of two corrections of one version only the first commits and the other fails with `CONFLICT`. The old object is deleted after the commit.
+- Each attempt uploads its own `certificates/{handle}-v{version}-{random}.pdf` before the transaction and deletes it if the transaction fails. The update matches the expected `version`: one correction per version commits, a concurrent one gets `CONFLICT`. The old PDF goes after the commit.
 - `certificate.corrected` notifies the holder in-app and by email (`certificate/decision`, kind `corrected`) and the managers in-app. The admin audit lists it under certificates.
-- The PDF, the verify page, and the public profile show the version and the correction date. The public profile shows the holder name of the snapshot.
+- The PDF, the verify page, and the public profile show the version and the correction date, and the public profile the snapshot holder name.
+- UI: `CertificateBand` mirrors the gate, More actions opens `CorrectCertificateDialog` prefilled from the snapshot, the rail shows the version, and the band shows the snapshot holder name.
 
 ### Blind level choice
 

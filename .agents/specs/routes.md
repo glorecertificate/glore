@@ -102,7 +102,7 @@ Dashboard layout with an extra gate:
 | `/api/v1/invitations/[id]`      | GET      | Recipient opens a pending invitation (redirects to token)                                        |
 | `/api/v1/manifest`              | GET      | Dynamic PWA manifest (locale-aware, cached 1h)                                                   |
 | `/api/v1/session`               | GET      | Clears cookies of a stale session, then login                                                    |
-| `/api/v1/upload`                | POST     | R2 file upload (editors, rate limited)                                                           |
+| `/api/v1/upload`                | POST     | R2 file upload (editors, rate limited, first bytes must match the declared type)                 |
 | `/api/v1/certificates/[id]/pdf` | GET      | Certificate PDF on demand (`canViewCertificate`: holder, managers, reviewer, pool tutor, admins) |
 | `/api/v1/health`                | GET      | Health check (returns `{ status: 'ok' }`)                                                        |
 | `/api/v1/mail-preferences`      | POST     | One-click unsubscribe from a mail category (signed token)                                        |
@@ -139,6 +139,7 @@ Dashboard layout with an extra gate:
 - On Next 16.4 with Turbopack, lazily referenced client chunk scripts carry no `integrity`. They stay same-origin under `'self'`.
 - Never re-add `'unsafe-eval'` to production. If a dependency needs it at runtime, report it first.
 - `object-src` is `'none'`. The review preview shows the HTML `CertificatePage`, and no page embeds a PDF.
+- `connect-src` is `'self'` plus the R2 upload origin (`R2_ENDPOINT`, else the account endpoint), the `R2_PUBLIC_URL` origin, `https://*.ingest.de.sentry.io`, and `https://cloudflareinsights.com`. `img-src` is `'self' data: blob:` plus the `R2_PUBLIC_URL` origin, so an editor image inserted by external URL does not render. Add a host to `next.config.ts` only for a feature that needs it.
 - `frame-src` also lists the video hosts Plate's `parseVideoUrl` embeds (YouTube, Vimeo, Dailymotion, Youku, Coub). `media-src` allows `blob:` and `https:` for R2 audio and video.
 
 ## Navigation cache

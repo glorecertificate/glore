@@ -31,7 +31,10 @@ export const checkRateLimit = async (key: string, max: number, windowMs: number,
 
 export const clientAddress = async () => {
   const list = await headers()
-  return list.get('x-forwarded-for')?.split(',')[0]?.trim() || list.get('x-real-ip') || 'unknown'
+  const trusted = list.get('x-vercel-forwarded-for')?.split(',')[0]?.trim() || list.get('x-real-ip')
+  if (trusted) return trusted
+  if (process.env.NODE_ENV === 'production') return 'unknown'
+  return list.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
 }
 
 export const isRateLimited = async (key: string, max: number, windowMs: number) =>

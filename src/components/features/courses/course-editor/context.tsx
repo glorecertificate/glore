@@ -31,9 +31,10 @@ import {
 } from '@/components/features/courses/course-editor/translation-fields'
 import { type TranslatedField } from '@/components/features/translations/use-translate'
 import { type Course } from '@/db/queries/course'
+import { type EvaluationWrite, type LessonWrite, type QuestionOptionWrite } from '@/db/queries/course-write'
 import { Lesson, parseLesson } from '@/db/queries/lesson'
 import { SKILL_LEVELS } from '@/db/queries/skill-level-description'
-import { type TableInsert, type TableUpdate } from '@/db/types'
+import { type TableUpdate } from '@/db/types'
 import { DEFAULT_LOCALE, type IntlRecord, LOCALES } from '@/lib/i18n'
 import { hasText as hasTranslatableText } from '@/lib/translate'
 import { isTempId, tempId } from '@/lib/utils'
@@ -327,7 +328,7 @@ const useCourseProvider = (options: CourseProviderOptions) => {
     const initial = courseRef.current
     const { id, lessons } = current
 
-    const lessonsPayload: Array<{ tempKey?: number; value: TableInsert<'lessons'> & { id?: number } }> = []
+    const lessonsPayload: Array<{ tempKey?: number; value: LessonWrite }> = []
     const idMap = new Map<number, number>()
     const questionIdMap = new Map<number, number>()
     const optionIdMap = new Map<number, number>()
@@ -387,7 +388,7 @@ const useCourseProvider = (options: CourseProviderOptions) => {
             title: (lessonUpdates.title ?? lesson.title) as IntlRecord,
             courseId: id,
             sortOrder: (lessonUpdates.sortOrder as number | undefined) ?? lesson.sortOrder ?? lessonIndex + 1,
-          } as TableInsert<'lessons'> & { id?: number },
+          } as unknown as LessonWrite,
         })
       }
     }
@@ -450,27 +451,29 @@ const useCourseProvider = (options: CourseProviderOptions) => {
               const result = await upsertQuestions([
                 {
                   lessonId,
-                  description: mergeLocale(q.description as IntlRecord, undefined, locale),
+                  description: mergeLocale(q.description as IntlRecord, undefined, locale) as IntlRecord,
                   explanation: mergeLocale(q.explanation as IntlRecord | null | undefined, null, locale),
                 },
-              ] as unknown as TableInsert<'questions'>[])
+              ])
+              if ('error' in result) throw result.error
               questionId = result.data[0]?.id ?? q.id
               if (questionId !== q.id) questionIdMap.set(q.id, questionId)
             }
 
             if (existing && questionChanged) {
-              await upsertQuestions([
+              const result = await upsertQuestions([
                 {
                   id: q.id,
                   lessonId,
-                  description: mergeLocale(q.description as IntlRecord, existing.description, locale),
+                  description: mergeLocale(q.description as IntlRecord, existing.description, locale) as IntlRecord,
                   explanation: mergeLocale(
                     q.explanation as IntlRecord | null | undefined,
                     existing.explanation ?? null,
                     locale
                   ),
                 },
-              ] as unknown as TableInsert<'questions'>[])
+              ])
+              if ('error' in result) throw result.error
             }
 
             if (isTempId(questionId)) return
@@ -483,7 +486,7 @@ const useCourseProvider = (options: CourseProviderOptions) => {
               return ids
             }, [])
 
-            const optionsToUpsert = q.options.reduce<Array<{ tempId?: number; value: Record<string, unknown> }>>(
+            const optionsToUpsert = q.options.reduce<Array<{ tempId?: number; value: QuestionOptionWrite }>>(
               (rows, o) => {
                 const existingOption = initialOptionMap.get(o.id)
                 const changed =
@@ -501,7 +504,7 @@ const useCourseProvider = (options: CourseProviderOptions) => {
                       o.content as IntlRecord,
                       existingOption?.content as IntlRecord | undefined,
                       locale
-                    ),
+                    ) as IntlRecord,
                     isCorrect: !!o.isCorrect,
                   },
                 })
@@ -511,9 +514,8 @@ const useCourseProvider = (options: CourseProviderOptions) => {
             )
 
             if (optionsToUpsert.length > 0) {
-              const result = await upsertQuestionOptions(
-                optionsToUpsert.map(row => row.value) as unknown as TableInsert<'question_options'>[]
-              )
+              const result = await upsertQuestionOptions(optionsToUpsert.map(row => row.value))
+              if ('error' in result) throw result.error
               for (const [i, row] of optionsToUpsert.entries()) {
                 const realId = result.data[i]?.id
                 if (row.tempId !== undefined && realId !== undefined) optionIdMap.set(row.tempId, realId)
@@ -527,7 +529,7 @@ const useCourseProvider = (options: CourseProviderOptions) => {
         const currentEvalIds = new Set(lesson.evaluations.map(e => e.id))
         const removedEvalIds = [...initialEvalIds].filter(eId => !currentEvalIds.has(eId))
 
-        const evalsToUpsert = lesson.evaluations.reduce<Array<{ tempKey?: number; value: Record<string, unknown> }>>(
+        const evalsToUpsert = lesson.evaluations.reduce<Array<{ tempKey?: number; value: EvaluationWrite }>>(
           (rows, e) => {
             const existing = initialEvalMap.get(e.id)
             if (existing && existing.description?.[locale] === (e.description as IntlRecord | undefined)?.[locale]) {
@@ -538,7 +540,7 @@ const useCourseProvider = (options: CourseProviderOptions) => {
               value: {
                 id: existing ? e.id : undefined,
                 lessonId,
-                description: mergeLocale(e.description as IntlRecord, existing?.description, locale),
+                description: mergeLocale(e.description as IntlRecord, existing?.description, locale) as IntlRecord,
               },
             })
             return rows
@@ -547,9 +549,8 @@ const useCourseProvider = (options: CourseProviderOptions) => {
         )
 
         if (evalsToUpsert.length > 0) {
-          const result = await upsertEvaluations(
-            evalsToUpsert.map(({ value }) => value) as unknown as TableInsert<'evaluations'>[]
-          )
+          const result = await upsertEvaluations(evalsToUpsert.map(({ value }) => value))
+          if ('error' in result) throw result.error
           for (const [i, { tempKey }] of evalsToUpsert.entries()) {
             const realId = result.data[i]?.id
             if (tempKey !== undefined && realId !== undefined) evaluationIdMap.set(tempKey, realId)
@@ -574,8 +575,9 @@ const useCourseProvider = (options: CourseProviderOptions) => {
                 initialLesson?.assessment?.description,
                 locale
               ),
-            } as TableInsert<'assessments'>)
-            const realId = 'data' in result ? result.data?.id : undefined
+            })
+            if ('error' in result) throw result.error
+            const realId = result.data?.id
             if (realId !== undefined && realId !== lesson.assessment.id) {
               assessmentIdMap.set(lesson.assessment.id, realId)
             }
@@ -733,7 +735,7 @@ const useCourseProvider = (options: CourseProviderOptions) => {
           return {
             ...e,
             id: remapId(evaluationIdMap, e.id),
-            description: mergeLocale(e.description as IntlRecord, existing?.description, locale),
+            description: mergeLocale(e.description as IntlRecord, existing?.description, locale) as IntlRecord,
           }
         }),
         assessment: lesson.assessment

@@ -24,6 +24,13 @@ import {
 import { languageChanges } from '@/db/queries/content-translation'
 import { type Course, parseCourse } from '@/db/queries/course'
 import { isCourseTitleValid, isReservedSlug, sanitizeOutcomes } from '@/db/queries/course-editing'
+import {
+  assessmentWriteSchema,
+  evaluationWriteSchema,
+  lessonWriteSchema,
+  questionOptionWriteSchema,
+  questionWriteSchema,
+} from '@/db/queries/course-write'
 import { DEFAULT_LESSON, parseLesson } from '@/db/queries/lesson'
 import { hasEveryLevelDescription } from '@/db/queries/skill-choice'
 import { SKILL_LEVELS, SKILL_LEVEL_DESCRIPTION_MAX_LENGTH } from '@/db/queries/skill-level-description'
@@ -40,6 +47,25 @@ import { type TableInsert, type TableUpdate } from '@/db/types'
 import { CacheTag, courseTag } from '@/lib/cache'
 import { type IntlRecord, LOCALES } from '@/lib/i18n'
 import { isTempId, omit } from '@/lib/utils'
+
+class RowNotFoundError extends Error {}
+
+const invalidInput = () => ({ error: { code: 'INVALID_INPUT', message: 'Invalid course content' } })
+
+const requireRow = <T>(rows: T[]) => {
+  const [row] = rows
+  if (!row) throw new RowNotFoundError()
+  return row
+}
+
+const writeRows = async <T>(write: () => Promise<T>) => {
+  try {
+    return { data: await write() }
+  } catch (e) {
+    if (e instanceof RowNotFoundError) return { error: { code: 'NOT_FOUND', message: 'Row not found in its parent' } }
+    throw e
+  }
+}
 
 const nextActiveSortOrder = async () => {
   const result = await db
@@ -289,23 +315,41 @@ export const deleteCourse = async (id: number) => {
   }
 }
 
-export const upsertLessons = async (values: Array<TableInsert<'lessons'> & { id?: number }>) => {
+export const upsertLessons = async (input: z.input<typeof lessonWriteSchema>) => {
   await requireEditor()
-  const result = await transaction(tx =>
-    mapSequential(values, ({ id, ...set }) =>
-      isTempId(id)
-        ? tx.insert(lessons).values(set).returning()
-        : tx
-            .update(lessons)
-            .set(set)
-            .where(eq(lessons.id, id as number))
-            .returning()
+  const parsed = lessonWriteSchema.safeParse(input)
+  if (!parsed.success) return invalidInput()
+  const values = parsed.data
+  const written = await writeRows(() =>
+    transaction(tx =>
+      mapSequential(values, async ({ id, courseId, ...set }) =>
+        parseLesson(
+          requireRow(
+            isTempId(id)
+              ? await tx
+                  .insert(lessons)
+                  .values({
+                    ...set,
+                    courseId,
+                    title: set.title as IntlRecord,
+                    content: set.content as IntlRecord | null,
+                  })
+                  .returning()
+              : await tx
+                  .update(lessons)
+                  .set({ ...set, title: set.title as IntlRecord, content: set.content as IntlRecord | null })
+                  .where(and(eq(lessons.id, id as number), eq(lessons.courseId, courseId)))
+                  .returning()
+          )
+        )
+      )
     )
   )
+  if ('error' in written) return written
 
   revalidateCourseSlugs(await slugsByCourseIds(values.map(({ courseId }) => courseId)))
 
-  return { data: result.map(rows => (rows[0] ? parseLesson(rows[0]) : null)) }
+  return written
 }
 
 export const deleteLessons = async (rawIds: number[]) => {
@@ -329,24 +373,42 @@ export const reorderCourses = async (items: Pick<Course, 'id' | 'slug'>[]) => {
   return { data: true }
 }
 
-export const upsertQuestions = async (values: Array<TableInsert<'questions'> & { id?: number }>) => {
+export const upsertQuestions = async (input: z.input<typeof questionWriteSchema>) => {
   await requireEditor()
-  const result = await transaction(tx =>
-    mapSequential(values, ({ id, ...set }) =>
-      isTempId(id)
-        ? tx
-            .insert(questions)
-            .values(set as TableInsert<'questions'>)
-            .returning({ id: questions.id, description: questions.description, explanation: questions.explanation })
-        : tx
-            .update(questions)
-            .set(set)
-            .where(eq(questions.id, id as number))
-            .returning({ id: questions.id, description: questions.description, explanation: questions.explanation })
+  const parsed = questionWriteSchema.safeParse(input)
+  if (!parsed.success) return invalidInput()
+  const values = parsed.data
+  const returning = { id: questions.id, description: questions.description, explanation: questions.explanation }
+  const written = await writeRows(() =>
+    transaction(tx =>
+      mapSequential(values, async ({ id, lessonId, ...set }) =>
+        requireRow(
+          isTempId(id)
+            ? await tx
+                .insert(questions)
+                .values({
+                  ...set,
+                  lessonId,
+                  description: set.description as IntlRecord,
+                  explanation: set.explanation as IntlRecord | null,
+                })
+                .returning(returning)
+            : await tx
+                .update(questions)
+                .set({
+                  ...set,
+                  description: set.description as IntlRecord,
+                  explanation: set.explanation as IntlRecord | null,
+                })
+                .where(and(eq(questions.id, id as number), eq(questions.lessonId, lessonId)))
+                .returning(returning)
+        )
+      )
     )
   )
+  if ('error' in written) return written
   revalidateCourseSlugs(await slugsByLessonIds(values.map(({ lessonId }) => lessonId)))
-  return { data: result.map(rows => rows[0] ?? null) }
+  return written
 }
 
 export const deleteQuestions = async (rawIds: number[]) => {
@@ -358,24 +420,32 @@ export const deleteQuestions = async (rawIds: number[]) => {
   return { data: true }
 }
 
-export const upsertQuestionOptions = async (values: Array<TableInsert<'question_options'> & { id?: number }>) => {
+export const upsertQuestionOptions = async (input: z.input<typeof questionOptionWriteSchema>) => {
   await requireEditor()
-  const result = await transaction(tx =>
-    mapSequential(values, ({ id, ...set }) =>
-      isTempId(id)
-        ? tx
-            .insert(questionOptions)
-            .values(set as TableInsert<'question_options'>)
-            .returning({ id: questionOptions.id })
-        : tx
-            .update(questionOptions)
-            .set(set)
-            .where(eq(questionOptions.id, id as number))
-            .returning({ id: questionOptions.id })
+  const parsed = questionOptionWriteSchema.safeParse(input)
+  if (!parsed.success) return invalidInput()
+  const values = parsed.data
+  const written = await writeRows(() =>
+    transaction(tx =>
+      mapSequential(values, async ({ id, questionId, ...set }) =>
+        requireRow(
+          isTempId(id)
+            ? await tx
+                .insert(questionOptions)
+                .values({ ...set, questionId, content: set.content as IntlRecord })
+                .returning({ id: questionOptions.id })
+            : await tx
+                .update(questionOptions)
+                .set({ ...set, content: set.content as IntlRecord })
+                .where(and(eq(questionOptions.id, id as number), eq(questionOptions.questionId, questionId)))
+                .returning({ id: questionOptions.id })
+        )
+      )
     )
   )
+  if ('error' in written) return written
   revalidateCourseSlugs(await slugsByQuestionIds(values.map(({ questionId }) => questionId)))
-  return { data: result.map(rows => rows[0] ?? null) }
+  return written
 }
 
 export const deleteQuestionOptions = async (rawIds: number[]) => {
@@ -387,24 +457,33 @@ export const deleteQuestionOptions = async (rawIds: number[]) => {
   return { data: true }
 }
 
-export const upsertEvaluations = async (values: Array<TableInsert<'evaluations'> & { id?: number }>) => {
+export const upsertEvaluations = async (input: z.input<typeof evaluationWriteSchema>) => {
   await requireEditor()
-  const result = await transaction(tx =>
-    mapSequential(values, ({ id, ...set }) =>
-      isTempId(id)
-        ? tx
-            .insert(evaluations)
-            .values(set as TableInsert<'evaluations'>)
-            .returning({ id: evaluations.id, description: evaluations.description })
-        : tx
-            .update(evaluations)
-            .set(set)
-            .where(eq(evaluations.id, id as number))
-            .returning({ id: evaluations.id, description: evaluations.description })
+  const parsed = evaluationWriteSchema.safeParse(input)
+  if (!parsed.success) return invalidInput()
+  const values = parsed.data
+  const returning = { id: evaluations.id, description: evaluations.description }
+  const written = await writeRows(() =>
+    transaction(tx =>
+      mapSequential(values, async ({ id, lessonId, ...set }) =>
+        requireRow(
+          isTempId(id)
+            ? await tx
+                .insert(evaluations)
+                .values({ ...set, lessonId, description: set.description as IntlRecord })
+                .returning(returning)
+            : await tx
+                .update(evaluations)
+                .set({ ...set, description: set.description as IntlRecord })
+                .where(and(eq(evaluations.id, id as number), eq(evaluations.lessonId, lessonId)))
+                .returning(returning)
+        )
+      )
     )
   )
+  if ('error' in written) return written
   revalidateCourseSlugs(await slugsByLessonIds(values.map(({ lessonId }) => lessonId)))
-  return { data: result.map(rows => rows[0] ?? null) }
+  return written
 }
 
 export const deleteEvaluations = async (rawIds: number[]) => {
@@ -416,21 +495,23 @@ export const deleteEvaluations = async (rawIds: number[]) => {
   return { data: true }
 }
 
-export const upsertAssessment = async ({ id, ...set }: TableInsert<'assessments'> & { id?: number }) => {
+export const upsertAssessment = async (input: z.input<typeof assessmentWriteSchema>) => {
   await requireEditor()
+  const parsed = assessmentWriteSchema.safeParse(input)
+  if (!parsed.success) return invalidInput()
+  const { id, lessonId, ...set } = parsed.data
+  const description = set.description as IntlRecord | null | undefined
+  const returning = { id: assessments.id, description: assessments.description }
   const results = await (isTempId(id)
-    ? db
-        .insert(assessments)
-        .values(set as TableInsert<'assessments'>)
-        .returning({ id: assessments.id, description: assessments.description })
+    ? db.insert(assessments).values({ lessonId, description }).returning(returning)
     : db
         .update(assessments)
-        .set(set)
-        .where(eq(assessments.id, id as number))
-        .returning({ id: assessments.id, description: assessments.description }))
+        .set({ description })
+        .where(and(eq(assessments.id, id as number), eq(assessments.lessonId, lessonId)))
+        .returning(returning))
   const assessment = results[0]
   if (!assessment) return { error: { code: 'INSERT_FAILED', message: 'Failed to upsert assessment' } }
-  revalidateCourseSlugs(await slugsByLessonIds([set.lessonId]))
+  revalidateCourseSlugs(await slugsByLessonIds([lessonId]))
   return { data: assessment }
 }
 

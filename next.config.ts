@@ -46,7 +46,7 @@ const envSchema = z.object({
   SMTP_USER: z.email(),
   SMTP_PASSWORD: z.string().min(1),
   VERCEL_ENV: z.enum(['development', 'preview', 'production']).optional(),
-  VERCEL_URL: z.string().min(1).optional(),
+  VERCEL_URL: z.string().optional(),
 })
 
 if (!process.env.SKIP_ENV_VALIDATION) {

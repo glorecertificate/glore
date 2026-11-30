@@ -1,5 +1,13 @@
 import { COOKIE_OPTIONS, type CookieName, type CookieOptions, type CookieValue, prefixCookieName } from '@/lib/cookies'
 
+const decodeCookie = (raw: string) => {
+  try {
+    return decodeURIComponent(raw)
+  } catch {
+    return undefined
+  }
+}
+
 /**
  * Provides a custom cookie store providing methods to manage cookies in the browser.
  */
@@ -20,7 +28,8 @@ export const useCookies = () => ({
     for (let chunk of chunks) {
       while (chunk.startsWith(' ')) chunk = chunk.substring(1)
       if (!chunk.startsWith(`${cookieKey}=`)) continue
-      const text = decodeURIComponent(chunk.substring(cookieKey.length + 1, chunk.length))
+      const text = decodeCookie(chunk.substring(cookieKey.length + 1))
+      if (text === undefined) break
       try {
         value = JSON.parse(text)
       } catch {

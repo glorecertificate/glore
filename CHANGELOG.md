@@ -1,5 +1,31 @@
 # Changelog
 
+## [0.8.0](https://github.com/glorecertificate/glore/compare/v0.7.9...v0.8.0) (2026-11-30)
+
+### Features
+
+- Correct an issued certificate from its detail page (#294) ([20d68a1](https://github.com/glorecertificate/glore/commit/20d68a17a72b7fe6585c1e94a85e87c7e2ff5ece)), references [#294](https://github.com/glorecertificate/glore/issues/294)
+- Correct an issued certificate with a new version (#293) ([63f5c79](https://github.com/glorecertificate/glore/commit/63f5c79de1533621d583f02571c0d3a71178efce)), references [#293](https://github.com/glorecertificate/glore/issues/293)
+
+### Fixes
+
+- Add meta descriptions to the public pages (#291) ([d1deff0](https://github.com/glorecertificate/glore/commit/d1deff03f70ffedfe4d3956938f8b58f03da5190)), references [#291](https://github.com/glorecertificate/glore/issues/291)
+- Ignore malformed cookie values in useCookies (#298) ([42dea12](https://github.com/glorecertificate/glore/commit/42dea122da4c6ae07b9d739e3213a9b37683b0dc)), references [#298](https://github.com/glorecertificate/glore/issues/298)
+- Scrub emails and constraint values from sentry events (#299) ([cbffcac](https://github.com/glorecertificate/glore/commit/cbffcaccd99846886f78d94b2d927ad556741e8b)), references [#299](https://github.com/glorecertificate/glore/issues/299)
+- Seed skill level descriptions with the demo data (#286) ([88241b8](https://github.com/glorecertificate/glore/commit/88241b8ffe445f39e21b432a7a28442e761a6a94)), references [#286](https://github.com/glorecertificate/glore/issues/286)
+
+### Performance
+
+- Send the invite and join pages only the messages they use (#292) ([119708b](https://github.com/glorecertificate/glore/commit/119708b6dc1727786178e44e5b000c9a1da71e15)), references [#292](https://github.com/glorecertificate/glore/issues/292)
+
+### CI
+
+- Mark the mocked certificate approved in the pdf rate limit test (#295) ([9bb5666](https://github.com/glorecertificate/glore/commit/9bb5666eaedbca59c56804753d186a3355b698e7)), references [#295](https://github.com/glorecertificate/glore/issues/295)
+
+### Other
+
+- Report server and browser errors to Sentry (#296) ([5614609](https://github.com/glorecertificate/glore/commit/561460912b7c6d0e7993e7e129243e168993209e)), references [#296](https://github.com/glorecertificate/glore/issues/296)
+
 ## [0.7.9](https://github.com/glorecertificate/glore/compare/v0.7.8...v0.7.9) (2026-11-29)
 
 ### Features

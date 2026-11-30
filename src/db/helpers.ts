@@ -1,5 +1,6 @@
 import { unstable_rethrow } from 'next/navigation'
 
+import { captureException } from '@sentry/nextjs'
 import { DrizzleQueryError } from 'drizzle-orm/errors'
 
 import { IMPERSONATION_LOCKED } from '@/lib/constants'
@@ -72,23 +73,32 @@ const errorCode = (error: Error): QueryErrorCode | typeof IMPERSONATION_LOCKED =
   return messageCode(message) ?? 'QUERY_ERROR'
 }
 
+const QUIET_APP_CODES = new Set<QueryErrorCode>(['CONFLICT', 'NOT_FOUND', 'UNAUTHORIZED'])
+
 const appError = (error: Error) => {
   const code = errorCode(error)
   if (code === IMPERSONATION_LOCKED) return { code, message: error.message }
   if (code === 'QUERY_ERROR') console.error('[query] unclassified error', { message: error.message, name: error.name })
+  if (!QUIET_APP_CODES.has(code)) captureException(error)
   return { code, message: DATABASE_ERROR_MESSAGES[code] }
 }
 
 const logDatabaseError = (error: Error, code: QueryErrorCode) => {
   const cause = databaseCause(error)
-  console.error('[db] query failed', {
+  const details = {
     code,
     constraint: field(cause, 'constraint'),
     message: field(cause, 'message'),
     query: error instanceof DrizzleQueryError ? error.query : undefined,
     sqlState: sqlState(error),
     table: field(cause, 'table'),
-  })
+  }
+  console.error('[db] query failed', details)
+  if (code === 'CONFLICT') return
+  const message = details.sqlState?.startsWith('22') ? DATABASE_ERROR_MESSAGES[code] : details.message
+  const report = new Error(message ?? DATABASE_ERROR_MESSAGES[code])
+  report.name = 'DatabaseError'
+  captureException(report, { extra: { ...details, message }, tags: { code, sqlState: details.sqlState } })
 }
 
 export const queryError = (e: unknown) => {

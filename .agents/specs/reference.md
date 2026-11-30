@@ -126,6 +126,15 @@ export const findUser = async (id: string, { cache = true } = {}) => {
 - The admin layout calls `notFound()` when `!user.isAdmin`, and the certificates layout when `user.canEdit`.
 - User feedback uses `sonner`: `toast.success()` and `toast.error()`.
 
+### Error reporting (Sentry)
+
+- `@sentry/nextjs` reports to the Sentry project `glore` (org `guello`, EU), which emails the owner per new issue.
+- Server: `src/instrumentation.ts` and `onRequestError`. Browser: `src/lib/error-reporting.ts` loads the SDK after the `load` event, so it adds no script before hydration. Uncaught browser errors before `load` are lost.
+- `scrubEvent` (`src/lib/sentry-options.ts`) cuts Drizzle `params` from each event and drops breadcrumb data, request headers, and query strings.
+- `ErrorActions` reports only errors without a `digest`: `onRequestError` already reported the server ones.
+- Reported: `queryError` database errors except `CONFLICT` (a fixed message for SQLSTATE `22xxx`), app errors except `CONFLICT`, `NOT_FOUND`, and `UNAUTHORIZED`, `STORAGE_FAILED` with its `cause`, and failed `getAuthUser` lookups. Expected codes stay quiet.
+- New failure paths call `captureException` (server) or `reportClientError` (browser), never for expected outcomes.
+
 ## Environment variables
 
 - Every environment variable the Next.js app uses MUST be declared in the Zod schema in `next.config.ts`.
@@ -135,6 +144,9 @@ export const findUser = async (id: string, { cache = true } = {}) => {
 - Values: `mailpit` delivers to the `pnpm run mail:up` inbox (`localhost:1025`), `log` only logs `[mail] <template> to <recipient>: <subject>`. `smtp` is the default and sends through Nodemailer.
 - `VERCEL_ENV` is set by Vercel. `next.config.ts` builds `/dev/ui` only when it is `preview` (and on the dev server), so production and CI builds exclude the route and its chunks.
 - `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` is the Cloudflare Web Analytics site token of one environment: production, preview, or qa. Each environment has its own site. The root layout loads the beacon only in production builds that have the token, so dev and CI send nothing. The CSP allows `https://static.cloudflareinsights.com`.
+- `NEXT_PUBLIC_SENTRY_DSN` is set in Vercel for production, preview, and `qa`. Unset, nothing reports.
+- `NEXT_PUBLIC_SENTRY_ENVIRONMENT` comes from `deploy.yml` (`qa`, `preview`, `production`), because `VERCEL_ENV` is `preview` for both `qa` and the preview. Unset, it is `development`.
+- `SENTRY_AUTH_TOKEN` (repository secret) lets the build upload source maps. Unset, it makes none.
 - `TEST_EMAIL` is read only by scripts (`db:seed:demo`), so it stays out of the schema.
 
 ### Validation and files

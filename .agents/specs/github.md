@@ -93,6 +93,7 @@ Both workflows use `anthropics/claude-code-action` with the Claude GitHub app, s
 ## Deploys
 
 - `deploy.yml` takes a `migrate` input, false by default. When true, it runs `pnpm exec dotenv -e .vercel/.env.<target>.local -- pnpm exec drizzle-kit migrate` after `vercel pull` and before `vercel build`. The build prerenders against the migrated database.
+- The build step gets `SENTRY_AUTH_TOKEN` from the repository secrets (`secrets: inherit` in `ci.yml`, `promote.yml`, and `release.yml`) and sets `NEXT_PUBLIC_SENTRY_ENVIRONMENT` to the `environment` input.
 - Migrations read `DATABASE_URL` from the pulled env file. `drizzle.config.ts` reads no unpooled variable. The workflow never prints or uploads the env file.
 - `qa` is a second Vercel project with its own database, bucket, and mail inbox. `deploy.yml` fails when the `qa` project id is the main project id, or when `APP_URL` is not the URL of `qa` or the preview.
 - The preview changes only through `promote.yml`. Production deploys only on a `v*` tag, one at a time, and never cancels. Nobody but the owner takes a manual step.

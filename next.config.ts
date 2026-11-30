@@ -1,6 +1,7 @@
 import { type NextConfig } from 'next'
 import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD, type PHASE_TYPE } from 'next/constants'
 
+import { withSentryConfig } from '@sentry/nextjs/config'
 import nextIntl from 'next-intl/plugin'
 import z from 'zod'
 
@@ -30,12 +31,15 @@ const envSchema = z.object({
   GEMINI_MODEL: z.string().min(1).optional(),
   MAIL_TRANSPORT: z.enum(['smtp', 'log', 'mailpit']).optional(),
   NEXT_PUBLIC_CF_ANALYTICS_TOKEN: z.string().min(1).optional(),
+  NEXT_PUBLIC_SENTRY_DSN: z.url().optional(),
+  NEXT_PUBLIC_SENTRY_ENVIRONMENT: z.enum(['qa', 'preview', 'production']).optional(),
   R2_ACCOUNT_ID: z.string().regex(/^[0-9a-f]{32}$/u),
   R2_ACCESS_KEY_ID: z.string().regex(/^[0-9a-f]{32}$/u),
   R2_SECRET_ACCESS_KEY: z.string().regex(/^[0-9a-f]{64}$/u),
   R2_ENDPOINT: z.url().optional(),
   R2_BUCKET_NAME: z.string().regex(/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/u),
   R2_PUBLIC_URL: z.url(),
+  SENTRY_AUTH_TOKEN: z.string().min(1).optional(),
   SMTP_HOST: z.string().min(1),
   SMTP_PORT: z.enum(['25', '465', '587']),
   SMTP_SENDER: z.string().min(1),
@@ -181,7 +185,7 @@ const createNextConfig = (phase: PHASE_TYPE) => {
     }),
   ]
 
-  return plugins.reduce<NextConfig>((config, next) => next(config), {
+  const config = plugins.reduce<NextConfig>((current, next) => next(current), {
     ...nextConfig,
     allowedDevOrigins,
     pageExtensions: ['tsx', 'ts', 'jsx', 'js', ...(showCatalog ? ['dev.tsx'] : [])],
@@ -190,6 +194,25 @@ const createNextConfig = (phase: PHASE_TYPE) => {
     typescript: {
       tsconfigPath,
     },
+  })
+
+  if (isDevServer) return config
+
+  return withSentryConfig(config, {
+    authToken: process.env.SENTRY_AUTH_TOKEN,
+    bundleSizeOptimizations: {
+      excludeDebugStatements: true,
+      excludeReplayIframe: true,
+      excludeReplayShadowDom: true,
+      excludeReplayWorker: true,
+      excludeTracing: true,
+    },
+    org: 'guello',
+    project: 'glore',
+    silent: !process.env.SENTRY_AUTH_TOKEN,
+    sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN },
+    telemetry: false,
+    widenClientFileUpload: true,
   })
 }
 

@@ -128,10 +128,10 @@ export const findUser = async (id: string, { cache = true } = {}) => {
 
 ### Error reporting (Sentry)
 
-- `@sentry/nextjs` reports to the Sentry project `glore` (org `guello`, EU), which emails the owner per new issue.
-- Server: `src/instrumentation.ts` and `onRequestError`. Browser: `src/lib/error-reporting.ts` loads the SDK after the `load` event, so it adds no script before hydration. Uncaught browser errors before `load` are lost.
-- `scrubEvent` (`src/lib/sentry-options.ts`) cuts Drizzle `params` from each event, drops breadcrumb data, and keeps only the request method and path.
-- `ErrorActions` reports only errors without a `digest`: `onRequestError` already reported the server ones.
+- The Sentry project `glore` (org `guello`, EU) gets the reports and emails the owner per new issue.
+- Server: `src/instrumentation.ts` and `onRequestError`. Browser: `src/lib/error-reporting.ts` loads the SDK after `load`, which adds no script before hydration but loses uncaught errors before `load`.
+- `scrubEvent` (`src/lib/sentry-options.ts`) cuts Drizzle `params` from each event, drops breadcrumb data, keeps only the request method and path, and masks `invite`, `join`, and `reset-password` tokens.
+- `ErrorActions` skips errors with a `digest`, which `onRequestError` already reported.
 - Reported: `queryError` database errors except `CONFLICT` (a fixed message for SQLSTATE `22xxx`), app errors except `CONFLICT`, `NOT_FOUND`, and `UNAUTHORIZED`, `STORAGE_FAILED` with its `cause`, and failed `getAuthUser` lookups. Expected codes stay quiet.
 - New failure paths call `captureException` (server) or `reportClientError` (browser), never for expected outcomes.
 

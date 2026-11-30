@@ -2,7 +2,9 @@ import { type ErrorEvent } from '@sentry/nextjs'
 
 const QUERY_PARAMS = /\nparams: [\s\S]*$/u
 
-const redact = (text?: string) => text?.replace(QUERY_PARAMS, '')
+const TOKEN_PATHS = /\/(invite|join|reset-password)\/[^/?#\s]+/gu
+
+const redact = (text?: string) => text?.replace(QUERY_PARAMS, '').replace(TOKEN_PATHS, '/$1/[token]')
 
 const scrubEvent = (event: ErrorEvent) => ({
   ...event,
@@ -15,7 +17,8 @@ const scrubEvent = (event: ErrorEvent) => ({
     values: event.exception.values?.map(value => ({ ...value, value: redact(value.value) })),
   },
   message: redact(event.message),
-  request: event.request && { method: event.request.method, url: event.request.url?.split('?')[0] },
+  transaction: redact(event.transaction),
+  request: event.request && { method: event.request.method, url: redact(event.request.url?.split('?')[0]) },
 })
 
 export const sentryOptions = {

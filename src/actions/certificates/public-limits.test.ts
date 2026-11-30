@@ -102,7 +102,7 @@ describe.skipIf(!isLocalDatabase)('public certificate routes under a rate limit'
   it('limits the certificate PDF route per address before rendering', async () => {
     vi.doMock('@/actions/certificates/queries', async importOriginal => ({
       ...(await importOriginal<typeof import('@/actions/certificates/queries')>()),
-      findCertificate: () => Promise.resolve({ data: { isRevoked: false }, error: null }),
+      findCertificate: () => Promise.resolve({ data: { isApproved: true, isRevoked: false }, error: null }),
     }))
     vi.resetModules()
     const { GET } = await import('@/app/api/v1/certificates/[id]/pdf/route')

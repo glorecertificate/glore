@@ -15,16 +15,12 @@ const scrubEvent = (event: ErrorEvent) => ({
     values: event.exception.values?.map(value => ({ ...value, value: redact(value.value) })),
   },
   message: redact(event.message),
-  request: event.request && {
-    ...event.request,
-    headers: undefined,
-    query_string: undefined,
-    url: event.request.url?.split('?')[0],
-  },
+  request: event.request && { method: event.request.method, url: event.request.url?.split('?')[0] },
 })
 
 export const sentryOptions = {
   beforeSend: scrubEvent,
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
   environment: process.env.NEXT_PUBLIC_SENTRY_ENVIRONMENT ?? 'development',
+  sendDefaultPii: false,
 }

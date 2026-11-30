@@ -5,6 +5,7 @@ import { useRef } from 'react'
 import { type Locale, useTranslations } from 'next-intl'
 
 import { useTranslate } from '@/components/features/translations/use-translate'
+import { LanguagesIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -69,7 +70,7 @@ export const GroupFieldTranslate = <F extends string>({
           <Button
             className="disabled:pointer-events-none disabled:opacity-100"
             disabled={running}
-            icon="languages"
+            icon={<LanguagesIcon />}
             loading={running}
             size="xs"
             spinner="size-3.5"

@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { getDocEditor, loadDocCategories } from '@/actions/docs-core'
 import { DocsList } from '@/components/features/docs/docs-list'
 import { CategoryManagerTrigger } from '@/components/features/docs/page-controls'
-import { LucideIcon } from '@/components/icons/lucide'
+import { BookOpenIcon } from '@/components/icons/registry'
 import { DashboardPage } from '@/components/layout/dashboard-page'
 import { PageTitle } from '@/components/layout/page-title'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
@@ -26,7 +26,7 @@ const DocsPageContent = async () => {
     <Empty className="border">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <LucideIcon name="book-open" />
+          <BookOpenIcon />
         </EmptyMedia>
         <EmptyTitle>{t('noCategories')}</EmptyTitle>
         <EmptyDescription>

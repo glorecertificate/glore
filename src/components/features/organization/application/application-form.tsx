@@ -10,7 +10,7 @@ import { type FieldErrors, type Resolver, useForm } from 'react-hook-form'
 import { requestOrganizationRegistration } from '@/actions/organizations/requests'
 import { useApplicationStep } from '@/components/features/organization/application/application-context'
 import { TabHeader } from '@/components/features/organization/tab-header'
-import { LucideIcon } from '@/components/icons/lucide'
+import { CircleCheckIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
 import { toast } from '@/components/ui/toast'
@@ -134,7 +134,7 @@ export const ApplicationForm = () => {
   if (submittedEmail) {
     return (
       <output className="flex flex-col items-center gap-6 text-center">
-        <LucideIcon className="size-12 text-success-text" name="circle-check" />
+        <CircleCheckIcon className="size-12 text-success-text" />
         <div className="flex flex-col gap-2">
           <h2 className="type-heading">{t('successTitle')}</h2>
           <p className="text-sm wrap-anywhere text-muted-foreground">

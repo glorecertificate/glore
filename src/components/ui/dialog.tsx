@@ -6,7 +6,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { type VariantProps, cva } from 'class-variance-authority'
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { XIcon } from '@/components/icons/registry'
 import { useComposedRefs } from '@/hooks/use-composed-refs'
 import { useDragDismiss } from '@/hooks/use-drag-dismiss'
 import { useOverlayOpen } from '@/hooks/use-overlay-open'
@@ -122,7 +122,7 @@ export const DialogContent = ({
         {showClose && (
           <div className="pointer-events-none sticky top-0 z-10 h-0" data-slot="dialog-close-anchor">
             <DialogClose className="pointer-events-auto touch-hit absolute top-1 -right-3 flex size-8 cursor-pointer items-center justify-center rounded-md bg-background text-muted-foreground transition-[color,background-color] duration-150 hover:bg-accent hover:text-foreground focus-visible:focus-ring disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4">
-              <LucideIcon name="x" />
+              <XIcon />
               <span className="sr-only">{t('close')}</span>
             </DialogClose>
           </div>

@@ -7,7 +7,7 @@ import { type default as Fuse } from 'fuse.js'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { LucideIcon } from '@/components/icons/lucide'
-import { type IconName, isIconName } from '@/components/icons/registry'
+import { type IconName, isIconName } from '@/components/icons/names'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'

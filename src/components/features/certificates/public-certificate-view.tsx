@@ -5,6 +5,7 @@ import { BrandShell } from '@/components/features/auth/brand-shell'
 import { formatActivityDate } from '@/components/features/certificates/rules'
 import { SkillLevel } from '@/components/features/certificates/skill-level'
 import { issuedSkillRendering } from '@/components/features/certificates/snapshot'
+import { DownloadIcon, GlobeIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/ui/copy-button'
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from '@/components/ui/description-list'
@@ -85,7 +86,7 @@ export const PublicCertificateView = async ({ certificate, username }: PublicCer
             <Button
               asChild
               className="relative pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-1.5"
-              icon="download"
+              icon={<DownloadIcon />}
               size="sm"
               variant="band"
             >
@@ -178,7 +179,7 @@ export const PublicCertificateView = async ({ certificate, username }: PublicCer
           <p className="text-sm text-highlight-muted">{t('publicJoinDescription')}</p>
         </div>
         <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-          <Button asChild icon="globe" variant="band">
+          <Button asChild icon={<GlobeIcon />} variant="band">
             <a href={website} rel="noopener noreferrer" target="_blank">
               {t('publicJoinButton')}
             </a>

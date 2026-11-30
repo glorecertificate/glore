@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 
 import { useCourse } from '@/components/features/courses/course-editor/context'
+import { ArrowLeftIcon, ArrowRightIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -17,13 +18,13 @@ export const CourseFooter = () => {
   return (
     <div className={cn('mt-6 flex', isFirst ? 'justify-end' : 'justify-between')}>
       {!isFirst && (
-        <Button icon="arrow-left" onClick={previous} variant="outline">
+        <Button icon={<ArrowLeftIcon />} onClick={previous} variant="outline">
           {t('previous')}
         </Button>
       )}
       {!isLast && (
         <Button
-          icon="arrow-right"
+          icon={<ArrowRightIcon />}
           iconPlacement="right"
           onClick={next}
           title={t('proceedToNextLesson')}

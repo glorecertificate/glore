@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 
 import { useCourse } from '@/components/features/courses/course-editor/context'
 import { CourseSidebar } from '@/components/features/courses/course-editor/sidebar'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ChevronDownIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { DEFAULT_LOCALE, localizeRecord } from '@/lib/i18n'
@@ -31,7 +31,7 @@ export const CourseLessonPicker = ({ className, ...props }: React.ComponentProps
         </span>
         <span className="flex shrink-0 items-center gap-2 text-muted-foreground">
           <span className="text-xs tabular-nums">{`${step}/${course.lessons.length}`}</span>
-          <LucideIcon aria-hidden name="chevron-down" />
+          <ChevronDownIcon aria-hidden />
         </span>
       </Button>
       <Sheet onOpenChange={setOpen} open={open}>

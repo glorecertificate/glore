@@ -4,14 +4,13 @@ import { type Route } from 'next'
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
-import { type IconName } from '@/components/icons/registry'
 import { Link } from '@/components/ui/link'
+import { type Icon } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 interface SectionNavItem {
   href?: Route
-  icon?: IconName
+  icon?: Icon
   id: string
   label: string
 }
@@ -42,7 +41,7 @@ export const SectionNav = ({ className, items, onValueChange, value, ...props }:
         const current = item.id === value
         const content = (
           <>
-            {item.icon && <LucideIcon className="size-4 shrink-0" name={item.icon} />}
+            {item.icon && <item.icon className="size-4 shrink-0" />}
             {item.label}
           </>
         )

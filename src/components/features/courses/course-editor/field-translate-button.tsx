@@ -7,6 +7,7 @@ import { type Locale, useTranslations } from 'next-intl'
 import { useCourse } from '@/components/features/courses/course-editor/context'
 import { planTranslation, sourcesOf } from '@/components/features/courses/course-editor/translation-fields'
 import { useTranslate } from '@/components/features/translations/use-translate'
+import { LanguagesIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -56,7 +57,7 @@ export const FieldTranslateButton = ({ className, fieldKey, onRunningChange, ...
                 aria-label={t('field.trigger')}
                 className={cn('disabled:pointer-events-none disabled:opacity-100', className)}
                 disabled={running}
-                icon="languages"
+                icon={<LanguagesIcon />}
                 loading={running}
                 size="icon-sm"
                 stable

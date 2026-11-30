@@ -11,7 +11,7 @@ import { deleteDocArticle } from '@/actions/docs'
 import { useArticle } from '@/components/features/docs/article-editor/context'
 import { ArticleHeading } from '@/components/features/docs/article-editor/heading'
 import { ArticleSaveError } from '@/components/features/docs/article-editor/payload'
-import { LucideIcon } from '@/components/icons/lucide'
+import { EllipsisIcon, EyeIcon, EyeOffIcon, Trash2Icon } from '@/components/icons/registry'
 import { DashboardHeader } from '@/components/layout/dashboard-header'
 import { useI18n } from '@/components/providers/i18n'
 import {
@@ -49,27 +49,27 @@ const ArticleMenu = ({ onDelete, onUnpublish, previewHref }: ArticleMenuProps) =
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button aria-label={t('moreActions')} size="icon" variant="band-secondary">
-          <LucideIcon name="ellipsis" />
+          <EllipsisIcon />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-56">
         {previewHref && (
           <DropdownMenuItem asChild>
             <Link href={previewHref}>
-              <LucideIcon aria-hidden name="eye" />
+              <EyeIcon aria-hidden />
               {tEditor('preview')}
             </Link>
           </DropdownMenuItem>
         )}
         {onUnpublish && (
           <DropdownMenuItem onSelect={onUnpublish}>
-            <LucideIcon aria-hidden name="eye-off" />
+            <EyeOffIcon aria-hidden />
             {t('unpublish')}
           </DropdownMenuItem>
         )}
         {onDelete && (
           <DropdownMenuItem onSelect={onDelete}>
-            <LucideIcon aria-hidden name="trash-2" />
+            <Trash2Icon aria-hidden />
             {tEditor('delete')}
           </DropdownMenuItem>
         )}

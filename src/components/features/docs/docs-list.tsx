@@ -9,7 +9,14 @@ import { CategoryManagerTrigger } from '@/components/features/docs/page-controls
 import { useDocsSearch } from '@/components/features/docs/use-docs-search'
 import { listedCategories } from '@/components/features/docs/visibility'
 import { useHelpRole } from '@/components/features/help/use-help-role'
-import { LucideIcon } from '@/components/icons/lucide'
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  ChevronRightIcon,
+  MailIcon,
+  PlusIcon,
+  SearchXIcon,
+} from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { useSession } from '@/components/providers/session'
 import { useSettings } from '@/components/providers/settings'
@@ -53,7 +60,7 @@ const ArticleLink = ({ article }: { article: DocArticle }) => {
       href={`/docs/articles/${article.slug}`}
     >
       <span className="min-w-0 text-pretty">{pickLocale(article.title, locale) ?? article.slug}</span>
-      <LucideIcon className="size-3.5 shrink-0 text-fg-3" name="chevron-right" />
+      <ChevronRightIcon className="size-3.5 shrink-0 text-fg-3" />
     </Link>
   )
 }
@@ -82,13 +89,13 @@ const TopicColumn = ({ canEdit, category }: { canEdit: boolean; category: DocCat
           href={`/docs/${category.slug}` as Route}
         >
           {t('hub.seeAll', { count: category.articles.length })}
-          <LucideIcon className="size-3.5" name="arrow-right" />
+          <ArrowRightIcon className="size-3.5" />
         </Link>
       )}
       {canEdit && (
         <Button asChild className="mt-1 w-fit" size="sm" variant="outline">
           <Link href={`/docs/new?category=${category.id}` as Route}>
-            <LucideIcon className="size-4" name="plus" />
+            <PlusIcon className="size-4" />
             {t('editor.newArticle')}
           </Link>
         </Button>
@@ -140,7 +147,7 @@ export const DocsList = ({ canEdit, categories }: DocsListProps) => {
           <Empty className="border py-12">
             <EmptyHeader>
               <EmptyMedia variant="icon">
-                <LucideIcon name="search-x" />
+                <SearchXIcon />
               </EmptyMedia>
               <EmptyTitle>{tSearch('noResults')}</EmptyTitle>
               <EmptyDescription>{t('search.noMatches', { query: term })}</EmptyDescription>
@@ -202,7 +209,7 @@ export const DocsList = ({ canEdit, categories }: DocsListProps) => {
                 <span className="type-caption text-fg-2">{t('hub.forYourRole')}</span>
                 <span className="type-label text-fg-1">{pickLocale(tutorial.title, locale) ?? tutorial.slug}</span>
               </span>
-              <LucideIcon className="size-4 shrink-0 text-fg-2" name="arrow-right" />
+              <ArrowRightIcon className="size-4 shrink-0 text-fg-2" />
             </Link>
           )}
 
@@ -220,14 +227,14 @@ export const DocsList = ({ canEdit, categories }: DocsListProps) => {
           <div className="flex shrink-0 flex-wrap gap-2">
             <Button asChild variant="brand">
               <a href={`mailto:${email}`}>
-                <LucideIcon name="mail" />
+                <MailIcon />
                 {tHelp('contact.emailLabel')}
               </a>
             </Button>
             <Button asChild variant="outline">
               <a href={website} rel="noopener noreferrer" target="_blank">
                 {tHelp('contact.websiteLabel')}
-                <LucideIcon name="arrow-up-right" />
+                <ArrowUpRightIcon />
               </a>
             </Button>
           </div>

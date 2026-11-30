@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useFormContext, useWatch } from 'react-hook-form'
 
 import { type ReviewFormValues } from '@/components/features/certificates/schemas'
+import { CheckIcon, MessageSquareWarningIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 
 type Busy = 'approve' | 'changes' | 'preview' | 'reject' | null
@@ -53,7 +54,7 @@ export const DecisionBar = ({
         </Button>
         <Button
           disabled={busy !== null || disabled}
-          icon="message-square-warning"
+          icon={<MessageSquareWarningIcon />}
           loading={busy === 'changes'}
           onClick={onRequestChanges}
           size="lg"
@@ -64,7 +65,7 @@ export const DecisionBar = ({
         </Button>
         <Button
           disabled={busy !== null || disabled}
-          icon="check"
+          icon={<CheckIcon />}
           loading={busy === 'preview'}
           onClick={onApprove}
           size="lg"

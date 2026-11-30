@@ -2,6 +2,7 @@
 
 import { CatalogRow } from '@/components/features/dev/catalog-row'
 import { CatalogSection } from '@/components/features/dev/catalog-section'
+import { SearchIcon } from '@/components/icons/registry'
 import { AvatarStack } from '@/components/ui/avatar-stack'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -100,7 +101,7 @@ export const DataCatalog = () => (
           emptyTitle="emptyTitle"
           filters={
             <FilterBar active onClear={clearFilters}>
-              <Input aria-label="search" className="w-48" defaultValue="ada" icon="search" size="sm" />
+              <Input aria-label="search" className="w-48" defaultValue="ada" icon={SearchIcon} size="sm" />
             </FilterBar>
           }
           getRowId={getMemberId}

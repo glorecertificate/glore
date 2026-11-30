@@ -9,6 +9,7 @@ import { OptionRow } from '@/components/features/courses/course-editor/option-ro
 import { QUIZ_ISSUE_EVENT, clearQuizIssue, getQuizIssue } from '@/components/features/courses/course-editor/quiz-issue'
 import { useDraft } from '@/components/features/courses/course-editor/use-draft'
 import { useLanguageName } from '@/components/features/courses/course-editor/use-language-name'
+import { PlusIcon } from '@/components/icons/registry'
 import { AnimatedList, AnimatedListItem } from '@/components/ui/animated-list'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
@@ -155,7 +156,7 @@ export const QuestionCard = ({
               {t('quizMinOptionsHint', { count: MIN_OPTIONS })}
             </p>
           )}
-          <Button data-add-option icon="plus" onClick={addOption} size="sm" type="button" variant="ghost">
+          <Button data-add-option icon={<PlusIcon />} onClick={addOption} size="sm" type="button" variant="ghost">
             {t('addActivityOption')}
           </Button>
         </fieldset>

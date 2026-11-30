@@ -12,6 +12,16 @@ import { useCourseListSearch, useCourseListTab } from '@/components/features/cou
 import { skillGroupTone, skillGroupToneVariants } from '@/components/features/courses/skill-group'
 import { UserCard } from '@/components/features/users/user-card'
 import { LucideIcon } from '@/components/icons/lucide'
+import {
+  ArchiveIcon,
+  BookOpenIcon,
+  LanguagesIcon,
+  LinkIcon,
+  PenLineIcon,
+  StarIcon,
+  UserPenIcon,
+  UsersIcon,
+} from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { useSession } from '@/components/providers/session'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -163,7 +173,7 @@ export const CourseListCard = ({
                 </Link>
               </div>
               <div className="flex items-center gap-1.5">
-                <LucideIcon name="link" className="size-2.5" />
+                <LinkIcon className="size-2.5" />
                 <Link className="font-mono text-xs text-muted-foreground" href={coursePath} title={t('followLink')}>
                   {'/'}
                   <SearchHighlight query={search} value={course.slug} />
@@ -229,7 +239,7 @@ export const CourseListCard = ({
           {/* Drafts */}
           {user.canEdit && languageItems.length > 1 && (
             <div className="flex items-center gap-2.5 text-xs font-normal text-muted-foreground">
-              <LucideIcon name="languages" className="size-3.5 text-muted-foreground" />
+              <LanguagesIcon className="size-3.5 text-muted-foreground" />
               <div className="flex items-center gap-2 pointer-coarse:-mx-1.5 pointer-coarse:gap-0">
                 {languageItems.map(({ active, displayLabel, icon, published, value }) => (
                   <div className="flex flex-col items-center gap-0" key={value}>
@@ -267,13 +277,13 @@ export const CourseListCard = ({
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-normal text-muted-foreground">
               {course.rating.average !== null && (
                 <span className="flex items-center gap-1.5">
-                  <LucideIcon name="star" className="size-3.5" />
+                  <StarIcon className="size-3.5" />
                   {tCatalog('rating', { count: course.rating.count, rating: course.rating.average })}
                 </span>
               )}
               {(course.languages ?? []).length > 0 && (
                 <span className="flex items-center gap-1.5">
-                  <LucideIcon name="languages" className="size-3.5" />
+                  <LanguagesIcon className="size-3.5" />
                   {(course.languages ?? []).join(' ').toUpperCase()}
                 </span>
               )}
@@ -287,12 +297,12 @@ export const CourseListCard = ({
                 : 'pointer-events-none text-muted-foreground italic select-none'
             )}
           >
-            <LucideIcon name="book-open" className="size-3.5 text-muted-foreground" />
+            <BookOpenIcon className="size-3.5 text-muted-foreground" />
             {lessonsMessage}
           </div>
           {user.canEdit && (
             <div className="flex items-center gap-2.5 text-xs font-normal text-muted-foreground select-none">
-              <LucideIcon name="user-pen" className="size-3.5 text-muted-foreground" />
+              <UserPenIcon className="size-3.5 text-muted-foreground" />
               <div className="flex items-center gap-1.5">
                 <span suppressHydrationWarning>{createdOn}</span>
                 {course.creator && (
@@ -322,13 +332,13 @@ export const CourseListCard = ({
           )}
           {user.canEdit && course.enrollmentCount > 0 && (
             <div className="flex items-center gap-2.5 text-xs font-normal text-muted-foreground select-none">
-              <LucideIcon name="users" className="size-3.5 text-muted-foreground" />
+              <UsersIcon className="size-3.5 text-muted-foreground" />
               {t('enrolledStudents', { count: course.enrollmentCount })}
             </div>
           )}
           {course.contributors.length > 0 && (
             <div className="flex items-center gap-2.5 text-xs font-normal text-muted-foreground select-none">
-              <LucideIcon name="pen-line" className="size-3.5 text-muted-foreground" />
+              <PenLineIcon className="size-3.5 text-muted-foreground" />
               <div className="flex items-center gap-1.5">
                 <span>{t('writtenBy')}</span>
                 <div className="flex -space-x-0.5 hover:space-x-1">
@@ -353,7 +363,7 @@ export const CourseListCard = ({
           )}
           {tab === 'archived' && course.archivedAt && course.archivedBy && (
             <div className="flex items-center gap-2.5 text-xs font-normal text-muted-foreground select-none">
-              <LucideIcon name="archive" className="size-3.5 text-muted-foreground" />
+              <ArchiveIcon className="size-3.5 text-muted-foreground" />
               <div className="flex items-center gap-1.5">
                 <span suppressHydrationWarning>
                   {t('archivedOnBy', { date: relativeTime(new Date(course.archivedAt), now) })}

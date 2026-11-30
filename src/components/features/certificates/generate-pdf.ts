@@ -13,7 +13,7 @@ import {
 } from '@/components/features/certificates/certificate-layout'
 import { CertificateDocument } from '@/components/features/certificates/document'
 import { pdfImage, pdfLabels } from '@/components/features/certificates/pdf-helpers'
-import { iconNodeOf } from '@/components/icons/registry'
+import { iconNodeOf } from '@/components/icons/names'
 import { SKILL_LEVELS } from '@/db/queries/skill-level-description'
 import { loadMessages, resolveLocale } from '@/lib/messages'
 

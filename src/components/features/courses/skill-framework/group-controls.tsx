@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl'
 
 import { deleteSkillGroup, moveSkillGroup } from '@/actions/courses/skill-groups'
 import { SkillGroupDialog, type SkillGroupDraft } from '@/components/features/courses/skill-framework/group-dialog'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ArrowDownIcon, ArrowUpIcon, EllipsisIcon, PencilIcon, Trash2Icon } from '@/components/icons/registry'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -75,24 +75,24 @@ export const SkillGroupControls = ({
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button aria-label={t('groupActions')} disabled={busy} size="icon" variant="ghost">
-            <LucideIcon name="ellipsis" />
+            <EllipsisIcon />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-48">
           <DropdownMenuItem className="sm:hidden" onSelect={() => setEditing(true)}>
-            <LucideIcon aria-hidden name="pencil" />
+            <PencilIcon aria-hidden />
             {t('editGroup')}
           </DropdownMenuItem>
           <DropdownMenuItem disabled={!canMoveUp} onSelect={() => move('up')}>
-            <LucideIcon aria-hidden name="arrow-up" />
+            <ArrowUpIcon aria-hidden />
             {t('moveUp')}
           </DropdownMenuItem>
           <DropdownMenuItem disabled={!canMoveDown} onSelect={() => move('down')}>
-            <LucideIcon aria-hidden name="arrow-down" />
+            <ArrowDownIcon aria-hidden />
             {t('moveDown')}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => setConfirming(true)} variant="destructive">
-            <LucideIcon aria-hidden name="trash-2" />
+            <Trash2Icon aria-hidden />
             {t('delete')}
           </DropdownMenuItem>
         </DropdownMenuContent>

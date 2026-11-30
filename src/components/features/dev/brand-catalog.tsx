@@ -1,5 +1,6 @@
 import { CatalogRow } from '@/components/features/dev/catalog-row'
 import { CatalogSection } from '@/components/features/dev/catalog-section'
+import { AwardIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { PageBand } from '@/components/ui/page-band'
 import { STAT_ACCENTS, StatCard } from '@/components/ui/stat-card'
@@ -47,7 +48,7 @@ export const BrandCatalog = () => (
           accent={accent}
           className="w-56"
           description="description"
-          icon="award"
+          icon={AwardIcon}
           key={accent}
           label={accent}
           value={328}

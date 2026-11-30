@@ -2,7 +2,7 @@ import { getFormatter, getTranslations } from 'next-intl/server'
 
 import { getAuthUser } from '@/actions/auth'
 import { loadArticle } from '@/components/features/docs/article-view'
-import { LucideIcon } from '@/components/icons/lucide'
+import { CalendarIcon, PencilIcon } from '@/components/icons/registry'
 import { DashboardHeader } from '@/components/layout/dashboard-header'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/components/ui/link'
@@ -28,7 +28,7 @@ export const ArticleHeader = async ({ slug }: { slug: string }) => {
         canEdit ? (
           <Button asChild size="sm" variant="band-secondary">
             <Link href={`/docs/articles/${article.slug}`}>
-              <LucideIcon name="pencil" className="size-3.5" />
+              <PencilIcon className="size-3.5" />
               {tEditor('editArticle')}
             </Link>
           </Button>
@@ -38,7 +38,7 @@ export const ArticleHeader = async ({ slug }: { slug: string }) => {
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-band-text">
           {categoryTitle && <span className="font-medium text-band-foreground">{categoryTitle}</span>}
           <span className="flex items-center gap-1.5">
-            <LucideIcon name="calendar" className="size-3.5 shrink-0" />
+            <CalendarIcon className="size-3.5 shrink-0" />
             {t('lastUpdated', { date: format.dateTime(new Date(article.updatedAt), { dateStyle: 'long' }) })}
           </span>
           {article.isDraft && (

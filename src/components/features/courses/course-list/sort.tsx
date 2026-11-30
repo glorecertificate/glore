@@ -10,7 +10,7 @@ import {
   type CourseListSortType,
 } from '@/components/features/courses/course-list/params'
 import { useCourseListSort, useCourseListTab } from '@/components/features/courses/course-list/use-params'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ArrowDownIcon, ArrowUpIcon, ChevronsUpDownIcon, XIcon } from '@/components/icons/registry'
 import { useSession } from '@/components/providers/session'
 import { Button } from '@/components/ui/button'
 import {
@@ -42,11 +42,10 @@ export const CourseListSort = ({ className }: { className?: string }) => {
 
   const icon = (() => {
     if (!sort) {
-      return <LucideIcon name="chevrons-up-down" className="size-3.5" />
+      return <ChevronsUpDownIcon className="size-3.5" />
     }
-    return (
-      <LucideIcon name={sortDirection === 'asc' ? 'arrow-up' : 'arrow-down'} className="size-3 text-muted-foreground" />
-    )
+    const DirectionIcon = sortDirection === 'asc' ? ArrowUpIcon : ArrowDownIcon
+    return <DirectionIcon className="size-3 text-muted-foreground" />
   })()
 
   const handleSortChange = (type: CourseListSortType) => () => {
@@ -64,7 +63,7 @@ export const CourseListSort = ({ className }: { className?: string }) => {
     setSortDirection(null)
   }
 
-  const arrowIcon = sortDirection === 'asc' ? 'arrow-up' : 'arrow-down'
+  const ArrowIcon = sortDirection === 'asc' ? ArrowUpIcon : ArrowDownIcon
 
   return (
     <DropdownMenu onOpenChange={setOpen} open={open}>
@@ -102,7 +101,7 @@ export const CourseListSort = ({ className }: { className?: string }) => {
                   size="icon"
                   variant="ghost"
                 >
-                  <LucideIcon name={arrowIcon} className="size-3.5 transition-colors" />
+                  <ArrowIcon className="size-3.5 transition-colors" />
                 </Button>
               </DropdownMenuItem>
             )
@@ -111,7 +110,7 @@ export const CourseListSort = ({ className }: { className?: string }) => {
           <>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={clearSort}>
-              <LucideIcon name="x" className="mr-1 size-4" />
+              <XIcon className="mr-1 size-4" />
               {tCommon('clearSort')}
             </DropdownMenuItem>
           </>

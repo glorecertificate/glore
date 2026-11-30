@@ -10,6 +10,7 @@ import { CertificateRowActions } from '@/components/features/certificates/certif
 import { CertificateStatusBadge } from '@/components/features/certificates/certificate-status-badge'
 import { ageTone, daysBetween } from '@/components/features/certificates/rules'
 import { CERTIFICATE_STATUS } from '@/components/features/certificates/status'
+import { AwardIcon, ClockIcon, PencilIcon, SendIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { DataTable } from '@/components/ui/data-table'
 import { FilterBar } from '@/components/ui/filter-bar'
@@ -88,21 +89,21 @@ export const OrganizationCertificates = ({
         <StatCard
           accent="teal"
           description={t('unassignedCount', { count: waiting })}
-          icon="send"
+          icon={SendIcon}
           label={tCertificates('statusSubmitted')}
           loading={loading}
           value={counts.submitted}
         />
         <StatCard
           accent="navy"
-          icon="clock"
+          icon={ClockIcon}
           label={tCertificates('statusInReview')}
           loading={loading}
           value={counts.in_review}
         />
         <StatCard
           accent="amber"
-          icon="pencil"
+          icon={PencilIcon}
           label={tCertificates('statusChangesRequested')}
           loading={loading}
           value={counts.changes_requested}
@@ -110,7 +111,7 @@ export const OrganizationCertificates = ({
         <StatCard
           accent="green"
           description={t('closedCount', { count: closed })}
-          icon="award"
+          icon={AwardIcon}
           label={tCertificates('statusApproved')}
           loading={loading}
           value={counts.approved}

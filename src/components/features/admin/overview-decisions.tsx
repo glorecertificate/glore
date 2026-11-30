@@ -2,7 +2,7 @@ import { type Route } from 'next'
 
 import { useFormatter, useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { ClockIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardHeader, CardTitle } from '@/components/ui/card'
 import { Link } from '@/components/ui/link'
@@ -77,7 +77,7 @@ export const AdminOverviewDecisions = ({
                 aria-hidden
                 className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-warning-subtle text-warning-text"
               >
-                <LucideIcon className="size-4" name="clock" />
+                <ClockIcon className="size-4" />
               </span>
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <p className="text-sm font-medium text-fg-title">{text(row.title)}</p>

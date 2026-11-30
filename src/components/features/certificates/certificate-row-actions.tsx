@@ -9,6 +9,7 @@ import { assignCertificateTutor, unassignCertificate } from '@/actions/certifica
 import { revokeCertificate } from '@/actions/certificates/review'
 import { type OrgTutor } from '@/components/features/certificates/certificate-reviewer'
 import { MIN_REASON_LENGTH, ReasonDialog } from '@/components/features/certificates/reason-dialog'
+import { EyeIcon, ShieldOffIcon } from '@/components/icons/registry'
 import { useSession } from '@/components/providers/session'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/components/ui/link'
@@ -80,7 +81,7 @@ export const CertificateRowActions = ({
       {certificate.isApproved && (
         <Button
           disabled={pending || impersonating}
-          icon="shield-off"
+          icon={<ShieldOffIcon />}
           onClick={() => setRevoking(true)}
           size="sm"
           variant="ghost"
@@ -91,7 +92,7 @@ export const CertificateRowActions = ({
       {certificate.isApproved && impersonating && (
         <p className="basis-full text-right text-xs text-muted-foreground">{tCommon('impersonationLocked')}</p>
       )}
-      <Button asChild icon="eye" size="sm" variant="outline">
+      <Button asChild icon={<EyeIcon />} size="sm" variant="outline">
         <Link href={`/certificates/${certificate.id}`}>{t('view')}</Link>
       </Button>
 

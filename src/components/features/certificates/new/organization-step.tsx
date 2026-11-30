@@ -5,7 +5,7 @@ import { useFormContext, useWatch } from 'react-hook-form'
 
 import { FieldError } from '@/components/features/certificates/field-error'
 import { MAX_RATING_COMMENT_LENGTH, type WizardValues } from '@/components/features/certificates/schemas'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ShieldCheckIcon } from '@/components/icons/registry'
 import { Banner } from '@/components/ui/banner'
 import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form'
 import { RatingGroup } from '@/components/ui/rating-group'
@@ -39,7 +39,7 @@ export const OrganizationStep = ({ organization }: { organization: string }) => 
   return (
     <div className="flex flex-col gap-5">
       <Banner>
-        <LucideIcon name="shield-check" className="mt-0.5 size-4 shrink-0 text-info-text" />
+        <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-info-text" />
         <p>{t('anonymousNote', { organization })}</p>
       </Banner>
       {SCORES.map(score => (

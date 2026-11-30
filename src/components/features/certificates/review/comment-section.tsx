@@ -6,7 +6,7 @@ import { useFormContext } from 'react-hook-form'
 import { FieldError } from '@/components/features/certificates/field-error'
 import { SectionComment } from '@/components/features/certificates/review/section-comment'
 import { type ReviewFormValues } from '@/components/features/certificates/schemas'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ChevronRightIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form'
@@ -47,10 +47,7 @@ export const CommentSection = () => {
       <Collapsible className="group/notes flex flex-col gap-4">
         <CollapsibleTrigger asChild>
           <Button className="self-start text-action-text" size="text" type="button" variant="link">
-            <LucideIcon
-              className="size-3.5 transition-transform group-data-[state=open]/notes:rotate-90"
-              name="chevron-right"
-            />
+            <ChevronRightIcon className="size-3.5 transition-transform group-data-[state=open]/notes:rotate-90" />
             {t('notesTitle')}
           </Button>
         </CollapsibleTrigger>

@@ -2,23 +2,37 @@ import { getMessages, getTranslations } from 'next-intl/server'
 
 import { InfoSection } from '@/components/features/about/info-section'
 import { type InfoTone, chipVariants } from '@/components/features/about/info-tone'
-import { LucideIcon } from '@/components/icons/lucide'
-import { type IconName } from '@/components/icons/registry'
+import {
+  ArrowUpRightIcon,
+  AwardIcon,
+  CheckIcon,
+  CompassIcon,
+  GlobeIcon,
+  HeartIcon,
+  LockIcon,
+  MailIcon,
+  NetworkIcon,
+  PhoneIcon,
+  QrCodeIcon,
+  ShieldCheckIcon,
+  UserCheckIcon,
+} from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { SOCIAL_LABELS, socialLinks } from '@/lib/app-settings'
 import { loadSettings } from '@/lib/settings'
+import { type Icon } from '@/lib/types'
 
 interface TitledText {
   description: string
   title: string
 }
 
-const SECTIONS: { icon: IconName; key: 'mission' | 'network' | 'values' | 'vision'; tone: InfoTone }[] = [
-  { icon: 'award', key: 'mission', tone: 'action' },
-  { icon: 'compass', key: 'vision', tone: 'info' },
-  { icon: 'heart', key: 'values', tone: 'earned' },
-  { icon: 'network', key: 'network', tone: 'navy' },
+const SECTIONS: { icon: Icon; key: 'mission' | 'network' | 'values' | 'vision'; tone: InfoTone }[] = [
+  { icon: AwardIcon, key: 'mission', tone: 'action' },
+  { icon: CompassIcon, key: 'vision', tone: 'info' },
+  { icon: HeartIcon, key: 'values', tone: 'earned' },
+  { icon: NetworkIcon, key: 'network', tone: 'navy' },
 ]
 
 const SKILL_KEYS = [
@@ -32,10 +46,10 @@ const SKILL_KEYS = [
   'leadership',
 ] as const
 
-const TRUST_ITEMS: { icon: IconName; key: string; tone: InfoTone }[] = [
-  { icon: 'user-check', key: 'validation', tone: 'action' },
-  { icon: 'lock', key: 'immutable', tone: 'info' },
-  { icon: 'qr-code', key: 'verifiable', tone: 'navy' },
+const TRUST_ITEMS: { icon: Icon; key: string; tone: InfoTone }[] = [
+  { icon: UserCheckIcon, key: 'validation', tone: 'action' },
+  { icon: LockIcon, key: 'immutable', tone: 'info' },
+  { icon: QrCodeIcon, key: 'verifiable', tone: 'navy' },
 ]
 
 const LINK = 'font-medium text-link underline underline-offset-4 hover:text-brand-text focus-visible:focus-ring'
@@ -84,13 +98,13 @@ export const AboutContent = async () => {
       {/* Principles */}
       <Card className="gap-0 p-0">
         <div className="grid sm:grid-cols-2">
-          {SECTIONS.map(({ icon, key, tone }) => (
+          {SECTIONS.map(({ icon: SectionIcon, key, tone }) => (
             <div
               className="flex gap-4 border-t p-6 first:border-t-0 sm:p-8 sm:odd:border-r sm:nth-2:border-t-0"
               key={key}
             >
               <div aria-hidden className={chipVariants({ tone })}>
-                <LucideIcon name={icon} className="size-4.5" />
+                <SectionIcon className="size-4.5" />
               </div>
               <div className="flex min-w-0 flex-col gap-1.5">
                 <h3 className="type-heading text-fg-1">{content.sections[key].title}</h3>
@@ -132,10 +146,10 @@ export const AboutContent = async () => {
       {/* Trust */}
       <InfoSection description={content.trust.description} title={content.trust.title}>
         <Card className="grid gap-0 divide-y p-0 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {TRUST_ITEMS.map(({ icon, key, tone }) => (
+          {TRUST_ITEMS.map(({ icon: TrustIcon, key, tone }) => (
             <div className="flex gap-4 p-5 sm:flex-col sm:p-6" key={key}>
               <div aria-hidden className={chipVariants({ tone })}>
-                <LucideIcon name={icon} className="size-4.5" />
+                <TrustIcon className="size-4.5" />
               </div>
               <div className="flex min-w-0 flex-col gap-1">
                 <h3 className="type-heading text-fg-1">{content.trust.items[key]?.title}</h3>
@@ -156,7 +170,7 @@ export const AboutContent = async () => {
                   aria-hidden
                   className="flex size-7 shrink-0 items-center justify-center rounded-full bg-earned-subtle text-earned-text"
                 >
-                  <LucideIcon name="check" className="size-3.5" />
+                  <CheckIcon className="size-3.5" />
                 </span>
                 {content.skills.items[skill]}
               </li>
@@ -181,7 +195,7 @@ export const AboutContent = async () => {
             })}
           </p>
           <p className="flex items-start gap-2 pt-2 text-xs/relaxed text-pretty text-fg-3">
-            <LucideIcon name="shield-check" className="mt-0.5 size-3.5 shrink-0" />
+            <ShieldCheckIcon className="mt-0.5 size-3.5 shrink-0" />
             {content.contact.coordinator}
           </p>
         </div>
@@ -189,19 +203,19 @@ export const AboutContent = async () => {
           <div className="grid gap-2 sm:grid-cols-3 lg:w-72 lg:grid-cols-1">
             <Button asChild className="justify-start">
               <a href={`mailto:${settings.email}`}>
-                <LucideIcon name="mail" />
+                <MailIcon />
                 {settings.email}
               </a>
             </Button>
             <Button asChild className="justify-start" variant="outline">
               <a href={settings.website} rel="noopener noreferrer" target="_blank">
-                <LucideIcon name="globe" />
+                <GlobeIcon />
                 {websiteLabel}
               </a>
             </Button>
             <Button asChild className="justify-start" variant="outline">
               <a href={`tel:${settings.phone}`}>
-                <LucideIcon name="phone" />
+                <PhoneIcon />
                 {settings.phone}
               </a>
             </Button>
@@ -217,7 +231,7 @@ export const AboutContent = async () => {
                   target="_blank"
                 >
                   {SOCIAL_LABELS[platform]}
-                  <LucideIcon name="arrow-up-right" className="size-3.5" />
+                  <ArrowUpRightIcon className="size-3.5" />
                 </a>
               ))}
             </div>

@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { ArrowRightIcon, Building2Icon, ShieldCheckIcon, UserPlusIcon } from '@/components/icons/registry'
 import { useSettings } from '@/components/providers/settings'
 import { Button } from '@/components/ui/button'
 import {
@@ -19,31 +19,30 @@ import {
 } from '@/components/ui/dialog'
 import { Link } from '@/components/ui/link'
 import { REGISTER_ROOT, VERIFY_ROOT } from '@/lib/constants'
-import { type IconName } from '@/lib/types'
+import { type Icon } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 const LINKS = [
-  { href: REGISTER_ROOT, icon: 'building-2', key: 'apply' },
-  { href: VERIFY_ROOT, icon: 'shield-check', key: 'verify' },
+  { href: REGISTER_ROOT, icon: Building2Icon, key: 'apply' },
+  { href: VERIFY_ROOT, icon: ShieldCheckIcon, key: 'verify' },
 ] as const
 
 const ROW_CLASS_NAME =
   'group touch-hit flex min-h-12 lg:min-h-14 w-full cursor-pointer items-center gap-3 px-3 py-2.5 text-left transition-colors outline-none hover:bg-primary/5 focus-visible:bg-primary/5 focus-visible:focus-ring-inset motion-reduce:transition-none'
 
-const RowContent = ({ arrow = true, icon, label }: { arrow?: boolean; icon: IconName; label: string }) => (
+const RowContent = ({ arrow = true, icon: RowIcon, label }: { arrow?: boolean; icon: Icon; label: string }) => (
   <>
     <span
       aria-hidden
       className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-action-text"
     >
-      <LucideIcon className="size-4" name={icon} />
+      <RowIcon className="size-4" />
     </span>
     <span className="min-w-0 flex-1 text-sm font-medium text-fg-1 lg:text-base">{label}</span>
     {arrow && (
-      <LucideIcon
+      <ArrowRightIcon
         aria-hidden
         className="size-4 shrink-0 text-fg-2 transition-transform duration-150 group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5 motion-reduce:transition-none"
-        name="arrow-right"
       />
     )}
   </>
@@ -72,7 +71,7 @@ export const AuthAlternatives = ({ className, ...props }: React.ComponentProps<'
                 'rounded-b-sm hover:bg-muted/50 focus-visible:bg-muted/5 [&>span:first-child]:bg-muted [&>span:first-child]:text-muted-foreground'
               )}
             >
-              <RowContent arrow={false} icon="user-plus" label={t('noAccountTitle')} />
+              <RowContent arrow={false} icon={UserPlusIcon} label={t('noAccountTitle')} />
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>

@@ -1,5 +1,5 @@
 import { type JourneyStageState } from '@/actions/dashboard/core'
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon, MinusIcon, XIcon } from '@/components/icons/registry'
 import { cn } from '@/lib/utils'
 
 export const JourneyMarker = ({
@@ -25,14 +25,13 @@ export const JourneyMarker = ({
     data-slot="journey-marker"
     data-state={state}
   >
-    <LucideIcon
+    <CheckIcon
       className={cn(
         'absolute size-3.5 transition duration-240 ease-out motion-reduce:transition-none',
         state === 'done' ? 'scale-100 opacity-100' : 'scale-50 opacity-0'
       )}
-      name="check"
     />
     {state === 'current' && <span className="size-2 rounded-full bg-primary" />}
-    {state === 'ended' && <LucideIcon className="size-3.5" name={tone === 'danger' ? 'x' : 'minus'} />}
+    {state === 'ended' && (tone === 'danger' ? <XIcon className="size-3.5" /> : <MinusIcon className="size-3.5" />)}
   </span>
 )

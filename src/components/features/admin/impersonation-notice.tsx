@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import { stopImpersonation } from '@/actions/admin/impersonation'
-import { LucideIcon } from '@/components/icons/lucide'
+import { EyeIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
 
@@ -68,7 +68,7 @@ export const ImpersonationNotice = ({
       className="fixed inset-x-4 top-2 z-50 mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-xl border border-warning-accent bg-warning px-4 py-2.5 text-sm text-warning-foreground shadow-lg sm:top-auto sm:bottom-[max(1rem,env(safe-area-inset-bottom))]"
       data-slot="impersonation-notice"
     >
-      <LucideIcon className="size-4 shrink-0" name="eye" />
+      <EyeIcon className="size-4 shrink-0" />
       <div className="flex min-w-0 flex-col">
         <span className="font-medium">{t('viewingAs', { name })}</span>
         {reason && <span className="max-w-xs truncate text-xs opacity-80 sm:max-w-md">{t('reason', { reason })}</span>}

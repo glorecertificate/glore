@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { LayersIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/components/ui/link'
 
@@ -12,7 +12,7 @@ export const CourseListFrameworkLink = () => {
   return (
     <Button asChild variant="band-secondary">
       <Link href="/courses/skills">
-        <LucideIcon name="layers" />
+        <LayersIcon />
         {t('frameworkLink')}
       </Link>
     </Button>

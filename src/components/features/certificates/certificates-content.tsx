@@ -9,7 +9,7 @@ import { CERT_LIST_STATUS_VALUES, type CertListStatus } from '@/components/featu
 import { formatActivityDate, formatActivityPeriod } from '@/components/features/certificates/rules'
 import { CERTIFICATE_STATUS } from '@/components/features/certificates/status'
 import { useCertListOrg, useCertListStatus } from '@/components/features/certificates/use-params'
-import { LucideIcon } from '@/components/icons/lucide'
+import { StarIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { Button } from '@/components/ui/button'
 import { DataTable } from '@/components/ui/data-table'
@@ -100,7 +100,7 @@ export const CertificatesContent = ({ certificates, draftSteps, eligibility }: C
                 {t('itemTitle')}
                 {certificate.isApproved && certificate.isDefault && (
                   <span className="inline-flex items-center gap-1 text-xs font-medium text-brand-text">
-                    <LucideIcon className="size-3.5" name="star" />
+                    <StarIcon className="size-3.5" />
                     {tDetail('featuredBadge')}
                   </span>
                 )}

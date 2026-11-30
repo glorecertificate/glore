@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 
 import { useApplicationStep } from '@/components/features/organization/application/application-context'
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon } from '@/components/icons/registry'
 import { APPLICATION_STEPS } from '@/db/queries/organization-application'
 import { cn } from '@/lib/utils'
 
@@ -27,7 +27,7 @@ export const ApplicationSteps = () => {
                 (done || active) && 'border-primary bg-primary text-primary-foreground'
               )}
             >
-              {done ? <LucideIcon className="size-3.5" name="check" /> : index + 1}
+              {done ? <CheckIcon className="size-3.5" /> : index + 1}
             </span>
             <span className={cn('text-sm', active ? 'font-semibold text-foreground' : 'sr-only')}>
               {t(`step_${step}`)}

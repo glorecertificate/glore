@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl'
 import { copyOrganizationInviteLink, revokeOrganizationInviteLink } from '@/actions/organizations/invitations'
 import { type OrganizationPanelData } from '@/actions/organizations/queries'
 import { useInvitationError } from '@/components/features/organization/use-invitation-error'
-import { LucideIcon } from '@/components/icons/lucide'
+import { LinkIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import {
   AlertDialog,
@@ -84,7 +84,7 @@ export const InviteLinks = ({ links, onRefresh }: InviteLinksProps) => {
               size="sm"
               variant="outline"
             >
-              <LucideIcon name="link" />
+              <LinkIcon />
               {t('createLink')}
             </Button>
           }

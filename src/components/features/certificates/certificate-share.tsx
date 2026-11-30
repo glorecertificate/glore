@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { linkedInProfileUrl } from '@/components/features/certificates/rules'
 import { FacebookIcon } from '@/components/icons/facebook'
 import { LinkedinIcon } from '@/components/icons/linkedin'
+import { ExternalLinkIcon, Share2Icon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { CopyButton } from '@/components/ui/copy-button'
@@ -52,7 +53,7 @@ export const CertificateShare = ({
         </div>
         <QrCode className="self-center" label={t('qrLabel')} size={144} value={shareUrl} />
         <div className="flex flex-col gap-1.5">
-          <Button asChild className={TOUCH} icon="external-link" size="sm" variant="outline">
+          <Button asChild className={TOUCH} icon={<ExternalLinkIcon />} size="sm" variant="outline">
             <a
               href={linkedInProfileUrl({
                 code: certificate.code,
@@ -94,7 +95,7 @@ export const CertificateShare = ({
             className={TOUCH}
             copiedLabel={t('linkCopied')}
             failedLabel={t('shareFailed')}
-            icon="share-2"
+            icon={<Share2Icon />}
             size="sm"
             title={t('title')}
             url={shareUrl}

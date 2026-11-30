@@ -8,7 +8,14 @@ import { type Locale, useTranslations } from 'next-intl'
 import { deleteCourse as deleteCourseAction, updateCourse as updateCourseAction } from '@/actions/courses/management'
 import { useCourses } from '@/components/features/courses/context'
 import { CourseDialog } from '@/components/features/courses/course-dialog'
-import { LucideIcon } from '@/components/icons/lucide'
+import {
+  ArchiveIcon,
+  ArchiveRestoreIcon,
+  EllipsisIcon,
+  RocketIcon,
+  SettingsIcon,
+  Trash2Icon,
+} from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import {
   AlertDialog,
@@ -145,13 +152,13 @@ export const CourseCardActions = ({
         {archived ? (
           <>
             <Button className="flex-1" onClick={() => setArchiveDialogOpen(true)} variant="outline">
-              <LucideIcon name="archive-restore" />
+              <ArchiveRestoreIcon />
               {t('unarchive')}
             </Button>
             <AlertDialog onOpenChange={setDeleteDialogOpen} open={deleteDialogOpen}>
               <AlertDialogTrigger asChild>
                 <Button size="icon" title={tCommon('delete')} variant="outline">
-                  <LucideIcon name="trash-2" className="text-destructive-text" />
+                  <Trash2Icon className="text-destructive-text" />
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
@@ -183,18 +190,18 @@ export const CourseCardActions = ({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button aria-label={t('moreActions')} size="icon" variant="outline">
-                  <LucideIcon name="ellipsis" />
+                  <EllipsisIcon />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-52">
                 <DropdownMenuGroup>
                   <DropdownMenuItem onSelect={() => setEditOpen(true)}>
-                    <LucideIcon name="settings" />
+                    <SettingsIcon />
                     {tCommon('settings')}
                   </DropdownMenuItem>
                   <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
-                      <LucideIcon name="rocket" className="size-4 text-muted-foreground" />
+                      <RocketIcon className="size-4 text-muted-foreground" />
                       {t('publishIn')}
                     </DropdownMenuSubTrigger>
                     <DropdownMenuSubContent>
@@ -226,7 +233,7 @@ export const CourseCardActions = ({
                   <AlertDialog onOpenChange={setArchiveDialogOpen} open={archiveDialogOpen}>
                     <AlertDialogTrigger className="w-full">
                       <DropdownMenuItem onSelect={e => e.preventDefault()}>
-                        <LucideIcon name="archive" />
+                        <ArchiveIcon />
                         {t('archiveAction')}
                       </DropdownMenuItem>
                     </AlertDialogTrigger>
@@ -256,7 +263,7 @@ export const CourseCardActions = ({
                   <AlertDialog onOpenChange={setDeleteDialogOpen} open={deleteDialogOpen}>
                     <AlertDialogTrigger className="w-full">
                       <DropdownMenuItem onSelect={e => e.preventDefault()} variant="destructive">
-                        <LucideIcon name="trash-2" />
+                        <Trash2Icon />
                         {tCommon('delete')}
                       </DropdownMenuItem>
                     </AlertDialogTrigger>

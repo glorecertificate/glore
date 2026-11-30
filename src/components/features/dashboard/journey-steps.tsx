@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl'
 
 import { type JourneyStepState, type JourneyWizardStep } from '@/actions/dashboard/core'
 import { type WizardStep } from '@/components/features/certificates/rules'
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon, CircleAlertIcon } from '@/components/icons/registry'
 import { cn } from '@/lib/utils'
 
 export const WIZARD_STEP_LABELS = {
@@ -13,9 +13,9 @@ export const WIZARD_STEP_LABELS = {
 } as const satisfies Record<WizardStep, string>
 
 const StepDot = ({ state }: { state: JourneyStepState }) => {
-  if (state === 'done') return <LucideIcon aria-hidden className="size-3.5 shrink-0 text-brand-text" name="check" />
+  if (state === 'done') return <CheckIcon aria-hidden className="size-3.5 shrink-0 text-brand-text" />
   if (state === 'flagged') {
-    return <LucideIcon aria-hidden className="size-3.5 shrink-0 text-warning-text" name="circle-alert" />
+    return <CircleAlertIcon aria-hidden className="size-3.5 shrink-0 text-warning-text" />
   }
   if (state === 'current') {
     return (

@@ -2,7 +2,7 @@
 
 import { useFormatter, useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { CircleXIcon } from '@/components/icons/registry'
 import { Banner } from '@/components/ui/banner'
 import { timestampMillis } from '@/db/queries/organization'
 import { fullName } from '@/lib/utils'
@@ -26,7 +26,7 @@ export const AdminOrganizationRejection = ({ request }: { request: AdminOrganiza
 
   return (
     <Banner className="mb-6" variant="destructive">
-      <LucideIcon className="mt-0.5 size-4 shrink-0 text-danger-text" name="circle-x" />
+      <CircleXIcon className="mt-0.5 size-4 shrink-0 text-danger-text" />
       <div className="flex min-w-0 flex-col gap-1">
         <p className="font-medium">{t('rejectedTitle')}</p>
         <p className="text-muted-foreground">{t('rejectedNote')}</p>

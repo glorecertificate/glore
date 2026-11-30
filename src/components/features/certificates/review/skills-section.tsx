@@ -6,7 +6,7 @@ import { useFormContext, useFormState, useWatch } from 'react-hook-form'
 import { type HolderCourseResult } from '@/actions/certificates/queries'
 import { FieldError } from '@/components/features/certificates/field-error'
 import { type ReviewFormValues } from '@/components/features/certificates/schemas'
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon, ChevronRightIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { Banner } from '@/components/ui/banner'
 import { Button } from '@/components/ui/button'
@@ -84,10 +84,7 @@ const LevelCell = ({
               aria-hidden
               className="flex size-4.5 shrink-0 items-center justify-center rounded-full border border-border-strong bg-field text-action-foreground transition-colors group-has-data-[state=checked]/cell:border-action group-has-data-[state=checked]/cell:bg-action"
             >
-              <LucideIcon
-                className="size-3 opacity-0 transition-opacity group-has-data-[state=checked]/cell:opacity-100"
-                name="check"
-              />
+              <CheckIcon className="size-3 opacity-0 transition-opacity group-has-data-[state=checked]/cell:opacity-100" />
             </span>
             <span className="xl:hidden">
               <LevelDots label={tLevels(level)} level={index + 1} steps={SKILL_LEVELS.length} />
@@ -114,10 +111,7 @@ const Evidence = ({ evidence, reflection }: { evidence: string | null; reflectio
     <Collapsible className="group/evidence flex flex-col gap-3">
       <CollapsibleTrigger asChild>
         <Button className="self-start text-action-text" size="text" type="button" variant="link">
-          <LucideIcon
-            className="size-3.5 transition-transform group-data-[state=open]/evidence:rotate-90"
-            name="chevron-right"
-          />
+          <ChevronRightIcon className="size-3.5 transition-transform group-data-[state=open]/evidence:rotate-90" />
           {t('evidenceReflection')}
         </Button>
       </CollapsibleTrigger>

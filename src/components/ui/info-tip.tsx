@@ -2,8 +2,9 @@
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { InfoIcon } from '@/components/icons/registry'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { type Icon } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 const TRIGGER_CLASS_NAME =
@@ -15,7 +16,7 @@ export const InfoTip = ({
   children,
   className,
   contentClassName,
-  icon = 'info',
+  icon: TipIcon = InfoIcon,
   iconClassName,
   label,
   nested = false,
@@ -24,7 +25,7 @@ export const InfoTip = ({
   children: React.ReactNode
   className?: string
   contentClassName?: string
-  icon?: React.ComponentProps<typeof LucideIcon>['name']
+  icon?: Icon
   iconClassName?: string
   label?: string
   nested?: boolean
@@ -32,7 +33,7 @@ export const InfoTip = ({
 }) => {
   const t = useTranslations('Components.InfoTip')
   const name = label ?? t('label')
-  const iconNode = <LucideIcon className={cn('size-3.5', iconClassName)} name={icon} />
+  const iconNode = <TipIcon className={cn('size-3.5', iconClassName)} />
 
   return (
     <Popover>

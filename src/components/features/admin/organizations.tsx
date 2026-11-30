@@ -11,7 +11,14 @@ import {
   inviteOrganization,
   rejectOrganization,
 } from '@/actions/admin/organizations'
-import { LucideIcon } from '@/components/icons/lucide'
+import {
+  Building2Icon,
+  CheckIcon,
+  ClipboardCheckIcon,
+  EllipsisIcon,
+  FileTextIcon,
+  XIcon,
+} from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -219,7 +226,7 @@ export const AdminOrganizations = ({ orgs: initialOrgs }: { orgs: AdminOrganizat
                 size="sm"
                 variant="primary"
               >
-                <LucideIcon name="check" />
+                <CheckIcon />
                 {t('approve')}
               </Button>
               <Button
@@ -355,19 +362,19 @@ export const AdminOrganizations = ({ orgs: initialOrgs }: { orgs: AdminOrganizat
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button aria-label={`${t('actions')}: ${org.name}`} size="icon-sm" variant="ghost">
-                  <LucideIcon name="ellipsis" />
+                  <EllipsisIcon />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 {org.isPending && (
                   <DropdownMenuItem className="sm:hidden" onSelect={() => startReview(org)}>
-                    <LucideIcon name="clipboard-check" />
+                    <ClipboardCheckIcon />
                     {t('review')}
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem asChild>
                   <Link href={`/admin/organizations/${org.id}`} keepFresh="list">
-                    <LucideIcon name="building-2" />
+                    <Building2Icon />
                     {t('openOrg')}
                   </Link>
                 </DropdownMenuItem>
@@ -378,7 +385,7 @@ export const AdminOrganizations = ({ orgs: initialOrgs }: { orgs: AdminOrganizat
                       setViewTarget(org)
                     }}
                   >
-                    <LucideIcon name="file-text" />
+                    <FileTextIcon />
                     {t('app_view')}
                   </DropdownMenuItem>
                 )}
@@ -390,7 +397,7 @@ export const AdminOrganizations = ({ orgs: initialOrgs }: { orgs: AdminOrganizat
                         setApproveTarget(org)
                       }}
                     >
-                      <LucideIcon name="check" />
+                      <CheckIcon />
                       {t('approve')}
                     </DropdownMenuItem>
                     <DropdownMenuItem
@@ -400,7 +407,7 @@ export const AdminOrganizations = ({ orgs: initialOrgs }: { orgs: AdminOrganizat
                       }}
                       variant="destructive"
                     >
-                      <LucideIcon name="x" />
+                      <XIcon />
                       {t('reject')}
                     </DropdownMenuItem>
                   </>

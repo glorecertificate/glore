@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 
 import { getOrganizationActivity } from '@/actions/organizations/activity'
 import { type ActivityPage } from '@/actions/organizations/activity-core'
-import { LucideIcon } from '@/components/icons/lucide'
+import { HistoryIcon } from '@/components/icons/registry'
 import { Banner } from '@/components/ui/banner'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -45,7 +45,7 @@ export const OrganizationActivity = ({
         <Empty className="border">
           <EmptyHeader>
             <EmptyMedia variant="icon">
-              <LucideIcon name="history" />
+              <HistoryIcon />
             </EmptyMedia>
             <EmptyTitle>{t('activityEmptyTitle')}</EmptyTitle>
             <EmptyDescription>{t('activityEmpty')}</EmptyDescription>

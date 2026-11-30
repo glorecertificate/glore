@@ -9,7 +9,7 @@ import { z } from 'zod'
 
 import { type InvitationRowResult, type InviteInput } from '@/actions/organizations/invite-core'
 import { useInvitationError } from '@/components/features/organization/use-invitation-error'
-import { LucideIcon } from '@/components/icons/lucide'
+import { CloudUploadIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -234,7 +234,7 @@ export const InviteMemberDialog = ({
                           type="button"
                           variant="outline"
                         >
-                          <LucideIcon name="cloud-upload" />
+                          <CloudUploadIcon />
                           {t('bulkUpload')}
                         </Button>
                         <span className="text-xs text-muted-foreground">{t('bulkUploadHint')}</span>

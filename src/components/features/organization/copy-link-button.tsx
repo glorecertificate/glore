@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon, CopyIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
 
@@ -66,7 +66,7 @@ export const CopyLinkButton = ({ label, load }: CopyLinkButtonProps) => {
 
   return (
     <Button disabled={status === 'pending'} onClick={() => void copy()} size="sm" type="button" variant="outline">
-      <LucideIcon name={status === 'copied' ? 'check' : 'copy'} />
+      {status === 'copied' ? <CheckIcon /> : <CopyIcon />}
       <span aria-live="polite">{status === 'copied' ? t('copied') : label}</span>
     </Button>
   )

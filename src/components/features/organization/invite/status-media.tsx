@@ -1,19 +1,19 @@
-import { LucideIcon } from '@/components/icons/lucide'
-import { type IconName } from '@/components/icons/registry'
+import { AlarmClockIcon, CircleAlertIcon, CircleCheckIcon, CircleXIcon, SearchXIcon } from '@/components/icons/registry'
+import { type Icon } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 export type ClosedStatus = 'accepted' | 'declined' | 'exhausted' | 'expired' | 'invalid' | 'member' | 'revoked'
 
 type Tone = 'neutral' | 'success' | 'warning'
 
-export const STATUS_MEDIA: Record<ClosedStatus, { icon: IconName; tone: Tone }> = {
-  accepted: { icon: 'circle-check', tone: 'success' },
-  declined: { icon: 'circle-x', tone: 'neutral' },
-  exhausted: { icon: 'circle-alert', tone: 'warning' },
-  expired: { icon: 'alarm-clock', tone: 'warning' },
-  invalid: { icon: 'search-x', tone: 'neutral' },
-  member: { icon: 'circle-check', tone: 'success' },
-  revoked: { icon: 'circle-x', tone: 'neutral' },
+export const STATUS_MEDIA: Record<ClosedStatus, { icon: Icon; tone: Tone }> = {
+  accepted: { icon: CircleCheckIcon, tone: 'success' },
+  declined: { icon: CircleXIcon, tone: 'neutral' },
+  exhausted: { icon: CircleAlertIcon, tone: 'warning' },
+  expired: { icon: AlarmClockIcon, tone: 'warning' },
+  invalid: { icon: SearchXIcon, tone: 'neutral' },
+  member: { icon: CircleCheckIcon, tone: 'success' },
+  revoked: { icon: CircleXIcon, tone: 'neutral' },
 }
 
 const TONES = {
@@ -22,8 +22,8 @@ const TONES = {
   warning: 'bg-warning-subtle text-warning-text',
 } satisfies Record<Tone, string>
 
-export const StatusMedia = ({ icon, tone }: { icon: IconName; tone: Tone }) => (
+export const StatusMedia = ({ icon: MediaIcon, tone }: { icon: Icon; tone: Tone }) => (
   <div aria-hidden className={cn('flex size-16 items-center justify-center rounded-full', TONES[tone])}>
-    <LucideIcon className="size-8" name={icon} />
+    <MediaIcon className="size-8" />
   </div>
 )

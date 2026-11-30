@@ -130,7 +130,7 @@
           },
           {
             "name": "lucide-react",
-            "message": "Render icons through LucideIcon from '@/components/icons/lucide' and register new ones in '@/components/icons/registry'."
+            "message": "Import icon components from '@/components/icons/registry'. Add new ones there."
           }
         ]
       }
@@ -837,7 +837,7 @@
               },
               {
                 "name": "lucide-react",
-                "message": "Render icons through LucideIcon from '@/components/icons/lucide' and register new ones in '@/components/icons/registry'."
+                "message": "Import icon components from '@/components/icons/registry'. Add new ones there."
               }
             ]
           }
@@ -872,7 +872,7 @@
               },
               {
                 "name": "lucide-react",
-                "message": "Render icons through LucideIcon from '@/components/icons/lucide' and register new ones in '@/components/icons/registry'."
+                "message": "Import icon components from '@/components/icons/registry'. Add new ones there."
               }
             ]
           }
@@ -950,7 +950,7 @@
               },
               {
                 "name": "lucide-react",
-                "message": "Render icons through LucideIcon from '@/components/icons/lucide' and register new ones in '@/components/icons/registry'."
+                "message": "Import icon components from '@/components/icons/registry'. Add new ones there."
               }
             ]
           }

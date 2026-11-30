@@ -1,4 +1,4 @@
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon, XIcon } from '@/components/icons/registry'
 import { cn } from '@/lib/utils'
 
 type StepState = 'current' | 'done' | 'failed' | 'upcoming'
@@ -45,9 +45,9 @@ export const StepList = ({
           )}
         >
           {item.state === 'done' ? (
-            <LucideIcon className="size-3.5" name="check" />
+            <CheckIcon className="size-3.5" />
           ) : item.state === 'failed' ? (
-            <LucideIcon className="size-3.5" name="x" />
+            <XIcon className="size-3.5" />
           ) : (
             index + 1
           )}

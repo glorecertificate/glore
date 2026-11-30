@@ -6,7 +6,6 @@ import { useState, useTransition } from 'react'
 import { useFormatter, useTranslations } from 'next-intl'
 import { debounce, useQueryStates } from 'nuqs'
 
-import { type IconName } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { DataTable } from '@/components/ui/data-table'
 import { Input } from '@/components/ui/input'
@@ -48,16 +47,16 @@ const EVENT_KEYS = {
 } as const satisfies Record<AuditAction, string>
 
 const CATEGORY_META = {
-  access: { icon: 'shield-user', tone: 'info' },
-  certificates: { icon: 'badge-check', tone: 'neutral' },
-  content: { icon: 'pencil', tone: 'success' },
-  impersonation: { icon: 'eye', tone: 'warning' },
-  legal: { icon: 'file-text', tone: 'success' },
-  messages: { icon: 'languages', tone: 'neutral' },
-  moderation: { icon: 'ban', tone: 'danger' },
-  organizations: { icon: 'building-2', tone: 'info' },
-  settings: { icon: 'settings', tone: 'neutral' },
-} as const satisfies Record<AuditCategory, { icon: IconName; tone: StatusMeta['tone'] }>
+  access: { tone: 'info' },
+  certificates: { tone: 'neutral' },
+  content: { tone: 'success' },
+  impersonation: { tone: 'warning' },
+  legal: { tone: 'success' },
+  messages: { tone: 'neutral' },
+  moderation: { tone: 'danger' },
+  organizations: { tone: 'info' },
+  settings: { tone: 'neutral' },
+} as const satisfies Record<AuditCategory, { tone: StatusMeta['tone'] }>
 
 export const AdminAudit = ({ page }: { page: AdminAuditPage }) => {
   const t = useTranslations('Admin.audit')

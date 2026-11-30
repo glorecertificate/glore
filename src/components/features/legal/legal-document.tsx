@@ -8,7 +8,7 @@ import { ReadingToc } from '@/components/features/docs/reading-toc'
 import { LegalLanguageSwitch } from '@/components/features/legal/legal-language-switch'
 import { LegalLinks } from '@/components/features/legal/legal-links'
 import { LegalMarkdown } from '@/components/features/legal/legal-markdown'
-import { LucideIcon } from '@/components/icons/lucide'
+import { CalendarIcon } from '@/components/icons/registry'
 import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { Banner } from '@/components/ui/banner'
 import { Card } from '@/components/ui/card'
@@ -28,7 +28,7 @@ const LegalDocumentContent = async ({ document }: { document: LegalDocument }) =
       description={
         content?.effectiveAt && (
           <span className="flex items-center gap-1.5 text-sm" data-testid="legal-updated">
-            <LucideIcon name="calendar" className="size-3.5 shrink-0" />
+            <CalendarIcon className="size-3.5 shrink-0" />
             {t('updated', {
               date: format.dateTime(new Date(content.effectiveAt), { dateStyle: 'long', timeZone: 'UTC' }),
             })}

@@ -5,7 +5,7 @@ import { useState, useTransition } from 'react'
 import { useFormatter, useTranslations } from 'next-intl'
 
 import { listMessageHistory } from '@/actions/translations'
-import { LucideIcon } from '@/components/icons/lucide'
+import { HistoryIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
 import { timestampMillis } from '@/db/queries/organization'
@@ -43,7 +43,7 @@ export const TranslationHistory = ({
   if (!revisions) {
     return (
       <Button loading={pending} onClick={load} size="sm" type="button" variant="outline">
-        <LucideIcon name="history" />
+        <HistoryIcon />
         {t('show')}
       </Button>
     )

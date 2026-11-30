@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl'
 
 import { revokeCertificate } from '@/actions/certificates/review'
 import { MIN_REASON_LENGTH, ReasonDialog } from '@/components/features/certificates/reason-dialog'
-import { LucideIcon } from '@/components/icons/lucide'
+import { EllipsisIcon, EyeIcon, ShieldOffIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Link } from '@/components/ui/link'
@@ -45,13 +45,13 @@ export const AdminCertificateActions = ({ certificate }: { certificate: AdminCer
             size="icon"
             variant="ghost"
           >
-            <LucideIcon name="ellipsis" />
+            <EllipsisIcon />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem asChild>
             <Link href={`/certificates/${certificate.id}`}>
-              <LucideIcon name="eye" />
+              <EyeIcon />
               {t('view')}
             </Link>
           </DropdownMenuItem>
@@ -63,7 +63,7 @@ export const AdminCertificateActions = ({ certificate }: { certificate: AdminCer
               }}
               variant="destructive"
             >
-              <LucideIcon name="shield-off" />
+              <ShieldOffIcon />
               {tDetail('revoke')}
             </DropdownMenuItem>
           )}

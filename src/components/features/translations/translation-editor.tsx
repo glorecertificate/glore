@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { LockIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { useSession } from '@/components/providers/session'
 import { Banner } from '@/components/ui/banner'
@@ -42,7 +42,7 @@ export const TranslationEditor = ({
         <div className="flex flex-col gap-4 px-4 pb-6">
           {!canEdit && (
             <Banner>
-              <LucideIcon className="mt-0.5 size-4 shrink-0" name="lock" />
+              <LockIcon className="mt-0.5 size-4 shrink-0" />
               <p>{t('protectedNotice')}</p>
             </Banner>
           )}

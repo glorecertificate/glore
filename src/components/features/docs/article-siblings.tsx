@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 
 import { isListedArticle } from '@/components/features/docs/visibility'
 import { useHelpRole } from '@/components/features/help/use-help-role'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ArrowLeftIcon, ArrowRightIcon, ChevronRightIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { Link } from '@/components/ui/link'
 import { pickLocale } from '@/db/queries/learning'
@@ -46,7 +46,7 @@ export const ArticleSiblings = ({ faq, siblings, slug }: ArticleSiblingsProps) =
                   href={`/docs/articles/${item.slug}`}
                 >
                   {pickLocale(item.title, locale) ?? item.slug}
-                  <LucideIcon className="size-3.5 shrink-0 text-fg-3" name="chevron-right" />
+                  <ChevronRightIcon className="size-3.5 shrink-0 text-fg-3" />
                 </Link>
               </li>
             ))}
@@ -60,7 +60,7 @@ export const ArticleSiblings = ({ faq, siblings, slug }: ArticleSiblingsProps) =
               className="flex min-w-0 items-center gap-3 rounded-xl border border-border-subtle bg-card p-4 shadow-card transition-colors hover:bg-surface-hover focus-visible:focus-ring"
               href={`/docs/articles/${previous.slug}`}
             >
-              <LucideIcon name="arrow-left" className="size-4 shrink-0 text-fg-2" />
+              <ArrowLeftIcon className="size-4 shrink-0 text-fg-2" />
               <span className="flex min-w-0 flex-col gap-0.5">
                 <span className="type-caption text-fg-2">{t('article.previous')}</span>
                 <span className="truncate type-label text-fg-1">
@@ -80,7 +80,7 @@ export const ArticleSiblings = ({ faq, siblings, slug }: ArticleSiblingsProps) =
                 <span className="type-caption text-fg-2">{t('article.next')}</span>
                 <span className="truncate type-label text-fg-1">{pickLocale(next.title, locale) ?? next.slug}</span>
               </span>
-              <LucideIcon name="arrow-right" className="size-4 shrink-0 text-fg-2" />
+              <ArrowRightIcon className="size-4 shrink-0 text-fg-2" />
             </Link>
           )}
         </nav>

@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl'
 import { NotificationPopover } from '@/components/features/notifications/notification-popover'
 import { loadNotificationPage, watchNotificationPage } from '@/components/features/notifications/use-notification-page'
 import { useUnreadCount } from '@/components/features/notifications/use-unread-count'
-import { LucideIcon } from '@/components/icons/lucide'
+import { BellIcon } from '@/components/icons/registry'
 import { SidebarCount } from '@/components/layout/sidebar-count'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -34,7 +34,7 @@ export const NotificationBell = ({ children, className, ...props }: React.Compon
           variant="ghost"
           {...props}
         >
-          <LucideIcon className="size-4" name="bell" />
+          <BellIcon className="size-4" />
           {children}
           {!children && <span className="sr-only">{t('bell')}</span>}
           {unread > 0 && <SidebarCount count={unread} floating label={t('bellUnread', { count: unread })} />}

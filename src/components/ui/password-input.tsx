@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { EyeIcon, EyeOffIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Input, type InputProps } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
@@ -41,9 +41,9 @@ export const PasswordInput = ({
         variant="ghost"
       >
         {passwordVisible && !disabled ? (
-          <LucideIcon name="eye" aria-hidden="true" className="size-4.5 stroke-foreground/80" />
+          <EyeIcon aria-hidden="true" className="size-4.5 stroke-foreground/80" />
         ) : (
-          <LucideIcon name="eye-off" aria-hidden="true" className="size-4.5 stroke-muted-foreground" />
+          <EyeOffIcon aria-hidden="true" className="size-4.5 stroke-muted-foreground" />
         )}
         <span className="sr-only">{textToggle}</span>
       </Button>

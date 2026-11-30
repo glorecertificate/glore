@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 
 import { DashboardEmpty } from '@/components/features/dashboard/empty'
+import { ActivityIcon } from '@/components/icons/registry'
 import { type ActivityItem } from '@/db/queries/organization-insights'
 import { cn } from '@/lib/utils'
 
@@ -36,7 +37,7 @@ export const OverviewActivity = ({
       slot="activity-card"
       title={tDashboard('manager.activity')}
     >
-      {items.length === 0 && <DashboardEmpty icon="activity" title={t('activityEmpty')} />}
+      {items.length === 0 && <DashboardEmpty icon={ActivityIcon} title={t('activityEmpty')} />}
       {items.length > 0 && (
         <ActivityList className="flex-1 justify-between" items={items} label={tDashboard('manager.activity')} />
       )}

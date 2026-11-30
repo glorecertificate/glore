@@ -14,7 +14,16 @@ import { certificateStatusLabelKey } from '@/components/features/certificates/st
 import { isListedCourse } from '@/components/features/courses/visibility'
 import { useDocsSearch } from '@/components/features/docs/use-docs-search'
 import { formatRoleLabel } from '@/components/features/organization/utils'
-import { LucideIcon } from '@/components/icons/lucide'
+import {
+  ArrowDownIcon,
+  ArrowUpIcon,
+  BookMarkedIcon,
+  BookOpenIcon,
+  Building2Icon,
+  FileTextIcon,
+  TriangleAlertIcon,
+  UsersIcon,
+} from '@/components/icons/registry'
 import {
   type NavigationGroup,
   entriesFor,
@@ -199,7 +208,7 @@ export const SearchCommand = ({ open, onOpenChange, ...props }: React.ComponentP
             )}
             {remoteResults?.failed && (
               <p className="flex items-center gap-2 px-4 py-3 text-sm text-destructive-text" role="alert">
-                <LucideIcon className="size-4 shrink-0" name="triangle-alert" />
+                <TriangleAlertIcon className="size-4 shrink-0" />
                 {t('failed')}
               </p>
             )}
@@ -209,7 +218,7 @@ export const SearchCommand = ({ open, onOpenChange, ...props }: React.ComponentP
                 <CommandGroup heading={headings[group]} key={group}>
                   {entries.map(entry => (
                     <CommandItem key={entry.id} onSelect={() => navigate(entry.href)} value={`entry-${entry.id}`}>
-                      <LucideIcon name={entry.icon} />
+                      <entry.icon />
                       <span>{labels[entry.id]}</span>
                     </CommandItem>
                   ))}
@@ -225,7 +234,7 @@ export const SearchCommand = ({ open, onOpenChange, ...props }: React.ComponentP
                     onSelect={() => selectOrganization(organization.id)}
                     value={`organization-${organization.id}`}
                   >
-                    <LucideIcon name="building-2" />
+                    <Building2Icon />
                     <span>{organization.name}</span>
                     <CommandShortcut>
                       {organization.id === active?.id ? t('current') : formatRoleLabel(role, tOrganization)}
@@ -245,7 +254,7 @@ export const SearchCommand = ({ open, onOpenChange, ...props }: React.ComponentP
                       onSelect={() => navigate(`/courses/${course.slug}`)}
                       value={`course-${course.id}`}
                     >
-                      <LucideIcon name="book-open" />
+                      <BookOpenIcon />
                       <span>{course.localTitle}</span>
                     </CommandItem>
                   ))}
@@ -259,7 +268,7 @@ export const SearchCommand = ({ open, onOpenChange, ...props }: React.ComponentP
                 <CommandGroup heading={t('docs')}>
                   {docResults.map(doc => (
                     <CommandItem key={doc.articleId} onSelect={() => navigate(doc.href)} value={`doc-${doc.articleId}`}>
-                      <LucideIcon name="book-marked" />
+                      <BookMarkedIcon />
                       <span>{doc.title}</span>
                       <CommandShortcut>{doc.categoryTitle}</CommandShortcut>
                     </CommandItem>
@@ -283,7 +292,7 @@ export const SearchCommand = ({ open, onOpenChange, ...props }: React.ComponentP
                         onSelect={() => navigate(`/certificates/${cert.id}`)}
                         value={`certificate-${cert.id}`}
                       >
-                        <LucideIcon name="file-text" />
+                        <FileTextIcon />
                         <span>{cert.code ?? party}</span>
                         <CommandShortcut>{cert.code ? party : status}</CommandShortcut>
                       </CommandItem>
@@ -303,7 +312,7 @@ export const SearchCommand = ({ open, onOpenChange, ...props }: React.ComponentP
                       onSelect={() => navigate('/organization?tab=members')}
                       value={`member-${member.id}`}
                     >
-                      <LucideIcon name="users" />
+                      <UsersIcon />
                       <span>{member.name}</span>
                       <CommandShortcut>{member.email}</CommandShortcut>
                     </CommandItem>
@@ -316,11 +325,11 @@ export const SearchCommand = ({ open, onOpenChange, ...props }: React.ComponentP
             <span className="flex items-center gap-1.5">
               <KbdGroup>
                 <Kbd>
-                  <LucideIcon className="size-3" name="arrow-up" />
+                  <ArrowUpIcon className="size-3" />
                   <span className="sr-only">{t('keyUp')}</span>
                 </Kbd>
                 <Kbd>
-                  <LucideIcon className="size-3" name="arrow-down" />
+                  <ArrowDownIcon className="size-3" />
                   <span className="sr-only">{t('keyDown')}</span>
                 </Kbd>
               </KbdGroup>

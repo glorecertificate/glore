@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { ChevronRightIcon } from '@/components/icons/registry'
 import { DashboardMenuButton } from '@/components/layout/dashboard-menu-button'
 import { type NavigationId, navigationHref } from '@/components/layout/navigation'
 import { NavigationLabel } from '@/components/layout/navigation-label'
@@ -37,7 +37,7 @@ export const DashboardHeader = ({
           <Link className="text-sm hover:text-band-foreground" href={navigationHref(parent)}>
             <NavigationLabel id={parent} />
           </Link>
-          <LucideIcon className="size-3.5 max-sm:hidden" name="chevron-right" />
+          <ChevronRightIcon className="size-3.5 max-sm:hidden" />
           <span className="truncate text-sm text-band-foreground max-sm:hidden">
             {title && <Suspense>{title}</Suspense>}
           </span>

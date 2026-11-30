@@ -10,7 +10,7 @@ import { ArticleSiblings } from '@/components/features/docs/article-siblings'
 import { extractHeadings, headingIdsByLine } from '@/components/features/docs/headings'
 import { ReadingMarkdown } from '@/components/features/docs/reading-markdown'
 import { ReadingToc } from '@/components/features/docs/reading-toc'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ArrowLeftIcon, LanguagesIcon } from '@/components/icons/registry'
 import { Banner } from '@/components/ui/banner'
 import { Card } from '@/components/ui/card'
 import { Link } from '@/components/ui/link'
@@ -47,13 +47,13 @@ export const ArticleView = async ({ slug }: { slug: string }) => {
             className="inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-medium text-action-text hover:underline focus-visible:focus-ring sm:min-h-9"
             href={`/docs/${category.slug}` as Route}
           >
-            <LucideIcon className="size-3.5" name="arrow-left" />
+            <ArrowLeftIcon className="size-3.5" />
             {pickLocale(category.title, locale) ?? category.slug}
           </Link>
         )}
         {translated && translated !== locale && (
           <Banner variant="info">
-            <LucideIcon name="languages" className="mt-0.5 size-4 shrink-0" />
+            <LanguagesIcon className="mt-0.5 size-4 shrink-0" />
             <p>{t('article.fallbackLanguage', { language: languageLabel ?? translated })}</p>
           </Banner>
         )}

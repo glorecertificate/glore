@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 
 import { type CertificateReviewNotes } from '@/actions/certificates/queries'
 import { CERTIFICATE_SECTIONS } from '@/components/features/certificates/schemas'
-import { LucideIcon } from '@/components/icons/lucide'
+import { BanIcon, MessageSquareWarningIcon } from '@/components/icons/registry'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from '@/components/ui/description-list'
 import { type Certificate } from '@/db/queries/certificate'
@@ -53,7 +53,7 @@ export const CertificateFeedback = ({
     >
       <CardHeader>
         <CardTitle className="flex items-center gap-2 type-heading">
-          <LucideIcon name={kind === 'changes' ? 'message-square-warning' : 'ban'} className="size-4" />
+          {kind === 'changes' ? <MessageSquareWarningIcon className="size-4" /> : <BanIcon className="size-4" />}
           {t(`feedback.${kind}`)}
         </CardTitle>
       </CardHeader>

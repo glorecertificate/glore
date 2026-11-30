@@ -5,7 +5,7 @@ import { useFormContext } from 'react-hook-form'
 
 import { FieldError } from '@/components/features/certificates/field-error'
 import { type ReviewFormValues } from '@/components/features/certificates/schemas'
-import { LucideIcon } from '@/components/icons/lucide'
+import { EyeOffIcon } from '@/components/icons/registry'
 import { FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form'
 import { RatingGroup } from '@/components/ui/rating-group'
 
@@ -35,7 +35,7 @@ export const EvaluationSection = () => {
         </h2>
         <p className="text-sm text-muted-foreground">{t('evaluationDescription')}</p>
         <p className="flex items-center gap-2 text-xs text-muted-foreground">
-          <LucideIcon className="size-3.5 shrink-0" name="eye-off" />
+          <EyeOffIcon className="size-3.5 shrink-0" />
           {t('blindNote')}
         </p>
       </div>

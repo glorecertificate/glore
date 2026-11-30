@@ -3,7 +3,7 @@
 import { useFormatter, useNow, useTranslations } from 'next-intl'
 
 import { type SessionSummary } from '@/actions/account/sessions'
-import { LucideIcon } from '@/components/icons/lucide'
+import { MonitorIcon, SmartphoneIcon } from '@/components/icons/registry'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { formatIpAddress } from '@/lib/ip-address'
@@ -30,7 +30,11 @@ export const SessionRow = ({
 
   return (
     <li className="flex items-center gap-3 py-3" data-testid="session-row">
-      <LucideIcon className="size-5 shrink-0 text-muted-foreground" name={mobile ? 'smartphone' : 'monitor'} />
+      {mobile ? (
+        <SmartphoneIcon className="size-5 shrink-0 text-muted-foreground" />
+      ) : (
+        <MonitorIcon className="size-5 shrink-0 text-muted-foreground" />
+      )}
       <div className="min-w-0 flex-1">
         <p className="flex flex-wrap items-center gap-2 type-label">
           <span className="truncate">{device}</span>

@@ -7,7 +7,7 @@ import { useFormatter, useTranslations } from 'next-intl'
 import { debounce, useQueryStates } from 'nuqs'
 
 import { updateUserRole } from '@/actions/admin/users'
-import { LucideIcon } from '@/components/icons/lucide'
+import { PencilIcon, ShieldUserIcon, UserIcon } from '@/components/icons/registry'
 import { useSession } from '@/components/providers/session'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
@@ -17,7 +17,7 @@ import { toast } from '@/components/ui/toast'
 import { type AdminUserRow, type FacetedPage, type PlatformRole, isBanActive } from '@/db/queries/admin-user'
 import { timestampMillis } from '@/db/queries/organization'
 import { useReturnFocus } from '@/hooks/use-return-focus'
-import { type IconName } from '@/lib/types'
+import { type Icon } from '@/lib/types'
 
 import { BanDialog } from './ban-dialog'
 import { ImpersonateDialog } from './impersonate-dialog'
@@ -29,10 +29,10 @@ import { adminUsersParsers } from './users-params'
 import { listFocusTarget, userInitials, userLabel } from './utils'
 
 const ROLE_ICONS = {
-  admin: 'shield-user',
-  editor: 'pencil',
-  user: 'user',
-} as const satisfies Record<PlatformRole, IconName>
+  admin: ShieldUserIcon,
+  editor: PencilIcon,
+  user: UserIcon,
+} as const satisfies Record<PlatformRole, Icon>
 
 const SEARCH_DEBOUNCE_MS = 300
 
@@ -117,9 +117,7 @@ export const AdminUsers = ({
               <div className="flex min-w-0 items-center gap-3">
                 <Avatar className="size-9 rounded-full">
                   {user.avatarUrl && <AvatarImage alt="" src={user.avatarUrl} />}
-                  <AvatarFallback className="rounded-full">
-                    {userInitials(user) || <LucideIcon name="user" />}
-                  </AvatarFallback>
+                  <AvatarFallback className="rounded-full">{userInitials(user) || <UserIcon />}</AvatarFallback>
                 </Avatar>
                 <div className="flex min-w-0 flex-col">
                   <span className="flex min-w-0 items-center gap-1.5 font-medium">
@@ -139,12 +137,15 @@ export const AdminUsers = ({
             id: 'user',
           },
           {
-            cell: user => (
-              <Badge variant="ghost">
-                <LucideIcon name={ROLE_ICONS[user.platformRole]} />
-                {t(`role_${user.platformRole}`)}
-              </Badge>
-            ),
+            cell: user => {
+              const RoleIcon = ROLE_ICONS[user.platformRole]
+              return (
+                <Badge variant="ghost">
+                  <RoleIcon />
+                  {t(`role_${user.platformRole}`)}
+                </Badge>
+              )
+            },
             header: t('columns.role'),
             id: 'role',
           },

@@ -4,15 +4,16 @@ import { useState } from 'react'
 
 import { CatalogRow } from '@/components/features/dev/catalog-row'
 import { CatalogSection } from '@/components/features/dev/catalog-section'
+import { BellIcon, SettingsIcon, UserIcon } from '@/components/icons/registry'
 import { FilterRailChips, type FilterRailGroup, FilterRailPanel } from '@/components/ui/filter-rail'
 import { SearchInput } from '@/components/ui/search'
 import { SectionNav } from '@/components/ui/section-nav'
 import { StickySaveBar } from '@/components/ui/sticky-save-bar'
 
 const SECTIONS = [
-  { icon: 'user', id: 'profile', label: 'Profile' },
-  { icon: 'settings', id: 'account', label: 'Account' },
-  { icon: 'bell', id: 'notifications', label: 'Notifications' },
+  { icon: UserIcon, id: 'profile', label: 'Profile' },
+  { icon: SettingsIcon, id: 'account', label: 'Account' },
+  { icon: BellIcon, id: 'notifications', label: 'Notifications' },
   { id: 'security', label: 'Security' },
 ] as const
 

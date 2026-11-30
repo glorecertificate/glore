@@ -3,6 +3,7 @@ import { Suspense } from 'react'
 import { getTranslations } from 'next-intl/server'
 
 import { loadDashboard } from '@/actions/dashboard/load'
+import { UserPlusIcon } from '@/components/icons/registry'
 import { DashboardHeader } from '@/components/layout/dashboard-header'
 import { PageTitle } from '@/components/layout/page-title'
 import { Button } from '@/components/ui/button'
@@ -20,7 +21,7 @@ const DashboardBandContent = async () => {
     return (
       <DashboardHeader
         actions={
-          <Button asChild icon="user-plus" variant="band">
+          <Button asChild icon={<UserPlusIcon />} variant="band">
             <Link href="/organization?tab=invitations">{tSearch('inviteMembers')}</Link>
           </Button>
         }

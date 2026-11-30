@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { ArrowLeftIcon } from '@/components/icons/registry'
 import { Link } from '@/components/ui/link'
 import { AUTH_ROOT } from '@/lib/constants'
 import { cn } from '@/lib/utils'
@@ -25,7 +25,7 @@ export const AuthBackLink = ({ className, onClick }: { className?: string; onCli
       href={AUTH_ROOT}
       onClick={interceptNavigation}
     >
-      <LucideIcon aria-hidden className="size-4" name="arrow-left" />
+      <ArrowLeftIcon aria-hidden className="size-4" />
       {t('backToLogin')}
     </Link>
   )

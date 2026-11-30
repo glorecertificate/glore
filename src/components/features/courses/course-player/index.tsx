@@ -11,7 +11,7 @@ import { PlayerOutline } from '@/components/features/courses/course-player/outli
 import { LessonQuiz } from '@/components/features/courses/course-player/quiz'
 import { LessonSelfAssessment } from '@/components/features/courses/course-player/self-assessment'
 import { useLessonProgress } from '@/components/features/courses/course-player/use-lesson-progress'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ArrowLeftIcon, ChevronRightIcon, EyeIcon, LanguagesIcon, PencilIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { Banner } from '@/components/ui/banner'
 import { Button } from '@/components/ui/button'
@@ -103,12 +103,12 @@ const PlayerLesson = ({
         </header>
         {!saves && (
           <Banner className="flex-wrap" variant="info">
-            <LucideIcon className="mt-0.5 size-4 shrink-0" name="eye" />
+            <EyeIcon className="mt-0.5 size-4 shrink-0" />
             <p className="min-w-0 flex-1 basis-56">{t('previewNote')}</p>
             {access === 'editor' && (
               <Button asChild className="-my-1 ml-auto shrink-0" size="sm" variant="outline">
                 <Link href={editHref}>
-                  <LucideIcon className="size-3.5" name="pencil" />
+                  <PencilIcon className="size-3.5" />
                   {t('backToEditor')}
                 </Link>
               </Button>
@@ -117,7 +117,7 @@ const PlayerLesson = ({
         )}
         {lesson.contentLanguage && lesson.contentLanguage !== language && (
           <Banner variant="info">
-            <LucideIcon className="mt-0.5 size-4 shrink-0" name="languages" />
+            <LanguagesIcon className="mt-0.5 size-4 shrink-0" />
             <p>{t('fallbackLanguage', { language: fallbackLabel ?? lesson.contentLanguage })}</p>
           </Banner>
         )}
@@ -134,7 +134,7 @@ const PlayerLesson = ({
           {previous ? (
             <Button asChild className="shrink-0" variant="outline">
               <Link href={lessonHref(previous.id)}>
-                <LucideIcon className="sm:hidden" name="arrow-left" />
+                <ArrowLeftIcon className="sm:hidden" />
                 <span className="max-sm:sr-only">{t('previous')}</span>
               </Link>
             </Button>
@@ -209,10 +209,7 @@ export const CoursePlayer = ({
         )}
         <details className="group/lessons md:hidden">
           <summary className="relative flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-medium [&::-webkit-details-marker]:hidden">
-            <LucideIcon
-              className="size-4 text-muted-foreground transition-transform group-open/lessons:rotate-90 motion-reduce:transition-none"
-              name="chevron-right"
-            />
+            <ChevronRightIcon className="size-4 text-muted-foreground transition-transform group-open/lessons:rotate-90 motion-reduce:transition-none" />
             {t('lessons')}
           </summary>
           <PlayerOutline access={access} className="mt-2" currentId={lesson.id} overview={overview} />

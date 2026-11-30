@@ -11,7 +11,7 @@ import {
   resendInvitation,
   updateTeamMemberRole,
 } from '@/actions/admin/team'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ClockIcon, PencilIcon, ShieldCheckIcon, UserIcon, UsersIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { useSession } from '@/components/providers/session'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -161,10 +161,10 @@ export const AdminTeam = ({ users: initialUsers }: { users: TeamMember[] }) => {
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard accent="teal" icon="users" label={t('statMembers')} value={stats.total} />
-        <StatCard accent="navy" icon="shield-check" label={t('statAdmins')} value={stats.admins} />
-        <StatCard accent="green" icon="pencil" label={t('statEditors')} value={stats.editors} />
-        <StatCard accent="amber" icon="clock" label={t('statPending')} value={stats.pending} />
+        <StatCard accent="teal" icon={UsersIcon} label={t('statMembers')} value={stats.total} />
+        <StatCard accent="navy" icon={ShieldCheckIcon} label={t('statAdmins')} value={stats.admins} />
+        <StatCard accent="green" icon={PencilIcon} label={t('statEditors')} value={stats.editors} />
+        <StatCard accent="amber" icon={ClockIcon} label={t('statPending')} value={stats.pending} />
       </div>
 
       <DataTable
@@ -177,9 +177,7 @@ export const AdminTeam = ({ users: initialUsers }: { users: TeamMember[] }) => {
               <div className="flex min-w-0 items-center gap-3">
                 <Avatar className="size-9 rounded-full">
                   {user.avatarUrl && <AvatarImage alt="" src={user.avatarUrl} />}
-                  <AvatarFallback className="rounded-full">
-                    {user.initials || <LucideIcon name="user" />}
-                  </AvatarFallback>
+                  <AvatarFallback className="rounded-full">{user.initials || <UserIcon />}</AvatarFallback>
                 </Avatar>
                 <div className="flex min-w-0 flex-col">
                   <span className="flex min-w-0 items-center gap-1.5 font-medium">
@@ -201,9 +199,10 @@ export const AdminTeam = ({ users: initialUsers }: { users: TeamMember[] }) => {
           {
             cell: user => {
               const role = getUserRole(user)
+              const RoleIcon = ROLE_ICONS[role]
               return (
                 <Badge variant="ghost">
-                  <LucideIcon name={ROLE_ICONS[role]} />
+                  <RoleIcon />
                   {t(`role_${role}`)}
                 </Badge>
               )

@@ -8,7 +8,7 @@ import { parseAsArrayOf, parseAsStringEnum, useQueryState } from 'nuqs'
 
 import { type MemberDetail, getOrganizationMemberDetail } from '@/actions/organizations/members'
 import { type OrganizationPanelData } from '@/actions/organizations/queries'
-import { LucideIcon } from '@/components/icons/lucide'
+import { EllipsisIcon, LogOutIcon, Trash2Icon, UserCogIcon, UserIcon } from '@/components/icons/registry'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { DataTable, type DataTableColumn } from '@/components/ui/data-table'
@@ -331,23 +331,23 @@ export const OrganizationMembers = ({
                       size="icon-sm"
                       variant="ghost"
                     >
-                      <LucideIcon name="ellipsis" />
+                      <EllipsisIcon />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem onSelect={() => openDetail(member)}>
-                      <LucideIcon name="user" />
+                      <UserIcon />
                       {t('viewDetails')}
                     </DropdownMenuItem>
                     {canChangeRole && (
                       <DropdownMenuItem onSelect={() => openDialog({ kind: 'role', member })}>
-                        <LucideIcon name="user-cog" />
+                        <UserCogIcon />
                         {t('changeRole')}
                       </DropdownMenuItem>
                     )}
                     {canLeave && (
                       <DropdownMenuItem onSelect={() => openDialog({ kind: 'leave' })} variant="destructive">
-                        <LucideIcon name="log-out" />
+                        <LogOutIcon />
                         {t('leaveOrganization')}
                       </DropdownMenuItem>
                     )}
@@ -355,7 +355,7 @@ export const OrganizationMembers = ({
                       <>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem onSelect={() => openDialog({ kind: 'remove', member })} variant="destructive">
-                          <LucideIcon name="trash-2" />
+                          <Trash2Icon />
                           {t('removeMember')}
                         </DropdownMenuItem>
                       </>

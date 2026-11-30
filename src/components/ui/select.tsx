@@ -3,7 +3,7 @@
 import * as SelectPrimitive from '@radix-ui/react-select'
 import { type VariantProps, cva } from 'class-variance-authority'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '@/components/icons/registry'
 import { useOverlayOpen } from '@/hooks/use-overlay-open'
 import { cn } from '@/lib/utils'
 
@@ -62,7 +62,7 @@ export const SelectTrigger = ({
   >
     {children}
     <SelectPrimitive.Icon asChild>
-      <LucideIcon name="chevron-down" className="size-4 opacity-50" />
+      <ChevronDownIcon className="size-4 opacity-50" />
     </SelectPrimitive.Icon>
   </SelectPrimitive.Trigger>
 )
@@ -125,7 +125,7 @@ export const SelectItem = ({
     {indicator && (
       <span className="absolute right-2 flex size-3.5 items-center justify-center">
         <SelectPrimitive.ItemIndicator>
-          <LucideIcon name="check" className="size-4" />
+          <CheckIcon className="size-4" />
         </SelectPrimitive.ItemIndicator>
       </span>
     )}
@@ -153,7 +153,7 @@ export const SelectScrollUpButton = ({
     data-slot="select-scroll-up-button"
     {...props}
   >
-    <LucideIcon name="chevron-up" className="size-4" />
+    <ChevronUpIcon className="size-4" />
   </SelectPrimitive.ScrollUpButton>
 )
 
@@ -166,6 +166,6 @@ export const SelectScrollDownButton = ({
     data-slot="select-scroll-down-button"
     {...props}
   >
-    <LucideIcon name="chevron-down" className="size-4" />
+    <ChevronDownIcon className="size-4" />
   </SelectPrimitive.ScrollDownButton>
 )

@@ -8,7 +8,16 @@ import { type Locale, useTranslations } from 'next-intl'
 import { normalizeContent, useCourse } from '@/components/features/courses/course-editor/context'
 import { useDraft } from '@/components/features/courses/course-editor/use-draft'
 import { useLanguageName } from '@/components/features/courses/course-editor/use-language-name'
-import { LucideIcon } from '@/components/icons/lucide'
+import {
+  ArrowDownIcon,
+  ArrowUpIcon,
+  CheckIcon,
+  GripVerticalIcon,
+  LoaderCircleIcon,
+  PlusIcon,
+  Trash2Icon,
+  XIcon,
+} from '@/components/icons/registry'
 import { useSession } from '@/components/providers/session'
 import {
   AlertDialog,
@@ -211,7 +220,7 @@ const CourseSidebarItem = ({
                         size="text"
                         variant="transparent"
                       >
-                        <LucideIcon name="x" className="size-3" />
+                        <XIcon className="size-3" />
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent side="top" size="sm">
@@ -241,7 +250,7 @@ const CourseSidebarItem = ({
                   size="icon-sm"
                   variant="outline"
                 >
-                  <LucideIcon name="arrow-up" />
+                  <ArrowUpIcon />
                 </Button>
                 <Button
                   aria-label={t('moveLessonDown')}
@@ -250,7 +259,7 @@ const CourseSidebarItem = ({
                   size="icon-sm"
                   variant="outline"
                 >
-                  <LucideIcon name="arrow-down" />
+                  <ArrowDownIcon />
                 </Button>
               </>
             )}
@@ -262,7 +271,7 @@ const CourseSidebarItem = ({
                 size="icon-sm"
                 variant="outline"
               >
-                <LucideIcon name="trash-2" />
+                <Trash2Icon />
               </Button>
             )}
           </div>
@@ -307,8 +316,8 @@ export const CourseSidebar = ({
   const progressColor = course.progress === 100 ? 'success' : 'default'
 
   const indicators = {
-    completed: user.isLearner ? <LucideIcon name="check" className="size-4" /> : undefined,
-    loading: <LucideIcon name="loader-circle" className="size-4 animate-spin" />,
+    completed: user.isLearner ? <CheckIcon className="size-4" /> : undefined,
+    loading: <LoaderCircleIcon className="size-4 animate-spin" />,
   }
 
   const onReorder = (newLessons: Lesson[]) => {
@@ -399,7 +408,7 @@ export const CourseSidebar = ({
                               aria-label={t('reorderLesson')}
                               className="touch-hit absolute top-4 -left-6 z-10 cursor-grab touch-none text-muted-foreground opacity-0 transition-opacity group-hover/sortable:opacity-100 pointer-coarse:opacity-100"
                             >
-                              <LucideIcon name="grip-vertical" className="size-4" />
+                              <GripVerticalIcon className="size-4" />
                             </SortableItemHandle>
                           )}
                           <CourseSidebarItem
@@ -459,7 +468,7 @@ export const CourseSidebar = ({
         </Sortable>
         {user.canEdit && (
           <div className={cn('pt-3 pr-2', isSheet && 'sticky bottom-0 bg-background pb-3')}>
-            <Button className="w-full" icon="plus" onClick={() => addLesson()} variant="outline">
+            <Button className="w-full" icon={<PlusIcon />} onClick={() => addLesson()} variant="outline">
               {t('addLesson')}
             </Button>
           </div>

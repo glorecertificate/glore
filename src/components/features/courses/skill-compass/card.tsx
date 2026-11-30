@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 
 import { SkillCompassDialog } from '@/components/features/courses/skill-compass/dialog'
 import { LucideIcon } from '@/components/icons/lucide'
+import { CompassIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/components/ui/link'
 import { type IconName } from '@/lib/types'
@@ -44,7 +45,7 @@ export const SkillCompassCard = ({
     >
       <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="flex min-w-0 items-center gap-3">
-          <LucideIcon aria-hidden className="size-5 shrink-0 text-brand-text" name="compass" />
+          <CompassIcon aria-hidden className="size-5 shrink-0 text-brand-text" />
           <p className="min-w-0 text-sm text-muted-foreground">
             <span className="font-medium text-foreground" id="skill-compass-title">
               {t('title')}

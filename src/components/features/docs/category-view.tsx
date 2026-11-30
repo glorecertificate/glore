@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server'
 
 import { getDocEditor, loadDocCategories } from '@/actions/docs-core'
 import { DocsSection } from '@/components/features/docs/docs-section'
-import { LucideIcon } from '@/components/icons/lucide'
+import { BookOpenIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { Link } from '@/components/ui/link'
@@ -20,7 +20,7 @@ export const DocsCategoryView = async ({ slug }: { slug: string }) => {
       <Empty className="border">
         <EmptyHeader>
           <EmptyMedia variant="icon">
-            <LucideIcon name="book-open" />
+            <BookOpenIcon />
           </EmptyMedia>
           <EmptyTitle>{t('title')}</EmptyTitle>
           <EmptyDescription>{canEdit ? t('descriptionEditor', { slug }) : t('description')}</EmptyDescription>

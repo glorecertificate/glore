@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { useFormatter, useTranslations } from 'next-intl'
 
 import { type OrganizationInsights, getOrganizationInsights } from '@/actions/organizations/insights'
-import { LucideIcon } from '@/components/icons/lucide'
+import { AwardIcon, ChartNoAxesColumnIcon, GraduationCapIcon, PlayIcon, TimerIcon } from '@/components/icons/registry'
 import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { Banner } from '@/components/ui/banner'
 import { Button } from '@/components/ui/button'
@@ -141,7 +141,7 @@ const InsightsView = ({ insights, loading = false }: { insights: OrganizationIns
         <StatCard
           accent="teal"
           description={t('insightsLearningOf', { people: learning.people })}
-          icon="play"
+          icon={PlayIcon}
           label={t('insightsStarted')}
           loading={loading}
           value={learning.startedPeople}
@@ -149,7 +149,7 @@ const InsightsView = ({ insights, loading = false }: { insights: OrganizationIns
         <StatCard
           accent="green"
           description={t('insightsCoursesCompleted', { count: learning.completedCourses })}
-          icon="graduation-cap"
+          icon={GraduationCapIcon}
           label={t('insightsCompleted')}
           loading={loading}
           value={learning.completedPeople}
@@ -160,7 +160,7 @@ const InsightsView = ({ insights, loading = false }: { insights: OrganizationIns
             review.averageHours === null ? t('insightsReviewNone') : t('insightsReviewSample', { count: review.sample })
           }
           format={{ maximumFractionDigits: 1 }}
-          icon="timer"
+          icon={TimerIcon}
           label={t('insightsReviewTime')}
           loading={loading}
           value={review.averageHours === null ? 0 : review.averageHours / HOURS_PER_DAY}
@@ -168,7 +168,7 @@ const InsightsView = ({ insights, loading = false }: { insights: OrganizationIns
         <StatCard
           accent="navy"
           description={t('insightsApprovedRange')}
-          icon="award"
+          icon={AwardIcon}
           label={t('insightsApproved')}
           loading={loading}
           value={approvedTotal}
@@ -185,7 +185,7 @@ const InsightsView = ({ insights, loading = false }: { insights: OrganizationIns
             <Empty className="border">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
-                  <LucideIcon name="chart-no-axes-column" />
+                  <ChartNoAxesColumnIcon />
                 </EmptyMedia>
                 <EmptyTitle>{t('insightsMonthlyEmpty')}</EmptyTitle>
                 <EmptyDescription>{t('insightsMonthlyEmptyDescription')}</EmptyDescription>

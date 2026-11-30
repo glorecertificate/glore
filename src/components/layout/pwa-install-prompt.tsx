@@ -4,7 +4,7 @@ import { useEffect, useEffectEvent, useState, useSyncExternalStore } from 'react
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { XIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
 import { usePWA } from '@/hooks/use-pwa'
@@ -119,7 +119,7 @@ export const PwaInstallBanner = () => {
         </Button>
       )}
       <Button aria-label={t('installDismiss')} onClick={dismiss} size="icon-sm" variant="ghost">
-        <LucideIcon name="x" />
+        <XIcon />
       </Button>
     </section>
   )

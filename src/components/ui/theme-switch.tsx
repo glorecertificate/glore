@@ -2,20 +2,19 @@
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
-import { type IconName } from '@/components/icons/registry'
+import { MonitorIcon, MoonIcon, SunIcon } from '@/components/icons/registry'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useMounted } from '@/hooks/use-mounted'
 import { useTheme } from '@/hooks/use-theme'
-import { type Theme } from '@/lib/types'
+import { type Icon, type Theme } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 export const ThemeSwitchButton = ({
   active,
   children,
   className,
-  icon,
+  icon: ThemeIcon,
   isFirst,
   isLast,
   label,
@@ -24,7 +23,7 @@ export const ThemeSwitchButton = ({
   ...props
 }: Omit<ButtonProps, 'icon' | 'title'> & {
   active: boolean
-  icon: IconName
+  icon: Icon
   isFirst: boolean
   isLast: boolean
   label: string
@@ -50,7 +49,7 @@ export const ThemeSwitchButton = ({
       {...props}
     >
       <div className="relative z-10 flex items-center gap-1.5">
-        <LucideIcon name={icon} className={cn('size-4 transition-none', active && 'text-foreground')} />
+        <ThemeIcon className={cn('size-4 transition-none', active && 'text-foreground')} />
         <span className="sr-only">{children}</span>
       </div>
     </Button>
@@ -85,19 +84,19 @@ export const ThemeSwitch = ({
 
   const items = [
     {
-      icon: 'sun',
+      icon: SunIcon,
       label: t('light'),
       name: 'light',
       title: t('lightTitle'),
     },
     {
-      icon: 'moon',
+      icon: MoonIcon,
       label: t('dark'),
       name: 'dark',
       title: t('darkTitle'),
     },
     {
-      icon: 'monitor',
+      icon: MonitorIcon,
       label: t('system'),
       name: 'system',
       title: t('systemTitle'),

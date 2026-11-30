@@ -13,7 +13,7 @@ import {
   useFormState,
 } from 'react-hook-form'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { CircleAlertIcon } from '@/components/icons/registry'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 
@@ -138,7 +138,7 @@ export const FormMessage = ({ className, ...props }: React.ComponentProps<'p'>) 
       id={formMessageId}
       {...props}
     >
-      {error && <LucideIcon aria-hidden className="mt-0.5 size-3.5 shrink-0" name="circle-alert" />}
+      {error && <CircleAlertIcon aria-hidden className="mt-0.5 size-3.5 shrink-0" />}
       {body}
     </p>
   )

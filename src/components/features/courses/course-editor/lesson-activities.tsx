@@ -9,7 +9,7 @@ import { useCourse } from '@/components/features/courses/course-editor/context'
 import { DescriptionCard } from '@/components/features/courses/course-editor/description-card'
 import { LevelsCard } from '@/components/features/courses/course-editor/levels-card'
 import { QuestionCard } from '@/components/features/courses/course-editor/question-card'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ClipboardListIcon, MessageCircleQuestionMarkIcon, PlusIcon, StarIcon } from '@/components/icons/registry'
 import { useSession } from '@/components/providers/session'
 import { AnimatedList, AnimatedListItem } from '@/components/ui/animated-list'
 import { Button } from '@/components/ui/button'
@@ -256,7 +256,7 @@ export const LessonActivities = ({ className }: { className?: string }) => {
       {currentLesson.questions.length > 0 && (
         <div className="space-y-3">
           <h2 className="flex items-center gap-1.5 type-label">
-            <LucideIcon name="message-circle-question-mark" className="size-4" />
+            <MessageCircleQuestionMarkIcon className="size-4" />
             {t('questionsTitle')}
           </h2>
           <div className="space-y-4">
@@ -283,7 +283,7 @@ export const LessonActivities = ({ className }: { className?: string }) => {
               ))}
             </AnimatedList>
           </div>
-          <Button icon="plus" onClick={addQuestion} size="sm" type="button" variant="outline">
+          <Button icon={<PlusIcon />} onClick={addQuestion} size="sm" type="button" variant="outline">
             {t('addActivityQuestion')}
           </Button>
         </div>
@@ -292,7 +292,7 @@ export const LessonActivities = ({ className }: { className?: string }) => {
       {currentLesson.evaluations.length > 0 && (
         <div className="space-y-3">
           <h2 className="flex items-center gap-1.5 type-label">
-            <LucideIcon name="clipboard-list" className="size-4" />
+            <ClipboardListIcon className="size-4" />
             {t('subskillEvaluationsTitle')}
           </h2>
           <div className="space-y-4">
@@ -318,7 +318,7 @@ export const LessonActivities = ({ className }: { className?: string }) => {
               ))}
             </AnimatedList>
           </div>
-          <Button icon="plus" onClick={addEvaluation} size="sm" type="button" variant="outline">
+          <Button icon={<PlusIcon />} onClick={addEvaluation} size="sm" type="button" variant="outline">
             {t('addActivityEvaluation')}
           </Button>
         </div>
@@ -327,7 +327,7 @@ export const LessonActivities = ({ className }: { className?: string }) => {
       {currentLesson.assessment && (
         <div className="space-y-3">
           <h2 className="flex items-center gap-1.5 type-label">
-            <LucideIcon name="star" className="size-4" />
+            <StarIcon className="size-4" />
             {t('skillEvaluationTitle')}
           </h2>
           {isSkill ? (
@@ -368,7 +368,7 @@ export const LessonActivities = ({ className }: { className?: string }) => {
       <div className="flex w-full items-center justify-center gap-4">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button data-add-activity icon="plus" type="button" variant="outline">
+            <Button data-add-activity icon={<PlusIcon />} type="button" variant="outline">
               {t('addActivity')}
             </Button>
           </DropdownMenuTrigger>
@@ -383,20 +383,20 @@ export const LessonActivities = ({ className }: { className?: string }) => {
           >
             <ActivityMenuItem
               hint={t('addActivityQuestionHint')}
-              icon="message-circle-question-mark"
+              icon={MessageCircleQuestionMarkIcon}
               onClick={() => onAddActivity('questions')}
               title={t('addActivityQuestion')}
             />
             <ActivityMenuItem
               hint={t('addActivityEvaluationHint')}
-              icon="clipboard-list"
+              icon={ClipboardListIcon}
               onClick={() => onAddActivity('evaluations')}
               title={t('addActivityEvaluation')}
             />
             <ActivityMenuItem
               disabled={!!currentLesson.assessment}
               hint={currentLesson.assessment ? t('addActivityAssessmentDone') : t('addActivityAssessmentHint')}
-              icon="star"
+              icon={StarIcon}
               onClick={() => onAddActivity('assessment')}
               title={t('addActivityAssessment')}
             />

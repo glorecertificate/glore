@@ -6,7 +6,7 @@ import { type Locale, useTranslations } from 'next-intl'
 import { reorderCourses } from '@/actions/courses/management'
 import { useCourses } from '@/components/features/courses/context'
 import { CourseListCard } from '@/components/features/courses/course-list/card'
-import { LucideIcon } from '@/components/icons/lucide'
+import { GripVerticalIcon } from '@/components/icons/registry'
 import { AnimatedList, AnimatedListItem } from '@/components/ui/animated-list'
 import {
   Sortable,
@@ -82,7 +82,7 @@ export const CourseListSortableGrid = ({ activeLanguages, courses }: CourseListS
                       className="absolute top-6 right-6 touch-none opacity-0 transition-opacity group-hover/sortable-item:opacity-100 pointer-coarse:opacity-100 pointer-coarse:before:absolute pointer-coarse:before:-inset-3 pointer-coarse:before:content-['']"
                       title={t('reorderCourse')}
                     >
-                      <LucideIcon name="grip-vertical" className="size-4 text-muted-foreground" />
+                      <GripVerticalIcon className="size-4 text-muted-foreground" />
                     </SortableItemHandle>
                   )}
                 </AnimatedListItem>

@@ -6,7 +6,7 @@ import { createContext, startTransition, use, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import { inviteOrganizationMembers } from '@/actions/organizations/invitations'
-import { LucideIcon } from '@/components/icons/lucide'
+import { UserPlusIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { Button } from '@/components/ui/button'
 import { useReturnFocus } from '@/hooks/use-return-focus'
@@ -58,7 +58,7 @@ export const OrganizationInviteButton = () => {
 
   return (
     <Button className="shrink-0 max-sm:w-9 max-sm:px-0 max-sm:has-[>svg]:px-0" onClick={() => open?.()} variant="band">
-      <LucideIcon name="user-plus" />
+      <UserPlusIcon />
       <span className="max-sm:sr-only">{t('inviteMember')}</span>
     </Button>
   )

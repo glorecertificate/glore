@@ -4,7 +4,16 @@ const QUERY_PARAMS = /\nparams: [\s\S]*$/u
 
 const TOKEN_PATHS = /\/(invite|join|reset-password)\/[^/?#\s]+/gu
 
-const redact = (text?: string) => text?.replace(QUERY_PARAMS, '').replace(TOKEN_PATHS, '/$1/[token]')
+const EMAILS = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/gu
+
+const KEY_VALUES = /\(([^()]+)\)=\([^()]*\)/gu
+
+const redact = (text?: string) =>
+  text
+    ?.replace(QUERY_PARAMS, '')
+    .replace(TOKEN_PATHS, '/$1/[token]')
+    .replace(KEY_VALUES, '($1)=([value])')
+    .replace(EMAILS, '[email]')
 
 const scrubEvent = (event: ErrorEvent) => ({
   ...event,

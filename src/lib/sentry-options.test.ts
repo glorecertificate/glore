@@ -48,4 +48,16 @@ describe('sentryOptions.beforeSend', () => {
     expect(event.request?.url).toBe('https://glorecertificate.xyz/api/auth/reset-password/[token]')
     expect(event.transaction).toBe('GET /invite/[token]')
   })
+
+  it('masks emails and the key values of database constraint errors', () => {
+    const event = scrub({
+      exception: {
+        values: [{ type: 'Error', value: 'Key (email)=(ada@example.org) already exists for ada.l+x@mail.co.uk' }],
+      },
+      message: 'Invite failed for ada@example.org',
+    })
+    expect(JSON.stringify(event)).not.toMatch(/ada@example\.org|ada\.l\+x@mail\.co\.uk/u)
+    expect(event.exception?.values?.[0]?.value).toBe('Key (email)=([value]) already exists for [email]')
+    expect(event.message).toBe('Invite failed for [email]')
+  })
 })

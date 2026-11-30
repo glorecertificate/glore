@@ -31,6 +31,26 @@ jobs:
           fi
           echo "All tasks in the PR body are done." >> "$GITHUB_STEP_SUMMARY"
 
+  status:
+    name: Issue status
+    if: github.event_name == 'pull_request' && contains(fromJSON('["opened", "reopened", "ready_for_review"]'), github.event.action) && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/actions
+      - uses: ./.github/actions/issue-status
+        with:
+          token: ${{ github.token }}
+          pr: ${{ github.event.pull_request.number }}
+          status: In progress
+
   title:
     name: Title
     if: github.event_name == 'pull_request'

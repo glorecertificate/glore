@@ -1948,7 +1948,27 @@
     "issued": "Emesso",
     "code": "Codice",
     "moreActions": "Altre azioni",
-    "requestNew": "Richiedi un nuovo certificato"
+    "requestNew": "Richiedi un nuovo certificato",
+    "correct": "Correggi certificato",
+    "correctTitle": "Correggi questo certificato",
+    "correctDescription": "Correggi un errore nei dati del titolare o del volontariato. Il certificato mantiene il suo codice, riceve un nuovo numero di versione e il titolare riceve un'email.",
+    "correctLocked": "Competenze, livelli, organizzazione, firmatario e data di rilascio restano uguali. Per cambiarli, revoca il certificato e rilasciane uno nuovo.",
+    "correctHolder": "Titolare",
+    "correctFirstName": "Nome",
+    "correctActivity": "Volontariato",
+    "correctReason": "Motivo della correzione",
+    "correctReasonPlaceholder": "Per esempio: il cognome del titolare era scritto male.",
+    "correctReasonHint": "Il titolare vede questo motivo.",
+    "correctConfirm": "Rilascia correzione",
+    "correcting": "Correzione in corso…",
+    "corrected": "Versione {version} rilasciata",
+    "correctError": "Non è stato possibile correggere il certificato. Riprova.",
+    "correctActivityError": "L'attività corretta è troppo breve per un certificato.",
+    "correctConflict": "Qualcun altro ha corretto questo certificato. Ricarica la pagina e riprova.",
+    "correctUnchanged": "Cambia almeno un dato prima di rilasciare una correzione.",
+    "version": "Versione",
+    "versionValue": "{version}, corretta il {date}",
+    "correctTasksDescription": "Fino a {max} attività. Ognuna compare sul certificato."
   },
   "CertificateEligibility": {
     "title": "Non puoi ancora richiedere un certificato",
@@ -1972,7 +1992,8 @@
     "minSkills": "Scegli almeno 3 competenze.",
     "maxSkills": "Scegli al massimo 4 competenze.",
     "levelRequired": "Scegli una descrizione per questa competenza.",
-    "commentRequired": "Aggiungi un commento o una nota di sezione così il volontario sa cosa modificare."
+    "commentRequired": "Aggiungi un commento o una nota di sezione così il volontario sa cosa modificare.",
+    "reasonTooShort": "Scrivi almeno 10 caratteri."
   },
   "CertificateList": {
     "backTo": "Torna a tutti i certificati",

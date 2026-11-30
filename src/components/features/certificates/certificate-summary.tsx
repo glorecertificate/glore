@@ -43,6 +43,18 @@ export const CertificateDetails = ({ certificate }: { certificate: Certificate }
     ...(certificate.code && (certificate.isApproved || certificate.isRevoked)
       ? [{ key: 'code', label: tDetail('code'), value: certificate.code }]
       : []),
+    ...(certificate.version > 1 && certificate.correctedAt
+      ? [
+          {
+            key: 'version',
+            label: tDetail('version'),
+            value: tDetail('versionValue', {
+              date: formatter.format(new Date(certificate.correctedAt)),
+              version: certificate.version,
+            }),
+          },
+        ]
+      : []),
   ]
 
   return (

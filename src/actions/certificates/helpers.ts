@@ -137,8 +137,8 @@ interface CorrectableCertificate {
 }
 
 export const canCorrectCertificate = async (authUser: Corrector, certificate: CorrectableCertificate) => {
-  if (authUser.role === 'admin') return true
   if (certificate.userId === authUser.id) return false
+  if (authUser.role === 'admin') return true
   const role = await membershipRole(authUser.id, certificate.organizationId)
   if (role === 'admin' || role === 'representative') return true
   return role === 'tutor' && certificate.reviewerId === authUser.id

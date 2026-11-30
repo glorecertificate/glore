@@ -125,7 +125,7 @@ export const ExperienceFields = () => {
   )
 }
 
-export const TaskFields = () => {
+export const TaskFields = ({ description }: { description?: string }) => {
   const t = useTranslations('CertificateWizard')
   const { control } = useFormContext<ExperienceFormValues>()
   const { append, fields, remove } = useFieldArray({ control, name: 'tasks' })
@@ -134,7 +134,9 @@ export const TaskFields = () => {
     <div className="flex flex-col gap-3">
       <div className="space-y-1">
         <h3 className="text-sm font-medium">{t('tasksTitle')}</h3>
-        <p className="text-sm text-muted-foreground">{t('tasksDescription', { max: MAX_CERTIFICATE_TASKS })}</p>
+        <p className="text-sm text-muted-foreground">
+          {description ?? t('tasksDescription', { max: MAX_CERTIFICATE_TASKS })}
+        </p>
       </div>
       <ul className="flex flex-col gap-3">
         {fields.map((item, index) => (

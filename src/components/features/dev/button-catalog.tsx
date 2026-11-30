@@ -1,5 +1,6 @@
 import { CatalogRow } from '@/components/features/dev/catalog-row'
 import { CatalogSection } from '@/components/features/dev/catalog-section'
+import { ArrowRightIcon, DownloadIcon, PlusIcon } from '@/components/icons/registry'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { CopyButton } from '@/components/ui/copy-button'
 
@@ -38,21 +39,21 @@ export const ButtonCatalog = () => (
     </CatalogRow>
     <CatalogRow label="size">
       {SIZES.map(size => (
-        <Button icon="plus" key={size} size={size} variant="outline">
+        <Button icon={<PlusIcon />} key={size} size={size} variant="outline">
           {size}
         </Button>
       ))}
     </CatalogRow>
     <CatalogRow label="size (icon)">
       {ICON_SIZES.map(size => (
-        <Button aria-label={size} icon="download" key={size} size={size} variant="outline" />
+        <Button aria-label={size} icon={<DownloadIcon />} key={size} size={size} variant="outline" />
       ))}
     </CatalogRow>
     <CatalogRow label="iconPlacement">
-      <Button icon="download" iconPlacement="left" variant="outline">
+      <Button icon={<DownloadIcon />} iconPlacement="left" variant="outline">
         {'left'}
       </Button>
-      <Button icon="arrow-right" iconPlacement="right" variant="outline">
+      <Button icon={<ArrowRightIcon />} iconPlacement="right" variant="outline">
         {'right'}
       </Button>
     </CatalogRow>

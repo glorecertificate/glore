@@ -1,5 +1,8 @@
+'use client'
+
 import { CatalogRow } from '@/components/features/dev/catalog-row'
 import { CatalogSection } from '@/components/features/dev/catalog-section'
+import { SearchIcon } from '@/components/icons/registry'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
@@ -37,7 +40,7 @@ export const FieldCatalog = () => (
         ))}
       </CatalogRow>
       <CatalogRow label="icon">
-        <Input aria-label="search" className="w-56" icon="search" placeholder="search" />
+        <Input aria-label="search" className="w-56" icon={SearchIcon} placeholder="search" />
       </CatalogRow>
       <CatalogRow label="value">
         <Input aria-label="value" className="w-56" defaultValue="ada@glore.test" />

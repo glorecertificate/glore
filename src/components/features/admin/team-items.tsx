@@ -4,8 +4,7 @@ import { useState } from 'react'
 
 import { type Locale, useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
-import { type IconName } from '@/components/icons/registry'
+import { EllipsisIcon, MailIcon, PencilIcon, ShieldUserIcon, Trash2Icon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -21,6 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from '@/components/ui/toast'
 import { type TeamMember } from '@/db/queries/admin-user'
 import { type User } from '@/db/queries/user'
+import { type Icon } from '@/lib/types'
 
 import { ActionDialog } from './action-dialog'
 
@@ -28,9 +28,9 @@ export type TeamRole = 'admin' | 'editor'
 export type TeamStatus = 'joined' | 'pending'
 
 export const ROLE_ICONS = {
-  admin: 'shield-user',
-  editor: 'pencil',
-} as const satisfies Record<TeamRole, IconName>
+  admin: ShieldUserIcon,
+  editor: PencilIcon,
+} as const satisfies Record<TeamRole, Icon>
 
 export const getUserRole = (user: User): TeamRole => (user.isAdmin ? 'admin' : 'editor')
 
@@ -59,28 +59,29 @@ export const TeamMemberActions = ({
   const t = useTranslations('Admin.team')
   const role = getUserRole(user)
   const targetRole = role === 'admin' ? 'editor' : 'admin'
+  const TargetIcon = ROLE_ICONS[targetRole]
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button aria-label={`${t('actions')}: ${getDisplayName(user)}`} disabled={busy} size="icon" variant="ghost">
-          <LucideIcon name="ellipsis" />
+          <EllipsisIcon />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onSelect={() => onChangeRole(user, targetRole)}>
-          <LucideIcon name={ROLE_ICONS[targetRole]} />
+          <TargetIcon />
           {t('makeRole', { role: t(`role_${targetRole}`) })}
         </DropdownMenuItem>
         {getUserStatus(user) === 'pending' && user.invitationOpen && (
           <DropdownMenuItem onSelect={() => onResend(user)}>
-            <LucideIcon name="mail" />
+            <MailIcon />
             {t('resendInvite')}
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => onDelete(user)} variant="destructive">
-          <LucideIcon name="trash-2" />
+          <Trash2Icon />
           {t('removeMember')}
         </DropdownMenuItem>
       </DropdownMenuContent>

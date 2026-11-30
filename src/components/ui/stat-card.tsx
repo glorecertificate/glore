@@ -1,9 +1,8 @@
 import { useFormatter } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
-import { type IconName } from '@/components/icons/registry'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { SkeletonText } from '@/components/ui/skeleton'
+import { type Icon } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 const PLACEHOLDER_VALUE = '00'
@@ -23,7 +22,7 @@ export const StatCard = ({
   className,
   description,
   format,
-  icon,
+  icon: StatIcon,
   label,
   loading = false,
   value,
@@ -32,7 +31,7 @@ export const StatCard = ({
   accent?: StatAccent
   description?: React.ReactNode
   format?: Parameters<ReturnType<typeof useFormatter>['number']>[2]
-  icon?: IconName
+  icon?: Icon
   label: string
   loading?: boolean
   value: number
@@ -47,12 +46,12 @@ export const StatCard = ({
     >
       <CardHeader className="gap-2 max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:items-center max-sm:gap-3">
         <div className="flex min-h-10 min-w-0 items-center gap-2.5 max-sm:min-h-8">
-          {icon && (
+          {StatIcon && (
             <span
               aria-hidden
               className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-stat-text"
             >
-              <LucideIcon className="size-4" name={icon} />
+              <StatIcon className="size-4" />
             </span>
           )}
           <CardDescription className="line-clamp-2 leading-5 text-pretty text-fg-1">{label}</CardDescription>
@@ -66,7 +65,7 @@ export const StatCard = ({
         </CardTitle>
       </CardHeader>
       {(description || children) && (
-        <CardContent className={cn('flex flex-col gap-2 text-sm text-muted-foreground', icon && 'max-sm:pl-10.5')}>
+        <CardContent className={cn('flex flex-col gap-2 text-sm text-muted-foreground', StatIcon && 'max-sm:pl-10.5')}>
           {loading && description ? <SkeletonText>{description}</SkeletonText> : description}
           {children}
         </CardContent>

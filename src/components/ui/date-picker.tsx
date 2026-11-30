@@ -5,7 +5,7 @@ import { useState } from 'react'
 
 import { useLocale, useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { CalendarIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { FormControl } from '@/components/ui/form'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -88,7 +88,7 @@ export const DatePicker = ({
             type="button"
             variant="field"
           >
-            <LucideIcon name="calendar" className="mr-2 size-4" />
+            <CalendarIcon className="mr-2 size-4" />
             {formatted ?? placeholder ?? t('selectDate')}
           </Button>
         </PopoverTrigger>

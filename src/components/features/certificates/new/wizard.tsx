@@ -33,7 +33,7 @@ import {
 import { WIZARD_STEPS, missingPersonalData } from '@/components/features/certificates/rules'
 import { type PersonalDataValues, type WizardValues, wizardSchema } from '@/components/features/certificates/schemas'
 import { type StepItem, StepList } from '@/components/features/certificates/step-list'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, EllipsisIcon, Trash2Icon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import {
   AlertDialog,
@@ -329,12 +329,12 @@ export const CertificateWizard = ({
                   type="button"
                   variant="ghost"
                 >
-                  <LucideIcon name="ellipsis" className="text-white" />
+                  <EllipsisIcon className="text-white" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onSelect={() => setDiscarding(true)} variant="destructive">
-                  <LucideIcon name="trash-2" />
+                  <Trash2Icon />
                   {t('discard')}
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -389,7 +389,7 @@ export const CertificateWizard = ({
               {step > 0 ? (
                 <Button
                   disabled={submitting}
-                  icon="arrow-left"
+                  icon={<ArrowLeftIcon />}
                   onClick={() => goTo(step - 1)}
                   type="button"
                   variant="outline"
@@ -401,7 +401,7 @@ export const CertificateWizard = ({
               )}
               {last ? (
                 <Button
-                  icon="check"
+                  icon={<CheckIcon />}
                   key="submit"
                   loading={submitting}
                   loadingText={t('submitting')}
@@ -412,7 +412,7 @@ export const CertificateWizard = ({
                 </Button>
               ) : (
                 <Button
-                  icon="arrow-right"
+                  icon={<ArrowRightIcon />}
                   iconPlacement="right"
                   key="next"
                   loading={advancing}

@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 
 import { type useLessonProgress } from '@/components/features/courses/course-player/use-lesson-progress'
-import { LucideIcon } from '@/components/icons/lucide'
+import { CircleCheckIcon, RotateCcwIcon } from '@/components/icons/registry'
 import { Banner } from '@/components/ui/banner'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
@@ -72,7 +72,7 @@ export const LessonQuiz = ({
                       value={String(option.id)}
                     />
                     <span className="grow">{option.text}</span>
-                    {right && <LucideIcon className="size-4 shrink-0 text-success-text" name="circle-check" />}
+                    {right && <CircleCheckIcon className="size-4 shrink-0 text-success-text" />}
                   </Label>
                 )
               })}
@@ -92,13 +92,11 @@ export const LessonQuiz = ({
             )}
             {state.feedback && (
               <Banner variant={state.feedback === 'correct' ? 'success' : 'warning'}>
-                <LucideIcon
-                  className={cn(
-                    'mt-0.5 size-4 shrink-0',
-                    state.feedback === 'correct' ? 'text-success-text' : 'text-warning-text'
-                  )}
-                  name={state.feedback === 'correct' ? 'circle-check' : 'rotate-ccw'}
-                />
+                {state.feedback === 'correct' ? (
+                  <CircleCheckIcon className="mt-0.5 size-4 shrink-0 text-success-text" />
+                ) : (
+                  <RotateCcwIcon className="mt-0.5 size-4 shrink-0 text-warning-text" />
+                )}
                 <div className="flex flex-col gap-1">
                   <p className="font-medium">{state.feedback === 'correct' ? t('correct') : t('wrong')}</p>
                   {state.explanation && <p className="text-muted-foreground">{state.explanation}</p>}

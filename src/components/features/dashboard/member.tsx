@@ -11,6 +11,14 @@ import { DashboardEmpty } from '@/components/features/dashboard/empty'
 import { DashboardHero } from '@/components/features/dashboard/hero'
 import { DashboardSection, StatLink } from '@/components/features/dashboard/section'
 import { NotificationList } from '@/components/features/notifications/notification-list'
+import {
+  BellOffIcon,
+  BookOpenIcon,
+  CircleCheckIcon,
+  LibraryIcon,
+  PlayIcon,
+  SparklesIcon,
+} from '@/components/icons/registry'
 import { Card, CardContent } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 
@@ -58,16 +66,34 @@ export const MemberDashboard = ({
       />
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatLink accent="teal" href="/courses" icon="book-open" label={t('stats.enrolled')} value={courses.enrolled} />
-        <StatLink accent="amber" href="/courses" icon="play" label={t('stats.inProgress')} value={courses.inProgress} />
+        <StatLink
+          accent="teal"
+          href="/courses"
+          icon={BookOpenIcon}
+          label={t('stats.enrolled')}
+          value={courses.enrolled}
+        />
+        <StatLink
+          accent="amber"
+          href="/courses"
+          icon={PlayIcon}
+          label={t('stats.inProgress')}
+          value={courses.inProgress}
+        />
         <StatLink
           accent="green"
           href="/courses"
-          icon="circle-check"
+          icon={CircleCheckIcon}
           label={t('stats.completed')}
           value={courses.completed}
         />
-        <StatLink accent="navy" href="/courses" icon="library" label={t('stats.available')} value={courses.available} />
+        <StatLink
+          accent="navy"
+          href="/courses"
+          icon={LibraryIcon}
+          label={t('stats.available')}
+          value={courses.available}
+        />
       </section>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
@@ -76,7 +102,7 @@ export const MemberDashboard = ({
             <DashboardEmpty
               className="border"
               description={t('continue.emptyDescription')}
-              icon="book-open"
+              icon={BookOpenIcon}
               title={t('continue.emptyTitle')}
             />
           ) : (
@@ -102,7 +128,7 @@ export const MemberDashboard = ({
             <DashboardEmpty
               className="border"
               description={t('recommended.emptyDescription')}
-              icon="sparkles"
+              icon={SparklesIcon}
               title={t('recommended.emptyTitle')}
             />
           ) : (
@@ -125,7 +151,7 @@ export const MemberDashboard = ({
         <Card>
           <CardContent>
             {notifications.length === 0 ? (
-              <DashboardEmpty icon="bell-off" title={t('updates.empty')} />
+              <DashboardEmpty icon={BellOffIcon} title={t('updates.empty')} />
             ) : (
               <NotificationList notifications={notifications} />
             )}

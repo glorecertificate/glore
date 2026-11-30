@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from 'next-intl/server'
 
 import { type ActiveVerification } from '@/actions/certificates/public'
 import { SkillLevel } from '@/components/features/certificates/skill-level'
+import { DownloadIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/ui/copy-button'
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from '@/components/ui/description-list'
@@ -67,7 +68,7 @@ export const VerificationView = async ({ verification }: { verification: ActiveV
             <Button
               asChild
               className="relative max-sm:w-full pointer-coarse:before:absolute pointer-coarse:before:inset-x-0 pointer-coarse:before:-inset-y-1.5"
-              icon="download"
+              icon={<DownloadIcon />}
               size="sm"
               variant="outline"
             >

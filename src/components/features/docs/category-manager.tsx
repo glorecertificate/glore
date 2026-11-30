@@ -6,7 +6,7 @@ import { startTransition, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import { createDocCategory, deleteDocCategory } from '@/actions/docs'
-import { LucideIcon } from '@/components/icons/lucide'
+import { FolderOpenIcon, PlusIcon, Trash2Icon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import {
   AlertDialog,
@@ -91,7 +91,7 @@ export const CategoryManager = ({ categories, onOpenChange, open }: CategoryMana
               <Empty className="py-8">
                 <EmptyHeader>
                   <EmptyMedia variant="icon">
-                    <LucideIcon name="folder-open" />
+                    <FolderOpenIcon />
                   </EmptyMedia>
                   <EmptyTitle>{t('categories.empty')}</EmptyTitle>
                 </EmptyHeader>
@@ -114,7 +114,7 @@ export const CategoryManager = ({ categories, onOpenChange, open }: CategoryMana
                               size="icon"
                               variant="ghost"
                             >
-                              <LucideIcon name="trash-2" className="size-4" />
+                              <Trash2Icon className="size-4" />
                             </Button>
                           </AlertDialogTrigger>
                           <AlertDialogContent>
@@ -186,7 +186,7 @@ export const CategoryManager = ({ categories, onOpenChange, open }: CategoryMana
             </Tabs>
 
             <Button className="w-full" disabled={adding} size="sm" onClick={handleAdd}>
-              <LucideIcon name="plus" className="size-4" />
+              <PlusIcon className="size-4" />
               {t('categories.add')}
             </Button>
           </div>

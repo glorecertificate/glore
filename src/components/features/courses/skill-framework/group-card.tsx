@@ -8,7 +8,7 @@ import { CourseRowMenu } from '@/components/features/courses/skill-framework/ass
 import { SkillGroupControls } from '@/components/features/courses/skill-framework/group-controls'
 import { type SkillGroupDraft } from '@/components/features/courses/skill-framework/group-dialog'
 import { LocaleFlags } from '@/components/features/courses/skill-framework/locale-flags'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ChevronRightIcon } from '@/components/icons/registry'
 import { Card } from '@/components/ui/card'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Link } from '@/components/ui/link'
@@ -71,13 +71,12 @@ export const SkillGroupCard = ({
       <Collapsible onOpenChange={onOpenChange} open={open}>
         <header className="flex items-center gap-2 p-3 sm:px-4">
           <CollapsibleTrigger className="flex min-h-11 min-w-0 grow cursor-pointer items-center gap-3 rounded-lg text-left outline-none focus-visible:focus-ring">
-            <LucideIcon
+            <ChevronRightIcon
               aria-hidden
               className={cn(
                 'size-4 shrink-0 text-muted-foreground transition-transform duration-150',
                 open && 'rotate-90'
               )}
-              name="chevron-right"
             />
             <span className="flex min-w-0 flex-col">
               <span className="truncate type-heading">{name}</span>

@@ -7,8 +7,8 @@ import { useFormatter, useTranslations } from 'next-intl'
 import { markNotificationRead } from '@/actions/notifications/inbox'
 import { announceNotificationsChanged } from '@/components/features/notifications/events'
 import { useNotificationText } from '@/components/features/notifications/use-notification-text'
-import { notificationIcon } from '@/components/features/notifications/utils'
-import { LucideIcon } from '@/components/icons/lucide'
+import { CATEGORY_ICONS } from '@/components/features/notifications/utils'
+import { BellIcon } from '@/components/icons/registry'
 import { Link } from '@/components/ui/link'
 import { type Notification } from '@/db/queries/notification'
 import { cn } from '@/lib/utils'
@@ -32,6 +32,7 @@ export const NotificationItem = ({
   const format = useFormatter()
   const describe = useNotificationText()
   const { body, title } = describe(notification)
+  const CategoryIcon = notification.category ? CATEGORY_ICONS[notification.category] : BellIcon
 
   const open = async () => {
     onNavigate?.()
@@ -57,7 +58,7 @@ export const NotificationItem = ({
           notification.read ? 'bg-muted text-muted-foreground' : 'bg-brand/15 text-brand-text'
         )}
       >
-        <LucideIcon className="size-4" name={notificationIcon(notification.category)} />
+        <CategoryIcon className="size-4" />
       </span>
       <span className="min-w-0 flex-1">
         <span className={cn('block text-sm', notification.read ? 'text-foreground/80' : 'font-medium text-foreground')}>

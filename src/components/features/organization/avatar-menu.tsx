@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { ImageIcon, PencilIcon, Trash2Icon } from '@/components/icons/registry'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -78,19 +78,19 @@ export const OrganizationAvatarMenu = ({
                   <AvatarFallback className="rounded-2xl bg-muted text-2xl font-semibold">{fallback}</AvatarFallback>
                 </Avatar>
                 <span className="absolute -right-1.5 -bottom-1.5 flex size-7 items-center justify-center rounded-full border border-border bg-background shadow-2xs transition-colors group-hover:bg-accent">
-                  <LucideIcon name="pencil" className="size-3.5 text-muted-foreground" />
+                  <PencilIcon className="size-3.5 text-muted-foreground" />
                 </span>
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-48">
               <DropdownMenuGroup>
                 <DropdownMenuItem onSelect={() => pickerRef.current?.open()}>
-                  <LucideIcon name="image" className="text-muted-foreground" />
+                  <ImageIcon className="text-muted-foreground" />
                   {t('updateAvatar')}
                 </DropdownMenuItem>
                 {value && (
                   <DropdownMenuItem onSelect={() => setRemoveOpen(true)} variant="destructive">
-                    <LucideIcon name="trash-2" />
+                    <Trash2Icon />
                     {t('removeAvatar')}
                   </DropdownMenuItem>
                 )}

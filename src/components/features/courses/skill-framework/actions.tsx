@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 
 import { SkillGroupDialog } from '@/components/features/courses/skill-framework/group-dialog'
-import { LucideIcon } from '@/components/icons/lucide'
+import { PlusIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 
 export const SkillFrameworkActions = () => {
@@ -12,7 +12,7 @@ export const SkillFrameworkActions = () => {
   return (
     <SkillGroupDialog>
       <Button variant="band">
-        <LucideIcon className="size-4" name="plus" />
+        <PlusIcon className="size-4" />
         {t('addGroup')}
       </Button>
     </SkillGroupDialog>

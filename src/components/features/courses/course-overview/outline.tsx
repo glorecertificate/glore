@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 
 import { StartCourseDialog } from '@/components/features/courses/course-overview/start-dialog'
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon, LockIcon } from '@/components/icons/registry'
 import { Link } from '@/components/ui/link'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { type CourseAccess, type CourseOverview } from '@/db/queries/learning'
@@ -49,7 +49,7 @@ export const CourseOutline = ({
                     status === 'upcoming' && 'bg-muted text-muted-foreground'
                   )}
                 >
-                  {status === 'completed' ? <LucideIcon className="size-4" name="check" /> : index + 1}
+                  {status === 'completed' ? <CheckIcon className="size-4" /> : index + 1}
                 </span>
                 <span className="flex min-w-0 grow flex-col gap-0.5">
                   <span className="truncate text-sm font-medium max-sm:line-clamp-2 max-sm:whitespace-normal">
@@ -59,7 +59,7 @@ export const CourseOutline = ({
                     <span className="truncate text-xs text-muted-foreground">{activities.join(', ')}</span>
                   )}
                 </span>
-                {locked && <LucideIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" name="lock" />}
+                {locked && <LockIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />}
                 {locked && <span className="sr-only">{tPlayer('locked')}</span>}
                 {showStatus && !locked && (
                   <StatusBadge

@@ -7,21 +7,21 @@ import { useFormatter, useTranslations } from 'next-intl'
 
 import { resendOrganizationInvitation } from '@/actions/organizations/invitations'
 import { useInvitationError } from '@/components/features/organization/use-invitation-error'
-import { LucideIcon } from '@/components/icons/lucide'
+import { AwardIcon, MailIcon, UsersIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardHeader, CardTitle } from '@/components/ui/card'
 import { Link } from '@/components/ui/link'
 import { toast } from '@/components/ui/toast'
 import { timestampMillis } from '@/db/queries/organization'
 import { type AttentionItem } from '@/db/queries/organization-attention'
-import { type IconName } from '@/lib/types'
+import { type Icon } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 const ICONS = {
-  changes: 'award',
-  expired: 'mail',
-  request: 'users',
-} as const satisfies Record<AttentionItem['kind'], IconName>
+  changes: AwardIcon,
+  expired: MailIcon,
+  request: UsersIcon,
+} as const satisfies Record<AttentionItem['kind'], Icon>
 
 export const AttentionList = ({
   className,
@@ -112,6 +112,7 @@ export const AttentionList = ({
         <ul className="divide-y divide-border-subtle border-t border-border-subtle">
           {items.map(item => {
             const { action, context, title } = row(item)
+            const KindIcon = ICONS[item.kind]
             return (
               <li
                 className="flex flex-wrap items-start gap-x-3 gap-y-2.5 px-5 py-3.5 sm:flex-nowrap sm:items-center sm:gap-x-4"
@@ -121,7 +122,7 @@ export const AttentionList = ({
                   aria-hidden
                   className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-warning-subtle text-warning-text"
                 >
-                  <LucideIcon className="size-4" name={ICONS[item.kind]} />
+                  <KindIcon className="size-4" />
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <p className="truncate text-sm font-medium text-fg-title max-sm:whitespace-normal">{title}</p>

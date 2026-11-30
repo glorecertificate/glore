@@ -14,6 +14,7 @@ import {
   CertificateTasks,
 } from '@/components/features/certificates/certificate-summary'
 import { CertificateTimeline } from '@/components/features/certificates/certificate-timeline'
+import { ExternalLinkIcon } from '@/components/icons/registry'
 import { useSession } from '@/components/providers/session'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -56,7 +57,7 @@ export const CertificateDetail = ({
           <div className="flex flex-col items-center gap-3">
             <CertificatePreview certificate={certificate} className="w-full max-w-xl" />
             {certificate.isApproved && (
-              <Button asChild icon="external-link" size="sm" variant="outline">
+              <Button asChild icon={<ExternalLinkIcon />} size="sm" variant="outline">
                 <a href={pdfHref} rel="noopener noreferrer" target="_blank">
                   {tDetail('viewFull')}
                 </a>

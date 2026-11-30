@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import { approveOrganization, rejectOrganization } from '@/actions/admin/organizations'
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon, XIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
 
@@ -53,11 +53,11 @@ export const OrganizationReviewActions = ({
   return (
     <>
       <Button onClick={() => setApproveOpen(true)} variant="band">
-        <LucideIcon name="check" />
+        <CheckIcon />
         {t('approve')}
       </Button>
       <Button onClick={() => setRejectOpen(true)} variant="band-secondary">
-        <LucideIcon name="x" />
+        <XIcon />
         {t('reject')}
       </Button>
       <ApproveDialog onConfirm={handleApprove} onOpenChange={setApproveOpen} open={approveOpen} org={{ name }} />

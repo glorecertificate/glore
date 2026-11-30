@@ -5,7 +5,7 @@ import { useState } from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { XIcon } from '@/components/icons/registry'
 import { useComposedRefs } from '@/hooks/use-composed-refs'
 import { useDragDismiss } from '@/hooks/use-drag-dismiss'
 import { useOverlayOpen } from '@/hooks/use-overlay-open'
@@ -98,7 +98,7 @@ export const SheetContent = ({
         )}
         {children}
         <DialogPrimitive.Close className="touch-hit absolute top-3 right-3 flex size-8 items-center justify-center rounded-md text-muted-foreground transition-[color,background-color] duration-150 hover:bg-accent hover:text-foreground focus-visible:focus-ring disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4">
-          <LucideIcon name="x" />
+          <XIcon />
           <span className="sr-only">{closeSrText ?? t('close')}</span>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>

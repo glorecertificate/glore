@@ -80,7 +80,7 @@ Apply these on the first pass in every file, legacy included. Lint detail: `code
 - Use `for..of`, `map`, `filter`, `reduce`, never `.forEach()`. Use `await`, never `.then()` chains, and `Promise.all()` for independent work.
 - One component per file, `@/` and `~/` aliases, `cva` variants, `cn()` from `@/lib/utils`. Reuse existing utils, hooks, and components.
 - Order hook dependency arrays alphabetically.
-- Render icons through `LucideIcon` from `@/components/icons/lucide` and add new ones to `icons/registry.ts`. Never import `lucide-react` elsewhere (`patterns.md`).
+- Import fixed icons from `icons/registry` (`<MailIcon />`). `<LucideIcon name>` is for names from data only. Never import `lucide-react` elsewhere (`patterns.md`).
 
 ## Gotchas: data and imports
 

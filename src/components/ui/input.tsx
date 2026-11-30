@@ -4,8 +4,6 @@ import { useEffect, useRef } from 'react'
 
 import { type VariantProps, cva } from 'class-variance-authority'
 
-import { LucideIcon } from '@/components/icons/lucide'
-import { type IconName } from '@/components/icons/registry'
 import { Label } from '@/components/ui/label'
 import { useComposedRefs } from '@/hooks/use-composed-refs'
 import { useMounted } from '@/hooks/use-mounted'
@@ -21,7 +19,7 @@ export interface InputProps
   blurOnEscape?: boolean
   defaultOpen?: boolean
   hotkey?: string
-  icon?: Icon | IconName
+  icon?: Icon
   open?: boolean
 }
 
@@ -78,7 +76,7 @@ export const Input = ({
   const mounted = useMounted()
   const inputRef = useRef<HTMLInputElement>(null)
   const composedRef = useComposedRefs(inputRef, ref)
-  const IconComponent = typeof icon === 'function' ? icon : null
+  const IconComponent = icon ?? null
 
   useShortcut(hotkey ? { key: hotkey } : undefined, () => inputRef.current?.focus())
 
@@ -111,7 +109,7 @@ export const Input = ({
   return (
     <div className={cn('relative', disabled && 'cursor-not-allowed')}>
       <input
-        className={cn(inputVariants({ ring, size, variant }), className)}
+        className={cn(inputVariants({ ring, size, variant }), IconComponent && 'pr-9', className)}
         data-size={size ?? 'md'}
         data-slot="input"
         disabled={disabled}
@@ -131,7 +129,6 @@ export const Input = ({
       >
         {placeholder}
       </Label>
-      {typeof icon === 'string' && <LucideIcon name={icon} className={ICON_CLASS_NAME} />}
       {IconComponent && <IconComponent className={ICON_CLASS_NAME} />}
     </div>
   )

@@ -1,6 +1,7 @@
 import { type Route } from 'next'
 
-import { type IconName, type LucideProps } from '@/components/icons/registry'
+import { type IconName } from '@/components/icons/names'
+import { type LucideProps } from '@/components/icons/registry'
 import { type AUTH_VIEWS } from '@/lib/constants'
 import type theme from '~/config/theme.json'
 

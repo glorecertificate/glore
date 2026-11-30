@@ -10,7 +10,17 @@ import { revokeCertificate } from '@/actions/certificates/review'
 import { ImpersonationLockNote } from '@/components/features/admin/impersonation-lock-note'
 import { CorrectCertificateDialog } from '@/components/features/certificates/correct-dialog'
 import { MIN_REASON_LENGTH, ReasonDialog } from '@/components/features/certificates/reason-dialog'
-import { LucideIcon } from '@/components/icons/lucide'
+import {
+  ClipboardCheckIcon,
+  DownloadIcon,
+  EllipsisIcon,
+  FilePenLineIcon,
+  PencilIcon,
+  PlusIcon,
+  ShieldOffIcon,
+  StarIcon,
+  Undo2Icon,
+} from '@/components/icons/registry'
 import { useSession } from '@/components/providers/session'
 import {
   AlertDialog,
@@ -95,26 +105,26 @@ export const CertificateActions = ({
   return (
     <div className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:*:flex-1">
       {canEdit && (
-        <Button asChild className={TOUCH} icon="pencil" size="sm" variant="band">
+        <Button asChild className={TOUCH} icon={<PencilIcon />} size="sm" variant="band">
           <Link href={`/certificates/new?draft=${certificate.id}`}>
             {certificate.isDraft ? tWizard('continueDraft') : t('resubmitButton')}
           </Link>
         </Button>
       )}
       {canReview && (
-        <Button asChild className={TOUCH} icon="clipboard-check" size="sm" variant="band">
+        <Button asChild className={TOUCH} icon={<ClipboardCheckIcon />} size="sm" variant="band">
           <Link href={`/certificates/${certificate.id}/review`}>{t('openReview')}</Link>
         </Button>
       )}
       {certificate.isApproved && (
-        <Button asChild className={TOUCH} icon="download" size="sm" variant="band">
+        <Button asChild className={TOUCH} icon={<DownloadIcon />} size="sm" variant="band">
           <a download href={pdfHref}>
             {t('download')}
           </a>
         </Button>
       )}
       {canRequestNew && (
-        <Button asChild className={TOUCH} icon="plus" size="sm" variant="band-secondary">
+        <Button asChild className={TOUCH} icon={<PlusIcon />} size="sm" variant="band-secondary">
           <Link href="/certificates/new">{t('requestNew')}</Link>
         </Button>
       )}
@@ -128,31 +138,31 @@ export const CertificateActions = ({
               size="icon"
               variant="band-secondary"
             >
-              <LucideIcon name="ellipsis" />
+              <EllipsisIcon />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             {canFeature && (
               <DropdownMenuItem disabled={impersonating} onSelect={feature}>
-                <LucideIcon name="star" />
+                <StarIcon />
                 {t('makeFeatured')}
               </DropdownMenuItem>
             )}
             {canWithdraw && (
               <DropdownMenuItem onSelect={() => setWithdrawing(true)}>
-                <LucideIcon name="undo-2" />
+                <Undo2Icon />
                 {t('withdraw')}
               </DropdownMenuItem>
             )}
             {canCorrectIssued && (
               <DropdownMenuItem disabled={impersonating} onSelect={() => setCorrecting(true)}>
-                <LucideIcon name="file-pen-line" />
+                <FilePenLineIcon />
                 {t('correct')}
               </DropdownMenuItem>
             )}
             {canRevoke && (
               <DropdownMenuItem disabled={impersonating} onSelect={() => setRevoking(true)} variant="destructive">
-                <LucideIcon name="shield-off" />
+                <ShieldOffIcon />
                 {t('revoke')}
               </DropdownMenuItem>
             )}

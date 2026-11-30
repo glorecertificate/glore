@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl'
 import { deleteAccount, getDeletionBlockers } from '@/actions/account/delete'
 import { ImpersonationLockNote } from '@/components/features/admin/impersonation-lock-note'
 import { SettingsSection } from '@/components/features/users/settings-section'
-import { LucideIcon } from '@/components/icons/lucide'
+import { TriangleAlertIcon } from '@/components/icons/registry'
 import { useSession } from '@/components/providers/session'
 import {
   AlertDialog,
@@ -71,7 +71,7 @@ export const DeleteAccount = () => {
               <Banner data-testid="delete-blocked" className="bg-transparent" role="alert" variant="destructive">
                 <div className="space-y-1">
                   <p className="flex items-center gap-1 font-medium text-danger-text">
-                    <LucideIcon className="size-4" name="triangle-alert" />
+                    <TriangleAlertIcon className="size-4" />
                     {t('deleteAccountTransferTitle')}
                   </p>
                   <p className="text-danger-text">

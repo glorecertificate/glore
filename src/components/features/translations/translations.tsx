@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl'
 import { debounce, useQueryStates } from 'nuqs'
 
 import { listMessageOverrides } from '@/actions/translations'
-import { LucideIcon } from '@/components/icons/lucide'
+import { SearchXIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -137,7 +137,7 @@ export const Translations = ({
           <Empty>
             <EmptyHeader>
               <EmptyMedia variant="icon">
-                <LucideIcon name="search-x" />
+                <SearchXIcon />
               </EmptyMedia>
               <EmptyTitle>{t('empty.title')}</EmptyTitle>
               <EmptyDescription>{t('empty.description')}</EmptyDescription>

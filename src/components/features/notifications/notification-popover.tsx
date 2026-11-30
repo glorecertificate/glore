@@ -8,7 +8,7 @@ import { markAllNotificationsRead } from '@/actions/notifications/inbox'
 import { announceNotificationsChanged } from '@/components/features/notifications/events'
 import { NotificationList } from '@/components/features/notifications/notification-list'
 import { loadNotificationPage, useNotificationPage } from '@/components/features/notifications/use-notification-page'
-import { LucideIcon } from '@/components/icons/lucide'
+import { BellOffIcon, TriangleAlertIcon } from '@/components/icons/registry'
 import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/components/ui/link'
@@ -66,7 +66,7 @@ export const NotificationPopover = ({ onNavigate, unread }: NotificationPopoverP
         {data === null && !failed && <LoadingFallback className="py-10" />}
         {data === null && failed && (
           <div className="flex flex-col items-center gap-3 px-4 py-8 text-center">
-            <LucideIcon className="size-6 text-muted-foreground" name="triangle-alert" />
+            <TriangleAlertIcon className="size-6 text-muted-foreground" />
             <p className="type-label">{t('errorTitle')}</p>
             <Button onClick={refresh} size="sm" variant="outline">
               {t('retry')}
@@ -75,7 +75,7 @@ export const NotificationPopover = ({ onNavigate, unread }: NotificationPopoverP
         )}
         {data && data.items.length === 0 && (
           <div className="flex flex-col items-center gap-2 px-4 py-10 text-center">
-            <LucideIcon className="size-6 text-muted-foreground" name="bell-off" />
+            <BellOffIcon className="size-6 text-muted-foreground" />
             <p className="type-label">{t('emptyTitle')}</p>
             <p className="text-[13px] text-muted-foreground">{t('emptyDescription')}</p>
           </div>

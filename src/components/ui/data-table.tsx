@@ -4,7 +4,13 @@ import { useState } from 'react'
 
 import { useFormatter, useLocale, useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import {
+  ArrowDownIcon,
+  ArrowUpDownIcon,
+  ArrowUpIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+} from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -269,7 +275,7 @@ export const DataTable = <T,>({
               type="button"
               variant="outline"
             >
-              <LucideIcon name={sort?.descending ? 'arrow-down' : 'arrow-up'} />
+              {sort?.descending ? <ArrowDownIcon /> : <ArrowUpIcon />}
             </Button>
           </div>
         )}
@@ -314,11 +320,15 @@ export const DataTable = <T,>({
                           variant="ghost"
                         >
                           {item.header}
-                          <LucideIcon
-                            name={
-                              sort?.id === item.id ? (sort.descending ? 'arrow-down' : 'arrow-up') : 'arrow-up-down'
-                            }
-                          />
+                          {sort?.id === item.id ? (
+                            sort.descending ? (
+                              <ArrowDownIcon />
+                            ) : (
+                              <ArrowUpIcon />
+                            )
+                          ) : (
+                            <ArrowUpDownIcon />
+                          )}
                         </Button>
                       ) : (
                         item.header
@@ -410,7 +420,7 @@ export const DataTable = <T,>({
               type="button"
               variant="outline"
             >
-              <LucideIcon name="chevron-left" />
+              <ChevronLeftIcon />
               {t('previous')}
             </Button>
             <Button
@@ -421,7 +431,7 @@ export const DataTable = <T,>({
               variant="outline"
             >
               {t('next')}
-              <LucideIcon name="chevron-right" />
+              <ChevronRightIcon />
             </Button>
           </div>
         </div>

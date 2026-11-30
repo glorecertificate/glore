@@ -5,7 +5,7 @@ import { startTransition } from 'react'
 
 import { useFormatter, useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { CalendarIcon, EllipsisIcon, MailIcon, MapPinIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { countryCodeToFlag } from '@/components/ui/country-select'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -15,9 +15,9 @@ import { useCountryName } from '@/hooks/use-country-name'
 import { OrganizationReviewActions } from './organization-review-actions'
 
 const STATUS = {
-  active: { icon: 'circle-check', label: 'statusActive', tone: 'success' },
-  pending: { icon: 'clock', label: 'statusPending', tone: 'warning' },
-  rejected: { icon: 'circle-x', label: 'statusRejected', tone: 'danger' },
+  active: { label: 'statusActive', tone: 'success' },
+  pending: { label: 'statusPending', tone: 'warning' },
+  rejected: { label: 'statusRejected', tone: 'danger' },
 } as const
 
 export type AdminOrganizationStatus = keyof typeof STATUS
@@ -50,16 +50,16 @@ export const AdminOrganizationBandMeta = ({
       <StatusBadge tone={tone}>{t(label)}</StatusBadge>
       {location && (
         <span className="flex items-center gap-1.5">
-          <LucideIcon className="shrink-0" name="map-pin" />
+          <MapPinIcon className="shrink-0" />
           {location}
         </span>
       )}
       <span className="flex min-w-0 items-center gap-1.5">
-        <LucideIcon className="shrink-0" name="mail" />
+        <MailIcon className="shrink-0" />
         <span className="truncate">{organization.email}</span>
       </span>
       <span className="flex items-center gap-1.5">
-        <LucideIcon className="shrink-0" name="calendar" />
+        <CalendarIcon className="shrink-0" />
         {dateTime(new Date(organization.createdAt), { dateStyle: 'long' })}
       </span>
     </span>
@@ -79,13 +79,13 @@ export const AdminOrganizationBandMenu = ({ email }: { email: string }) => {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button aria-label={t('moreOptions')} size="icon" variant="band-secondary">
-          <LucideIcon name="ellipsis" />
+          <EllipsisIcon />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem asChild>
           <a href={`mailto:${email}`}>
-            <LucideIcon name="mail" />
+            <MailIcon />
             {t('emailOrg')}
           </a>
         </DropdownMenuItem>

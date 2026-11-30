@@ -8,7 +8,7 @@ import { Slot } from '@radix-ui/react-slot'
 import { type VariantProps, cva } from 'class-variance-authority'
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { PanelLeftIcon } from '@/components/icons/registry'
 import { Button, type ButtonProps } from '@/components/ui/button'
 import { Input, type InputProps } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
@@ -357,7 +357,7 @@ export const SidebarTrigger = ({
       variant="ghost"
       {...props}
     >
-      <LucideIcon name="panel-left" className="size-4.5! text-current" />
+      <PanelLeftIcon className="size-4.5! text-current" />
       <span className="sr-only">{action}</span>
       {indicator && (
         <span

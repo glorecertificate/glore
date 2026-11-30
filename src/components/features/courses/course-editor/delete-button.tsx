@@ -1,6 +1,6 @@
 'use client'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { TrashIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
@@ -20,7 +20,7 @@ export const DeleteButton = ({ className, label, ...props }: DeleteButtonProps) 
         variant="ghost"
         {...props}
       >
-        <LucideIcon name="trash" />
+        <TrashIcon />
       </Button>
     </TooltipTrigger>
     <TooltipContent size="sm">{label}</TooltipContent>

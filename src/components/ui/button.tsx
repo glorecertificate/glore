@@ -3,10 +3,7 @@
 import { Slot, Slottable } from '@radix-ui/react-slot'
 import { type VariantProps, cva } from 'class-variance-authority'
 
-import { LucideIcon } from '@/components/icons/lucide'
-import { type IconName } from '@/components/icons/registry'
 import { Spinner } from '@/components/ui/spinner'
-import { type Icon } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 export interface ButtonProps
@@ -15,7 +12,7 @@ export interface ButtonProps
     VariantProps<typeof buttonVariants> {
   asChild?: boolean
   disabledTitle?: string
-  icon?: Icon | IconName
+  icon?: React.ReactElement
   /** @default 'left' */
   iconPlacement?: 'left' | 'right'
   loading?: boolean
@@ -118,8 +115,7 @@ export const Button = ({
 }: ButtonProps) => {
   const Component = asChild ? Slot : 'button'
   const label = loading ? loadingTitle : disabled ? disabledTitle : title
-  const IconComponent = typeof icon === 'function' ? icon : null
-  const iconNode = typeof icon === 'string' ? <LucideIcon name={icon} /> : IconComponent && <IconComponent />
+  const iconNode = icon ?? null
 
   if (stable && !asChild) {
     const stableSize = (size && size in STABLE_GAP ? size : 'md') as StableSize

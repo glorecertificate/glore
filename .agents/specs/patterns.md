@@ -61,17 +61,14 @@ const CourseCard = ({ className, course, ...props }: React.ComponentProps<'div'>
 
 ### Icon system
 
-- lucide-react icons render from the static registry `src/components/icons/registry.ts` (`ICONS`, `IconName`, `isIconName`, `iconNodeOf` for the PDF).
+- `icons/registry.ts` re-exports lucide icons by name. Add new icons there, and render fixed icons directly (`<MailIcon />`).
+- `icons/names.ts` holds `ICONS`, `IconName`, `isIconName`, and `iconNodeOf` (PDF). Only data-driven code imports it at runtime (`type IconName` anywhere). Course `icon` is an `IconName` string.
+- `<LucideIcon name={...} />` is only for names from data (course, skill group, region, and certificate icons, and `IconPicker`, which offers only `ICONS`). An unknown name renders `circle-help`.
 - Never use `lucide-react/dynamic` or `dynamicIconImports`: Turbopack compiled all ~1,900 icons as chunks per route and blew up dev memory.
-- Add new icons to `ICONS`.
-- Render with `<LucideIcon name={...} />`. A name from data that is not in the registry renders `circle-help`.
-- The icon picker offers the registry icons only.
+- Config objects and props take a fixed icon as a component typed `Icon` (`{ icon: AwardIcon }`), never a name: a name map loads all icons on every page.
+- `Button` takes `icon?: React.ReactElement` (`icon={<PlusIcon />}`), because a component cannot cross the server to client boundary. `Input` takes `icon?: Icon` (client use only).
 - Nothing outside `src/components/icons/**` and the vendored `ui/rich-text-editor/` imports `lucide-react`, types included (`LucideProps` is re-exported from `registry.ts`). A lint rule blocks it (`code.md`).
 - Custom, non-lucide icons live as components in `src/components/icons/`.
-- The course `icon` field is stored as an `IconName` string.
-- Use a dynamic name (`icon?: IconName`, rendered `<LucideIcon name={icon} />`) when the icon comes from data.
-- Config objects hardcode registry names too (`icon: 'award'` typed `IconName`, rendered `<LucideIcon name={icon} />`), never lucide components.
-- `Button` and `Input` take `icon?: Icon | IconName`: a registry name for Lucide icons, a component only for custom icons from `src/components/icons/` (Gmail, Outlook, and the like).
 
 ### URL state (nuqs)
 

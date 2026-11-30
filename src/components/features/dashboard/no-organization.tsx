@@ -4,7 +4,7 @@ import { useFormatter, useTranslations } from 'next-intl'
 
 import { type PendingInvitation } from '@/actions/shell/invitations-core'
 import { formatRoleLabel } from '@/components/features/organization/utils'
-import { LucideIcon } from '@/components/icons/lucide'
+import { BuildingIcon, MailIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Link } from '@/components/ui/link'
@@ -30,7 +30,7 @@ export const NoOrganization = ({
           aria-hidden
           className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-info-subtle text-info-text"
         >
-          <LucideIcon className="size-5" name="building" />
+          <BuildingIcon className="size-5" />
         </span>
         <div className="flex min-w-0 flex-col gap-1.5">
           <h2 className="type-heading text-balance text-fg-title">{t(`${context}Title`)}</h2>
@@ -58,7 +58,7 @@ export const NoOrganization = ({
                   aria-hidden
                   className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-info-subtle text-info-text"
                 >
-                  <LucideIcon className="size-4" name="mail" />
+                  <MailIcon className="size-4" />
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <p className="truncate text-sm font-medium text-fg-title max-sm:whitespace-normal">

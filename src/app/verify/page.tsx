@@ -7,7 +7,7 @@ import { isLookupLimited } from '@/actions/certificates/public'
 import { normalizeCertificateCode } from '@/components/features/certificates/rules'
 import { LookupForm } from '@/components/features/certificates/verify/lookup-form'
 import { VerifyShell } from '@/components/features/certificates/verify/verify-shell'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ShieldCheckIcon } from '@/components/icons/registry'
 import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { MessagesScope } from '@/components/providers/messages-scope'
 import { Banner } from '@/components/ui/banner'
@@ -33,7 +33,7 @@ const VerifyContent = async ({ searchParams }: Pick<PageProps<'/verify'>, 'searc
       <Card className="gap-6 p-6 sm:p-8">
         <div className="space-y-4 text-center">
           <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-gradient-action text-action-foreground shadow-card">
-            <LucideIcon name="shield-check" className="size-6" />
+            <ShieldCheckIcon className="size-6" />
           </div>
           <h1 className="type-title text-balance text-fg-title">{t('title')}</h1>
           <p className="mx-auto max-w-prose text-muted-foreground">{t('description')}</p>

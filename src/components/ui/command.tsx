@@ -2,7 +2,7 @@
 
 import { Command as CommandPrimitive } from 'cmdk'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { SearchIcon } from '@/components/icons/registry'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { cn } from '@/lib/utils'
 
@@ -42,7 +42,7 @@ export const CommandDialog = ({
 
 export const CommandInput = ({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Input>) => (
   <div className="flex h-9 items-center gap-2 border-b px-3" data-slot="command-input-wrapper">
-    <LucideIcon name="search" className="size-4 shrink-0 opacity-50" />
+    <SearchIcon className="size-4 shrink-0 opacity-50" />
     <CommandPrimitive.Input
       className={cn(
         'flex h-10 w-full rounded-md bg-transparent py-3 text-base outline-hidden placeholder:text-fg-placeholder disabled:cursor-not-allowed disabled:opacity-50 md:text-sm pointer-coarse:text-base',

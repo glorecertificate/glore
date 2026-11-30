@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl'
 import { ArticleCard } from '@/components/features/docs/article-card'
 import { isListedArticle } from '@/components/features/docs/visibility'
 import { useHelpRole } from '@/components/features/help/use-help-role'
-import { LucideIcon } from '@/components/icons/lucide'
+import { FileTextIcon, PlusIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { Button } from '@/components/ui/button'
 import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
@@ -45,7 +45,7 @@ export const DocsSection = ({ canEdit, category, showTitle = true }: DocsSection
         {canEdit && (
           <Button asChild size="sm" variant="outline">
             <Link href={newArticleHref}>
-              <LucideIcon name="plus" className="size-4" />
+              <PlusIcon className="size-4" />
               {t('editor.newArticle')}
             </Link>
           </Button>
@@ -56,7 +56,7 @@ export const DocsSection = ({ canEdit, category, showTitle = true }: DocsSection
         <Empty className="border py-10">
           <EmptyHeader>
             <EmptyMedia variant="icon">
-              <LucideIcon name="file-text" />
+              <FileTextIcon />
             </EmptyMedia>
             <EmptyTitle>{t('empty')}</EmptyTitle>
           </EmptyHeader>
@@ -64,7 +64,7 @@ export const DocsSection = ({ canEdit, category, showTitle = true }: DocsSection
             <EmptyContent>
               <Button asChild size="sm" variant="outline">
                 <Link href={newArticleHref}>
-                  <LucideIcon name="plus" className="size-4" />
+                  <PlusIcon className="size-4" />
                   {t('editor.newArticle')}
                 </Link>
               </Button>

@@ -5,6 +5,7 @@ import { useRef } from 'react'
 import { useTranslations } from 'next-intl'
 
 import { type TranslatedField, useTranslate } from '@/components/features/translations/use-translate'
+import { LanguagesIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -71,7 +72,7 @@ export const FieldTranslateButton = ({
                 aria-label={t('field.trigger')}
                 className={cn('disabled:pointer-events-none disabled:opacity-100', className)}
                 disabled={running}
-                icon="languages"
+                icon={<LanguagesIcon />}
                 loading={running}
                 size="icon-sm"
                 stable

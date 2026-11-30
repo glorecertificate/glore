@@ -11,6 +11,7 @@ import {
   sourcesOf,
 } from '@/components/features/courses/course-editor/translation-fields'
 import { useTranslate } from '@/components/features/translations/use-translate'
+import { LanguagesIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { Button } from '@/components/ui/button'
 import {
@@ -54,7 +55,7 @@ export const CourseTranslation = () => {
   }
 
   const trigger = (
-    <Button disabled={!saved} icon="languages" loading={running} variant="outline">
+    <Button disabled={!saved} icon={<LanguagesIcon />} loading={running} variant="outline">
       {t('open')}
     </Button>
   )

@@ -6,7 +6,7 @@ import { startTransition, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import { assignSkillGroup } from '@/actions/courses/skill-groups'
-import { LucideIcon } from '@/components/icons/lucide'
+import { EllipsisIcon, FolderOpenIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -58,13 +58,13 @@ export const CourseRowMenu = ({
           size="icon"
           variant="ghost"
         >
-          <LucideIcon name="ellipsis" />
+          <EllipsisIcon />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-52">
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
-            <LucideIcon aria-hidden name="folder-open" />
+            <FolderOpenIcon aria-hidden />
             {t('moveToGroup')}
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent>

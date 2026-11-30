@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { ChevronDownIcon, PlusIcon, UserPlusIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { ButtonGroup } from '@/components/ui/button-group'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -16,18 +16,18 @@ export const AdminOrganizationsActions = () => {
   return (
     <ButtonGroup>
       <Button onClick={() => open('create')} variant="band">
-        <LucideIcon name="plus" />
+        <PlusIcon />
         {t('createOrg')}
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button aria-label={t('moreOptions')} size="icon" variant="band">
-            <LucideIcon name="chevron-down" />
+            <ChevronDownIcon />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onSelect={() => open('invite')}>
-            <LucideIcon name="user-plus" />
+            <UserPlusIcon />
             {t('inviteOrg')}
           </DropdownMenuItem>
         </DropdownMenuContent>

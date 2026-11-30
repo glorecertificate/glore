@@ -1,6 +1,6 @@
 import { useFormatter, useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon } from '@/components/icons/registry'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 import { type TranslationGaps as TranslationGapsData } from '@/db/queries/content-translation'
@@ -72,7 +72,7 @@ export const TranslationGaps = ({ gaps }: { gaps: TranslationGapsData }) => {
                     </>
                   ) : (
                     <>
-                      <LucideIcon aria-hidden className="size-3.5 text-muted-foreground" name="check" />
+                      <CheckIcon aria-hidden className="size-3.5 text-muted-foreground" />
                       <span className="sr-only">
                         {t('translationsCompleteCell', {
                           kind: t(`translationsKind.${item.kind}`),

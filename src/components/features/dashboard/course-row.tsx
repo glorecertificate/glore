@@ -1,7 +1,7 @@
 import { type Route } from 'next'
 
 import { CourseIcon } from '@/components/features/dashboard/course-icon'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ArrowRightIcon } from '@/components/icons/registry'
 import { Link } from '@/components/ui/link'
 
 export const CourseRow = ({
@@ -25,9 +25,6 @@ export const CourseRow = ({
       <span className="truncate text-sm font-medium">{title}</span>
       {children}
     </span>
-    <LucideIcon
-      className="size-4 shrink-0 text-muted-foreground transition-transform group-hover/row:translate-x-0.5"
-      name="arrow-right"
-    />
+    <ArrowRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover/row:translate-x-0.5" />
   </Link>
 )

@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 
 import { type TranslationPlan } from '@/components/features/translations/field-translate-button'
 import { type TranslatedField, useTranslate } from '@/components/features/translations/use-translate'
+import { LanguagesIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { Button } from '@/components/ui/button'
 import {
@@ -47,7 +48,7 @@ export const TranslateMenu = ({ beforeRun, empty, onApply, plan, sources, target
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button icon="languages" loading={running} type="button" variant="outline">
+        <Button icon={<LanguagesIcon />} loading={running} type="button" variant="outline">
           {t('open')}
         </Button>
       </DropdownMenuTrigger>

@@ -1,4 +1,3 @@
-import { type IconName } from '@/components/icons/registry'
 import { Badge, type BadgeVariant } from '@/components/ui/badge'
 
 const STATUS_TONES = {
@@ -20,7 +19,6 @@ const STATUS_TONES = {
 export type StatusTone = keyof typeof STATUS_TONES
 
 export interface StatusMeta {
-  icon: IconName
   labelKey: string
   tone: StatusTone
 }

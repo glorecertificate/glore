@@ -1,6 +1,6 @@
 import { CatalogRow } from '@/components/features/dev/catalog-row'
 import { CatalogSection } from '@/components/features/dev/catalog-section'
-import { LucideIcon } from '@/components/icons/lucide'
+import { InboxIcon } from '@/components/icons/registry'
 import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { Banner } from '@/components/ui/banner'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
@@ -71,7 +71,7 @@ export const FeedbackCatalog = () => (
         <Empty className="w-full border">
           <EmptyHeader>
             <EmptyMedia variant="icon">
-              <LucideIcon name="inbox" />
+              <InboxIcon />
             </EmptyMedia>
             <EmptyTitle>{'EmptyTitle'}</EmptyTitle>
             <EmptyDescription>{'EmptyDescription'}</EmptyDescription>

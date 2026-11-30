@@ -15,6 +15,7 @@ import { authParsers } from '@/components/features/auth/params'
 import { PasswordRequestForm } from '@/components/features/auth/password-request-form'
 import { PasswordResetForm } from '@/components/features/auth/password-reset-form'
 import { ResendEmailButton } from '@/components/features/auth/resend-email-button'
+import { ArrowRightIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
 import { useMetadata } from '@/hooks/use-metadata'
@@ -76,7 +77,7 @@ const AuthContent = ({
         <Button
           className="mx-auto justify-center"
           effect="expandIcon"
-          icon="arrow-right"
+          icon={<ArrowRightIcon />}
           iconPlacement="right"
           onClick={() => setView('login')}
           variant="outline"
@@ -89,7 +90,7 @@ const AuthContent = ({
         <Button
           className="mx-auto justify-center"
           effect="expandIcon"
-          icon="arrow-right"
+          icon={<ArrowRightIcon />}
           iconPlacement="right"
           onClick={() => setView('password_request')}
           variant="outline"
@@ -102,7 +103,7 @@ const AuthContent = ({
         <Button
           className="mx-auto justify-center"
           effect="expandIcon"
-          icon="arrow-right"
+          icon={<ArrowRightIcon />}
           iconPlacement="right"
           onClick={() => setView('password_request')}
           variant="outline"

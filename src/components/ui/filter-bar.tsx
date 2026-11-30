@@ -4,7 +4,7 @@ import { useRef } from 'react'
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { SlidersHorizontalIcon } from '@/components/icons/registry'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -81,7 +81,7 @@ export const FilterBar = ({
                 size={size}
                 variant="outline"
               >
-                <LucideIcon name="sliders-horizontal" />
+                <SlidersHorizontalIcon />
                 {t('filters')}
                 {count > 0 && (
                   <Badge className="-mr-1" count={count} variant="brand">

@@ -4,7 +4,7 @@ import { type CourseCompletionData } from '@/components/features/courses/course-
 import { CourseCompletedCard } from '@/components/features/courses/course-overview/completed'
 import { CourseLanguageSwitch } from '@/components/features/courses/course-overview/language-switch'
 import { CourseOutline } from '@/components/features/courses/course-overview/outline'
-import { LucideIcon } from '@/components/icons/lucide'
+import { AwardIcon, CircleCheckIcon, EyeIcon } from '@/components/icons/registry'
 import { Banner } from '@/components/ui/banner'
 import { Card } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
@@ -24,7 +24,7 @@ const CourseCertificateFact = ({
 
   return (
     <div className="flex items-start gap-2.5 border-t border-border-subtle pt-4 text-sm">
-      <LucideIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-text" name="award" />
+      <AwardIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-text" />
       <div className="flex flex-col gap-1">
         <p className="font-medium">{t('certificateTitle')}</p>
         <p className="text-muted-foreground">{t('certificateNote', { minSkills: settings.minSkills })}</p>
@@ -100,7 +100,7 @@ export const CourseOverviewView = ({
         </Card>
         {access === 'viewer' && (
           <Banner variant="warning">
-            <LucideIcon className="mt-0.5 size-4 shrink-0" name="eye" />
+            <EyeIcon className="mt-0.5 size-4 shrink-0" />
             <p>{t('viewerNote')}</p>
           </Banner>
         )}
@@ -112,7 +112,7 @@ export const CourseOverviewView = ({
             <ul className="flex flex-col gap-2">
               {outcomes.map(outcome => (
                 <li className="flex items-start gap-2 text-sm" key={outcome}>
-                  <LucideIcon className="mt-0.5 size-4 shrink-0 text-success-text" name="circle-check" />
+                  <CircleCheckIcon className="mt-0.5 size-4 shrink-0 text-success-text" />
                   {outcome}
                 </li>
               ))}

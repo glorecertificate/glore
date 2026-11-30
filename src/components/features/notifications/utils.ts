@@ -1,5 +1,6 @@
+import { AwardIcon, BookOpenIcon, Building2Icon, UserRoundIcon } from '@/components/icons/registry'
 import { type NotificationCategory } from '@/db/queries/notification'
-import { type IconName } from '@/lib/types'
+import { type Icon } from '@/lib/types'
 
 interface Dated {
   createdAt: string
@@ -38,15 +39,12 @@ export const groupByDay = <T extends Dated>(items: T[], now = new Date()): DayGr
   return [...groups.values()]
 }
 
-const CATEGORY_ICONS = {
-  account: 'user-round',
-  certificates: 'award',
-  learning: 'book-open',
-  organization: 'building-2',
-} as const satisfies Record<NotificationCategory, IconName>
-
-export const notificationIcon = (category: NotificationCategory | null): IconName =>
-  category ? CATEGORY_ICONS[category] : 'bell'
+export const CATEGORY_ICONS = {
+  account: UserRoundIcon,
+  certificates: AwardIcon,
+  learning: BookOpenIcon,
+  organization: Building2Icon,
+} as const satisfies Record<NotificationCategory, Icon>
 
 export const messageKey = (type: string) => type.replaceAll('.', '_')
 

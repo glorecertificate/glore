@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 
+import { SearchIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { VERIFY_ROOT } from '@/lib/constants'
@@ -27,7 +28,7 @@ export const LookupForm = ({ defaultValue, label }: { defaultValue?: string; lab
         size="lg"
         spellCheck={false}
       />
-      <Button icon="search" size="lg" type="submit" variant="brand">
+      <Button icon={<SearchIcon />} size="lg" type="submit" variant="brand">
         {t('submit')}
       </Button>
     </form>

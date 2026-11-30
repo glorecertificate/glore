@@ -7,6 +7,7 @@ import { CertificatePreview } from '@/components/features/certificates/certifica
 import { CertificateStatusBadge } from '@/components/features/certificates/certificate-status-badge'
 import { CertificatePreviewDialog } from '@/components/features/dashboard/certificate-preview-dialog'
 import { WIZARD_STEP_LABELS } from '@/components/features/dashboard/journey-steps'
+import { DownloadIcon, Share2Icon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Link } from '@/components/ui/link'
@@ -152,7 +153,7 @@ export const JourneyStage = ({
           )}
           {phase === 'issued' && certificate && (
             <>
-              <Button asChild icon="download" size="lg" variant="brand">
+              <Button asChild icon={<DownloadIcon />} size="lg" variant="brand">
                 <a
                   href={certificate.documentUrl ?? `/api/v1/certificates/${certificate.id}/pdf`}
                   rel="noopener noreferrer"
@@ -164,7 +165,7 @@ export const JourneyStage = ({
               <ShareButton
                 copiedLabel={t('actions.copied')}
                 failedLabel={t('actions.copyFailed')}
-                icon="share-2"
+                icon={<Share2Icon />}
                 size="lg"
                 title={t('actions.shareTitle')}
                 url={`${VERIFY_ROOT}/${certificate.code}`}

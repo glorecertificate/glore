@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl'
 import { CourseRatingForm } from '@/components/features/courses/course-complete/rating-form'
 import { skillGroupToneVariants } from '@/components/features/courses/skill-group'
 import { LucideIcon } from '@/components/icons/lucide'
+import { AwardIcon, CircleCheckIcon, TrophyIcon } from '@/components/icons/registry'
 import { Banner } from '@/components/ui/banner'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -38,7 +39,7 @@ export const CourseNextSteps = ({
       <h2 className="type-heading">{t('nextTitle')}</h2>
       {eligibility?.eligible && (
         <Banner variant="success">
-          <LucideIcon className="mt-0.5 size-4 shrink-0" name="award" />
+          <AwardIcon className="mt-0.5 size-4 shrink-0" />
           <div className="flex flex-col gap-3">
             <div className="flex flex-col gap-1">
               <p className="font-medium">{t('certificateTitle')}</p>
@@ -52,7 +53,7 @@ export const CourseNextSteps = ({
       )}
       {eligibility && !eligibility.eligible && (
         <Banner variant="info">
-          <LucideIcon className="mt-0.5 size-4 shrink-0" name="award" />
+          <AwardIcon className="mt-0.5 size-4 shrink-0" />
           <p className="text-muted-foreground">{t('certificateRemaining', { remaining: eligibility.remaining })}</p>
         </Banner>
       )}
@@ -102,12 +103,12 @@ export const CourseCompleteView = ({
       <Card className="gap-4 p-6 sm:p-8">
         <div className="flex items-center gap-4">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-stat-tile text-stat-foreground stat-accent-green">
-            <LucideIcon className="size-6" name="trophy" />
+            <TrophyIcon className="size-6" />
           </span>
           <div className="flex min-w-0 flex-col gap-0.5">
             <h2 className="type-heading">{t('summaryTitle')}</h2>
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
-              <LucideIcon className="size-4 text-success-text" name="circle-check" />
+              <CircleCheckIcon className="size-4 text-success-text" />
               {t('lessonsDone', { count: overview.progress.completed })}
             </p>
           </div>

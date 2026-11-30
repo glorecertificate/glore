@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import { useQueryStates } from 'nuqs'
 
 import { exportAdminAudit } from '@/actions/admin/audit'
-import { LucideIcon } from '@/components/icons/lucide'
+import { DownloadIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
 
@@ -45,7 +45,7 @@ export const AdminAuditExport = () => {
 
   return (
     <Button loading={loading} onClick={handleExport} variant="band-secondary">
-      <LucideIcon name="download" />
+      <DownloadIcon />
       {t('export')}
     </Button>
   )

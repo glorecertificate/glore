@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 
 import { type CourseSettingsValues } from '@/components/features/courses/course-editor/settings'
-import { LucideIcon } from '@/components/icons/lucide'
+import { FilePlusCornerIcon, SettingsIcon } from '@/components/icons/registry'
 import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { toast } from '@/components/ui/toast'
@@ -31,7 +31,7 @@ export const CourseDialog = ({
   const t = useTranslations('CourseCommon')
 
   const isEdit = !!course
-  const icon = isEdit ? 'settings' : 'file-plus-corner'
+  const DialogIcon = isEdit ? SettingsIcon : FilePlusCornerIcon
   const title = isEdit ? t('settings') : t('newCourse')
   const description = isEdit ? t('courseSettingsDescription') : t('newCourseDescription')
 
@@ -56,7 +56,7 @@ export const CourseDialog = ({
       >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <LucideIcon name={icon} className="size-5" />
+            <DialogIcon className="size-5" />
             {title}
           </DialogTitle>
           <DialogDescription>{description}</DialogDescription>

@@ -6,7 +6,15 @@ import { useTranslations } from 'next-intl'
 
 import { discardMessageDraft, publishMessage, resetMessage, saveMessageDraft } from '@/actions/messages'
 import { suggestMessage } from '@/actions/translations'
-import { LucideIcon } from '@/components/icons/lucide'
+import {
+  InfoIcon,
+  RotateCcwIcon,
+  SaveIcon,
+  SendIcon,
+  SparklesIcon,
+  TriangleAlertIcon,
+  Undo2Icon,
+} from '@/components/icons/registry'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -121,13 +129,13 @@ export const LocaleEditor = ({
     <div className="flex flex-col gap-4">
       {cell.stale && cell.stale !== 'redundant' && (
         <Banner role="alert" variant={cell.stale === 'outdated' ? 'warning' : 'destructive'}>
-          <LucideIcon className="mt-0.5 size-4 shrink-0" name="triangle-alert" />
+          <TriangleAlertIcon className="mt-0.5 size-4 shrink-0" />
           <p>{t(`stale.${cell.stale}`)}</p>
         </Banner>
       )}
       {cell.stale === 'redundant' && (
         <Banner>
-          <LucideIcon className="mt-0.5 size-4 shrink-0" name="info" />
+          <InfoIcon className="mt-0.5 size-4 shrink-0" />
           <p>{t('stale.redundant')}</p>
         </Banner>
       )}
@@ -165,7 +173,7 @@ export const LocaleEditor = ({
             type="button"
             variant="outline"
           >
-            <LucideIcon name="save" />
+            <SaveIcon />
             {t('save')}
           </Button>
           <Button
@@ -175,7 +183,7 @@ export const LocaleEditor = ({
             type="button"
             variant="brand"
           >
-            <LucideIcon name="send" />
+            <SendIcon />
             {t('publish')}
           </Button>
           {cell.draft !== null && (
@@ -186,7 +194,7 @@ export const LocaleEditor = ({
               type="button"
               variant="ghost"
             >
-              <LucideIcon name="undo-2" />
+              <Undo2Icon />
               {t('discard')}
             </Button>
           )}
@@ -199,7 +207,7 @@ export const LocaleEditor = ({
               type="button"
               variant="outline"
             >
-              <LucideIcon name="sparkles" />
+              <SparklesIcon />
               {t('suggest')}
             </Button>
           )}
@@ -211,7 +219,7 @@ export const LocaleEditor = ({
               type="button"
               variant="ghost"
             >
-              <LucideIcon name="rotate-ccw" />
+              <RotateCcwIcon />
               {orphaned ? t('delete') : t('reset')}
             </Button>
           )}

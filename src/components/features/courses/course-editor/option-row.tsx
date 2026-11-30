@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 
 import { DeleteButton } from '@/components/features/courses/course-editor/delete-button'
 import { useDraft } from '@/components/features/courses/course-editor/use-draft'
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon } from '@/components/icons/registry'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { cn } from '@/lib/utils'
 
@@ -61,7 +61,7 @@ export const OptionRow = ({
           onClick={onToggle}
           type="button"
         >
-          {isCorrect && <LucideIcon name="check" className="size-3" strokeWidth={3} />}
+          {isCorrect && <CheckIcon className="size-3" strokeWidth={3} />}
         </button>
       </InputGroupAddon>
       <InputGroupInput

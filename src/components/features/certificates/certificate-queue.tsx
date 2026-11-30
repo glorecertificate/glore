@@ -6,6 +6,7 @@ import { AgeBadge } from '@/components/features/certificates/age-badge'
 import { CertificateStatusBadge } from '@/components/features/certificates/certificate-status-badge'
 import { type TutorQueueTab } from '@/components/features/certificates/params'
 import { ageTone, daysBetween } from '@/components/features/certificates/rules'
+import { ClipboardCheckIcon, EyeIcon, UserPlusIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { DataTable } from '@/components/ui/data-table'
 import { type FilterRailProps } from '@/components/ui/filter-rail'
@@ -44,7 +45,7 @@ export const CertificateQueue = ({
       bulkActions={ids => (
         <Button
           disabled={claiming}
-          icon="user-plus"
+          icon={<UserPlusIcon />}
           loading={claiming}
           onClick={() => onClaim(ids.map(Number))}
           size="sm"
@@ -99,7 +100,7 @@ export const CertificateQueue = ({
       rowActions={certificate => {
         if (tab === 'pool') {
           return (
-            <Button icon="user-plus" onClick={() => onClaim([certificate.id])} size="sm" variant="outline">
+            <Button icon={<UserPlusIcon />} onClick={() => onClaim([certificate.id])} size="sm" variant="outline">
               {t('claim')}
             </Button>
           )
@@ -108,7 +109,7 @@ export const CertificateQueue = ({
         return (
           <Button
             asChild
-            icon={reviewable ? 'clipboard-check' : 'eye'}
+            icon={reviewable ? <ClipboardCheckIcon /> : <EyeIcon />}
             size="sm"
             variant={reviewable ? 'brand' : 'outline'}
           >

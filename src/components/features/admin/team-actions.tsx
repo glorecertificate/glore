@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { UserPlusIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 
 import { useAdminDialog } from './dialog-provider'
@@ -13,7 +13,7 @@ export const AdminTeamActions = () => {
 
   return (
     <Button onClick={() => open('invite')} variant="band">
-      <LucideIcon name="user-plus" />
+      <UserPlusIcon />
       {t('inviteMember')}
     </Button>
   )

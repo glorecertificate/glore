@@ -2,7 +2,7 @@
 
 import * as ContextMenuPrimitive from '@radix-ui/react-context-menu'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon, ChevronRightIcon, CircleIcon } from '@/components/icons/registry'
 import { cn } from '@/lib/utils'
 
 export const ContextMenu = ({ ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Root>) => (
@@ -47,7 +47,7 @@ export const ContextMenuSubTrigger = ({
     {...props}
   >
     {children}
-    <LucideIcon name="chevron-right" className="ml-auto" />
+    <ChevronRightIcon className="ml-auto" />
   </ContextMenuPrimitive.SubTrigger>
 )
 
@@ -119,7 +119,7 @@ export const ContextMenuCheckboxItem = ({
   >
     <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
       <ContextMenuPrimitive.ItemIndicator>
-        <LucideIcon name="check" className="size-4" />
+        <CheckIcon className="size-4" />
       </ContextMenuPrimitive.ItemIndicator>
     </span>
     {children}
@@ -141,7 +141,7 @@ export const ContextMenuRadioItem = ({
   >
     <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
       <ContextMenuPrimitive.ItemIndicator>
-        <LucideIcon name="circle" className="size-2 fill-current" />
+        <CircleIcon className="size-2 fill-current" />
       </ContextMenuPrimitive.ItemIndicator>
     </span>
     {children}

@@ -14,7 +14,7 @@ export const EmailProviderActions = () => {
       <Button
         asChild
         className="justify-center"
-        icon={GmailIcon}
+        icon={<GmailIcon />}
         iconPlacement="left"
         size="lg"
         title={`${t('open')} Gmail`}
@@ -27,7 +27,7 @@ export const EmailProviderActions = () => {
       <Button
         asChild
         className="justify-center"
-        icon={OutlookIcon}
+        icon={<OutlookIcon />}
         iconPlacement="left"
         size="lg"
         title={`${t('open')} Outlook`}
@@ -40,7 +40,7 @@ export const EmailProviderActions = () => {
       <Button
         asChild
         className="justify-center [&_svg]:size-5!"
-        icon={AppleMailIcon}
+        icon={<AppleMailIcon />}
         iconPlacement="left"
         size="lg"
         title={t('openDefaultEmailClient')}

@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { LockIcon } from '@/components/icons/registry'
 import { Badge } from '@/components/ui/badge'
 import { type TranslationRow } from '@/lib/translation-table'
 import { cn } from '@/lib/utils'
@@ -41,7 +41,7 @@ export const TranslationRowItem = ({
         </button>
         {row.protected && (
           <Badge variant="outline">
-            <LucideIcon name="lock" />
+            <LockIcon />
             {t('badges.protected')}
           </Badge>
         )}

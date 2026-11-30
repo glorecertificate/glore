@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 
 import { type CertificateInput, PAGE_HEIGHT, PAGE_WIDTH } from '@/components/features/certificates/certificate-layout'
 import { CertificatePage } from '@/components/features/certificates/certificate-page'
+import { CheckIcon, ExternalLinkIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -55,7 +56,7 @@ export const PreviewDialog = ({
         )}
         <DialogFooter>
           {url && (
-            <Button asChild className="sm:mr-auto" icon="external-link" variant="ghost">
+            <Button asChild className="sm:mr-auto" icon={<ExternalLinkIcon />} variant="ghost">
               <a href={url} rel="noopener noreferrer" target="_blank">
                 {t('openPdf')}
               </a>
@@ -65,7 +66,7 @@ export const PreviewDialog = ({
             {t('backToEditing')}
           </Button>
           <Button
-            icon="check"
+            icon={<CheckIcon />}
             loading={busy}
             loadingText={t('approving')}
             onClick={onConfirm}

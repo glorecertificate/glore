@@ -12,7 +12,7 @@ import {
 } from '@/actions/organizations/invitations'
 import { type OrganizationPanelData } from '@/actions/organizations/queries'
 import { useInvitationError } from '@/components/features/organization/use-invitation-error'
-import { LucideIcon } from '@/components/icons/lucide'
+import { BanIcon, EllipsisIcon, SendIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import {
   AlertDialog,
@@ -297,12 +297,12 @@ export const OrganizationInvitations = ({
                         size="icon-sm"
                         variant="ghost"
                       >
-                        <LucideIcon name="ellipsis" />
+                        <EllipsisIcon />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onSelect={() => handleResend(invitation)}>
-                        <LucideIcon name="send" />
+                        <SendIcon />
                         {t('resend')}
                       </DropdownMenuItem>
                       <DropdownMenuItem
@@ -312,7 +312,7 @@ export const OrganizationInvitations = ({
                         }}
                         variant="destructive"
                       >
-                        <LucideIcon name="ban" />
+                        <BanIcon />
                         {t('revoke')}
                       </DropdownMenuItem>
                     </DropdownMenuContent>

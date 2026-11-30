@@ -2,7 +2,7 @@
 
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { CircleIcon } from '@/components/icons/registry'
 import { cn } from '@/lib/utils'
 
 export const RadioGroup = ({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) => (
@@ -22,7 +22,7 @@ export const RadioGroupItem = ({ className, ...props }: React.ComponentProps<typ
       className="relative flex items-center justify-center"
       data-slot="radio-group-indicator"
     >
-      <LucideIcon className="absolute top-1/2 left-1/2 size-2 -translate-1/2 fill-action" name="circle" />
+      <CircleIcon className="absolute top-1/2 left-1/2 size-2 -translate-1/2 fill-action" />
     </RadioGroupPrimitive.Indicator>
   </RadioGroupPrimitive.Item>
 )

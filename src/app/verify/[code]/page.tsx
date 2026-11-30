@@ -8,7 +8,7 @@ import { normalizeCertificateCode } from '@/components/features/certificates/rul
 import { LookupForm } from '@/components/features/certificates/verify/lookup-form'
 import { VerificationView } from '@/components/features/certificates/verify/verification-view'
 import { VerifyShell } from '@/components/features/certificates/verify/verify-shell'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ShieldAlertIcon } from '@/components/icons/registry'
 import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { MessagesScope } from '@/components/providers/messages-scope'
 import { Banner } from '@/components/ui/banner'
@@ -51,7 +51,7 @@ const VerifyCodeContent = async ({ params }: Pick<PageProps<'/verify/[code]'>, '
     <VerifyShell>
       {result.outcome === 'limited' ? (
         <Banner variant="warning">
-          <LucideIcon name="shield-alert" className="size-4 shrink-0" />
+          <ShieldAlertIcon className="size-4 shrink-0" />
           {t('tooManyRequests')}
         </Banner>
       ) : (

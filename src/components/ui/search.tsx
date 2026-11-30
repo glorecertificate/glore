@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { SearchIcon, XIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Kbd } from '@/components/ui/kbd'
@@ -42,7 +42,7 @@ export const SearchInput = ({
 
   return (
     <div className="relative inline-flex items-center">
-      <LucideIcon name="search" className="pointer-events-none absolute left-2.5 size-3.5 text-muted-foreground" />
+      <SearchIcon className="pointer-events-none absolute left-2.5 size-3.5 text-muted-foreground" />
       <Input
         blurOnEscape={blurOnEscape}
         className={cn('pr-8 pl-7.5', className)}
@@ -77,7 +77,7 @@ export const SearchInput = ({
           type="button"
           variant="ghost"
         >
-          <LucideIcon name="x" className="size-3 text-muted-foreground" />
+          <XIcon className="size-3 text-muted-foreground" />
         </Button>
       )}
       {showHotkey && <Kbd className="absolute right-2 hidden sm:inline-flex">{hotkey}</Kbd>}

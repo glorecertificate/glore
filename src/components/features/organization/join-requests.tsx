@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl'
 import { type OrganizationPanelData } from '@/actions/organizations/queries'
 import { approveOrganizationJoinRequest, rejectOrganizationJoinRequest } from '@/actions/organizations/requests'
 import { useInvitationError } from '@/components/features/organization/use-invitation-error'
-import { LucideIcon } from '@/components/icons/lucide'
+import { InboxIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { AnimatedList, AnimatedListItem } from '@/components/ui/animated-list'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -157,7 +157,7 @@ export const OrganizationJoinRequests = ({ joinRequests, onRefresh }: Organizati
           <Empty className="border">
             <EmptyHeader>
               <EmptyMedia variant="icon">
-                <LucideIcon name="inbox" />
+                <InboxIcon />
               </EmptyMedia>
               <EmptyTitle>{t('noJoinRequests')}</EmptyTitle>
               <EmptyDescription>{t('noJoinRequestsDescription')}</EmptyDescription>

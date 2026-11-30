@@ -6,7 +6,7 @@ import { useEffect, useImperativeHandle, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { type FileRejection, useDropzone } from 'react-dropzone'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { CameraIcon, CloudUploadIcon, Trash2Icon } from '@/components/icons/registry'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
@@ -134,10 +134,7 @@ export const ImageCropper = ({
               !disabled && 'cursor-pointer group-hover:bg-foreground/40'
             )}
           >
-            <LucideIcon
-              name="camera"
-              className="size-6 text-white opacity-0 transition-opacity group-hover:opacity-100"
-            />
+            <CameraIcon className="size-6 text-white opacity-0 transition-opacity group-hover:opacity-100" />
           </div>
           <input {...getInputProps({ 'aria-label': t('uploadAvatar') })} />
         </div>
@@ -145,7 +142,7 @@ export const ImageCropper = ({
         <div className="flex min-w-0 flex-col gap-2">
           {heading}
           <Button size="sm" type="button" variant="outline" {...buttonProps} className="w-fit" disabled={disabled}>
-            <LucideIcon name="cloud-upload" className="mr-2 size-4" />
+            <CloudUploadIcon className="mr-2 size-4" />
             {value ? t('changeAvatar') : t('uploadAvatar')}
           </Button>
 
@@ -158,7 +155,7 @@ export const ImageCropper = ({
               type="button"
               variant="ghost"
             >
-              <LucideIcon name="trash-2" className="mr-2 size-4" />
+              <Trash2Icon className="mr-2 size-4" />
               {t('remove')}
             </Button>
           ) : null}

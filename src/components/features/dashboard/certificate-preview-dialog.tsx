@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 
 import { CertificatePreview } from '@/components/features/certificates/certificate-preview'
+import { EyeIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -20,7 +21,7 @@ export const CertificatePreviewDialog = ({ certificate }: { certificate: Certifi
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button icon="eye" size="lg" variant="outline">
+        <Button icon={<EyeIcon />} size="lg" variant="outline">
           {t('actions.preview')}
         </Button>
       </DialogTrigger>

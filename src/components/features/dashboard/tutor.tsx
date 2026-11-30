@@ -10,6 +10,7 @@ import { CertificateStatusBadge } from '@/components/features/certificates/certi
 import { DashboardEmpty } from '@/components/features/dashboard/empty'
 import { DashboardHero } from '@/components/features/dashboard/hero'
 import { NotificationList } from '@/components/features/notifications/notification-list'
+import { BellOffIcon, InboxIcon } from '@/components/icons/registry'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -98,7 +99,7 @@ export const TutorDashboard = ({
         {queue.length === 0 && (
           <DashboardEmpty
             description={t('tutor.queueEmptyDescription', { count: pool.count })}
-            icon="inbox"
+            icon={InboxIcon}
             title={t('tutor.queueEmptyTitle')}
           />
         )}
@@ -162,7 +163,7 @@ export const TutorDashboard = ({
         </CardHeader>
         <CardContent>
           {notifications.length === 0 ? (
-            <DashboardEmpty icon="bell-off" title={t('updates.empty')} />
+            <DashboardEmpty icon={BellOffIcon} title={t('updates.empty')} />
           ) : (
             <NotificationList notifications={notifications} />
           )}

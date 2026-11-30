@@ -2,7 +2,7 @@
 
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon, ChevronRightIcon, CircleIcon } from '@/components/icons/registry'
 import { useOverlayOpen } from '@/hooks/use-overlay-open'
 import { cn } from '@/lib/utils'
 
@@ -104,7 +104,7 @@ export const DropdownMenuCheckboxItem = ({
   >
     <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
       <DropdownMenuItemIndicator>
-        <LucideIcon name="check" className="size-4" />
+        <CheckIcon className="size-4" />
       </DropdownMenuItemIndicator>
     </span>
     {children}
@@ -130,7 +130,7 @@ export const DropdownMenuRadioItem = ({
   >
     <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
       <DropdownMenuItemIndicator>
-        <LucideIcon name="circle" className="size-2 fill-current" />
+        <CircleIcon className="size-2 fill-current" />
       </DropdownMenuItemIndicator>
     </span>
     {children}
@@ -193,7 +193,7 @@ export const DropdownMenuSubTrigger = ({
     {...props}
   >
     {children}
-    <LucideIcon name="chevron-right" className="ml-auto size-4" />
+    <ChevronRightIcon className="ml-auto size-4" />
   </DropdownMenuPrimitive.SubTrigger>
 )
 

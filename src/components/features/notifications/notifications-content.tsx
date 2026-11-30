@@ -16,7 +16,7 @@ import {
   notificationLimitParser,
 } from '@/components/features/notifications/params'
 import { useUnreadCount } from '@/components/features/notifications/use-unread-count'
-import { LucideIcon } from '@/components/icons/lucide'
+import { BellOffIcon, CheckCheckIcon, TriangleAlertIcon } from '@/components/icons/registry'
 import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -150,7 +150,7 @@ export const NotificationsContent = () => {
         <Button
           className="shrink-0 max-sm:w-8 max-sm:px-0 max-sm:has-[>svg]:px-0"
           disabled={!hasUnread}
-          icon="check-check"
+          icon={<CheckCheckIcon />}
           loading={marking}
           onClick={markAll}
           size="sm"
@@ -166,7 +166,7 @@ export const NotificationsContent = () => {
         <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
-              <LucideIcon name="triangle-alert" />
+              <TriangleAlertIcon />
             </EmptyMedia>
             <EmptyTitle>{t('errorTitle')}</EmptyTitle>
             <EmptyDescription>{t('errorDescription')}</EmptyDescription>
@@ -183,7 +183,7 @@ export const NotificationsContent = () => {
         <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
-              <LucideIcon name="bell-off" />
+              <BellOffIcon />
             </EmptyMedia>
             <EmptyTitle>{emptyTitle}</EmptyTitle>
             <EmptyDescription>{emptyDescription}</EmptyDescription>

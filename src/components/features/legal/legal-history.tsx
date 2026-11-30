@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { useFormatter, useTranslations } from 'next-intl'
 
 import { LegalVersionDialog } from '@/components/features/legal/legal-version-dialog'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ArrowUpRightIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Link } from '@/components/ui/link'
@@ -73,7 +73,7 @@ export const LegalHistory = ({
             target="_blank"
           >
             {t('viewPublic')}
-            <LucideIcon className="size-3.5" name="arrow-up-right" />
+            <ArrowUpRightIcon className="size-3.5" />
           </Link>
           {action}
         </div>

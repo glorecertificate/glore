@@ -5,7 +5,7 @@ import { useEffect, useEffectEvent, useState, useSyncExternalStore } from 'react
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { ArrowLeftIcon, RefreshCwIcon } from '@/components/icons/registry'
 import { type ErrorProps } from '@/components/layout/error-fallback'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
@@ -47,7 +47,7 @@ export const ErrorActions = ({ error, reset }: ErrorProps) => {
           size="lg"
           variant="outline"
           effect="expandIcon"
-          icon="arrow-left"
+          icon={<ArrowLeftIcon />}
           iconPlacement="left"
         >
           {t(canGoBack ? 'backToPrevious' : 'backToHome')}
@@ -64,7 +64,7 @@ export const ErrorActions = ({ error, reset }: ErrorProps) => {
         variant="outline"
       >
         {t('refreshPage')}
-        {retrying ? <Spinner /> : <LucideIcon name="refresh-cw" />}
+        {retrying ? <Spinner /> : <RefreshCwIcon />}
       </Button>
     </>
   )

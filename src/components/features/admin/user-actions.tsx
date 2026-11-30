@@ -2,7 +2,15 @@
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import {
+  BanIcon,
+  EllipsisIcon,
+  EyeIcon,
+  PencilIcon,
+  ShieldUserIcon,
+  UserIcon,
+  UserRoundCheckIcon,
+} from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -12,15 +20,15 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { type AdminUserRow, PLATFORM_ROLES, type PlatformRole, isBanActive } from '@/db/queries/admin-user'
-import { type IconName } from '@/lib/types'
+import { type Icon } from '@/lib/types'
 
 import { userLabel } from './utils'
 
 const ROLE_ICONS = {
-  admin: 'shield-user',
-  editor: 'pencil',
-  user: 'user',
-} as const satisfies Record<PlatformRole, IconName>
+  admin: ShieldUserIcon,
+  editor: PencilIcon,
+  user: UserIcon,
+} as const satisfies Record<PlatformRole, Icon>
 
 export const UserActions = ({
   busy,
@@ -46,36 +54,36 @@ export const UserActions = ({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button aria-label={`${t('actions')}: ${userLabel(user)}`} disabled={busy} size="icon" variant="ghost">
-          <LucideIcon name="ellipsis" />
+          <EllipsisIcon />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        {PLATFORM_ROLES.flatMap(role =>
-          role === user.platformRole
-            ? []
-            : [
-                <DropdownMenuItem key={role} onSelect={() => onRole(user, role)}>
-                  <LucideIcon name={ROLE_ICONS[role]} />
-                  {t('makeRole', { role: t(`role_${role}`) })}
-                </DropdownMenuItem>,
-              ]
-        )}
+        {PLATFORM_ROLES.flatMap(role => {
+          if (role === user.platformRole) return []
+          const RoleIcon = ROLE_ICONS[role]
+          return [
+            <DropdownMenuItem key={role} onSelect={() => onRole(user, role)}>
+              <RoleIcon />
+              {t('makeRole', { role: t(`role_${role}`) })}
+            </DropdownMenuItem>,
+          ]
+        })}
         <DropdownMenuSeparator />
         {canImpersonate && (
           <DropdownMenuItem onSelect={() => onImpersonate(user)}>
-            <LucideIcon name="eye" />
+            <EyeIcon />
             {t('impersonate')}
           </DropdownMenuItem>
         )}
         {banned && (
           <DropdownMenuItem onSelect={() => onUnban(user)}>
-            <LucideIcon name="user-round-check" />
+            <UserRoundCheckIcon />
             {t('unban')}
           </DropdownMenuItem>
         )}
         {!(banned || isAdmin) && (
           <DropdownMenuItem onSelect={() => onBan(user)} variant="destructive">
-            <LucideIcon name="ban" />
+            <BanIcon />
             {t('ban')}
           </DropdownMenuItem>
         )}

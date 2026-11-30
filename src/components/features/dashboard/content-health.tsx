@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 
 import { type ContentHealth as ContentHealthData, type HealthCourse } from '@/actions/dashboard/core'
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon, MinusIcon } from '@/components/icons/registry'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Link } from '@/components/ui/link'
 import { Progress } from '@/components/ui/progress'
@@ -19,7 +19,7 @@ const Cell = ({ applies = true, item, missing }: { applies?: boolean; item: stri
   if (!applies) {
     return (
       <span className="hidden justify-center md:flex">
-        <LucideIcon aria-hidden className="size-3.5 text-muted-foreground/50" name="minus" />
+        <MinusIcon aria-hidden className="size-3.5 text-muted-foreground/50" />
         <span className="sr-only">{t('healthNotNeeded', { item })}</span>
       </span>
     )
@@ -27,7 +27,7 @@ const Cell = ({ applies = true, item, missing }: { applies?: boolean; item: stri
 
   return (
     <span className="hidden justify-center md:flex">
-      {missing ? <MissingDot /> : <LucideIcon aria-hidden className="size-3.5 text-muted-foreground" name="check" />}
+      {missing ? <MissingDot /> : <CheckIcon aria-hidden className="size-3.5 text-muted-foreground" />}
       <span className="sr-only">{t(missing ? 'healthMissing' : 'healthDone', { item })}</span>
     </span>
   )

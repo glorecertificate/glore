@@ -17,6 +17,7 @@ import { certificateWizardValues, emptyWizardValues, resumeStep } from '@/compon
 import { OrganizationCertificates } from '@/components/features/certificates/organization-certificates'
 import { missingPersonalData } from '@/components/features/certificates/rules'
 import { TutorCertificatesContent } from '@/components/features/certificates/tutor-certificates-content'
+import { ClipboardCheckIcon, PlusIcon } from '@/components/icons/registry'
 import { DashboardHeader } from '@/components/layout/dashboard-header'
 import { DashboardPage } from '@/components/layout/dashboard-page'
 import { PageTitle } from '@/components/layout/page-title'
@@ -68,7 +69,7 @@ const RequestAction = async () => {
   if (!eligibility.eligible || certificates?.some(({ isOpen }) => isOpen)) return null
 
   return (
-    <Button asChild icon="plus" variant="primary">
+    <Button asChild icon={<PlusIcon />} variant="primary">
       <Link href="/certificates/new">{t('requestCertificate')}</Link>
     </Button>
   )
@@ -84,7 +85,7 @@ const StartNextReview = async () => {
   if (!next) return null
 
   return (
-    <Button asChild icon="clipboard-check" variant="band">
+    <Button asChild icon={<ClipboardCheckIcon />} variant="band">
       <Link href={`/certificates/${next.id}/review`}>{t('startNext')}</Link>
     </Button>
   )

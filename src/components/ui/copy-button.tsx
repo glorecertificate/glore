@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon, CopyIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -76,7 +76,7 @@ export const CopyButton = ({
               variant="ghost"
               {...props}
             >
-              <LucideIcon name={copied ? 'check' : 'copy'} />
+              {copied ? <CheckIcon /> : <CopyIcon />}
             </Button>
           </TooltipTrigger>
           <TooltipContent>{text}</TooltipContent>
@@ -97,7 +97,7 @@ export const CopyButton = ({
       variant="outline"
       {...props}
     >
-      <LucideIcon name={copied ? 'check' : 'copy'} />
+      {copied ? <CheckIcon /> : <CopyIcon />}
       <span aria-live="polite">{text}</span>
     </Button>
   )

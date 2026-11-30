@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { ArrowRightIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { ONBOARDING_NEXT_HREFS, type OnboardingNextStep } from '@/db/queries/onboarding'
 import { APP_ROOT } from '@/lib/constants'
@@ -38,7 +38,7 @@ export const WelcomeStep = ({
       <div className="flex flex-col gap-2">
         <Button asChild variant="brand">
           <Link href={ONBOARDING_NEXT_HREFS[nextStep]}>
-            <LucideIcon name="arrow-right" />
+            <ArrowRightIcon />
             {t(`next_${nextStep}`)}
           </Link>
         </Button>

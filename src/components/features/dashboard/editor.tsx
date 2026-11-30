@@ -8,6 +8,14 @@ import { DashboardEmpty } from '@/components/features/dashboard/empty'
 import { DashboardHero } from '@/components/features/dashboard/hero'
 import { StatLink } from '@/components/features/dashboard/section'
 import { TranslationGaps } from '@/components/features/dashboard/translation-gaps'
+import {
+  BookOpenIcon,
+  ChartBarIcon,
+  ChartLineIcon,
+  CircleCheckIcon,
+  StarIcon,
+  TrendingUpIcon,
+} from '@/components/icons/registry'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Chart } from '@/components/ui/chart'
 
@@ -39,7 +47,7 @@ export const EditorDashboard = ({
           accent="teal"
           description={t('editor.coursesDescription')}
           href="/courses"
-          icon="book-open"
+          icon={BookOpenIcon}
           label={t('editor.courses')}
           value={health.total}
         />
@@ -47,7 +55,7 @@ export const EditorDashboard = ({
           accent="green"
           description={t('editor.publishedDescription', { partial: health.states.partial, draft: health.states.draft })}
           href="/courses"
-          icon="circle-check"
+          icon={CircleCheckIcon}
           label={t('editor.published')}
           value={health.states.published}
         />
@@ -56,7 +64,7 @@ export const EditorDashboard = ({
           description={t('editor.completionDescription')}
           format={{ maximumFractionDigits: 0, style: 'percent' }}
           href="/courses"
-          icon="trending-up"
+          icon={TrendingUpIcon}
           label={t('editor.completion')}
           value={(stats.completionRate ?? 0) / 100}
         />
@@ -67,7 +75,7 @@ export const EditorDashboard = ({
           }
           format={{ maximumFractionDigits: 1 }}
           href="/courses"
-          icon="star"
+          icon={StarIcon}
           label={t('editor.rating')}
           value={stats.averageRating ?? 0}
         />
@@ -102,7 +110,7 @@ export const EditorDashboard = ({
                 variant="area"
               />
             ) : (
-              <DashboardEmpty icon="chart-line" title={t('editor.engagementEmpty')} />
+              <DashboardEmpty icon={ChartLineIcon} title={t('editor.engagementEmpty')} />
             )}
           </CardContent>
         </Card>
@@ -130,7 +138,7 @@ export const EditorDashboard = ({
                 variant="bar"
               />
             ) : (
-              <DashboardEmpty icon="chart-bar" title={t('editor.topEmpty')} />
+              <DashboardEmpty icon={ChartBarIcon} title={t('editor.topEmpty')} />
             )}
           </CardContent>
         </Card>

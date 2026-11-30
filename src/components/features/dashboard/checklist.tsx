@@ -1,6 +1,6 @@
 import { type Route } from 'next'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { CircleCheckIcon, CircleIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Link } from '@/components/ui/link'
@@ -39,10 +39,11 @@ export const DashboardChecklist = ({
         <ul className="divide-y">
           {entries.map(({ action, description, done, href, key, title: label }) => (
             <li className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0" key={key}>
-              <LucideIcon
-                className={cn('size-5 shrink-0', done ? 'text-success-text' : 'text-muted-foreground')}
-                name={done ? 'circle-check' : 'circle'}
-              />
+              {done ? (
+                <CircleCheckIcon className="size-5 shrink-0 text-success-text" />
+              ) : (
+                <CircleIcon className="size-5 shrink-0 text-muted-foreground" />
+              )}
               <div className="min-w-0 flex-1 basis-40">
                 <p className={cn('text-sm font-medium', done && 'text-muted-foreground line-through')}>{label}</p>
                 <p className="text-sm text-muted-foreground">{description}</p>

@@ -11,7 +11,7 @@ import { z } from 'zod'
 
 import { joinOrganizationThroughLink, requestOrganizationAccess } from '@/actions/organizations/join-links'
 import { useInvitationError } from '@/components/features/organization/use-invitation-error'
-import { LucideIcon } from '@/components/icons/lucide'
+import { CircleCheckIcon, InfoIcon, MailCheckIcon } from '@/components/icons/registry'
 import { Banner } from '@/components/ui/banner'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
@@ -90,7 +90,7 @@ export const JoinLinkCard = ({
   if (outcome) {
     return (
       <div className="flex flex-col items-center gap-6 text-center">
-        <StatusMedia icon={outcome === 'sent' ? 'mail-check' : 'circle-check'} tone="success" />
+        <StatusMedia icon={outcome === 'sent' ? MailCheckIcon : CircleCheckIcon} tone="success" />
         <div className="space-y-2">
           <h1 className="type-title text-balance">{t(`${outcome}Title`)}</h1>
           <p className="text-pretty text-muted-foreground">
@@ -171,7 +171,7 @@ export const JoinLinkCard = ({
               )}
             />
             <Banner>
-              <LucideIcon className="mt-0.5 size-4 shrink-0" name="info" />
+              <InfoIcon className="mt-0.5 size-4 shrink-0" />
               <p>{requiresApproval ? t('guestNoteApproval') : t('guestNote')}</p>
             </Banner>
             <Button loading={pending} type="submit" variant="brand">

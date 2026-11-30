@@ -6,8 +6,7 @@ import { useTranslations } from 'next-intl'
 
 import { getCourseAnalytics } from '@/actions/courses/analytics'
 import { useCourse } from '@/components/features/courses/course-editor/context'
-import { LucideIcon } from '@/components/icons/lucide'
-import { type IconName } from '@/components/icons/registry'
+import { ChartNoAxesColumnIcon, StarIcon, TrendingUpIcon, UsersIcon } from '@/components/icons/registry'
 import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { useI18n } from '@/components/providers/i18n'
 import { Banner } from '@/components/ui/banner'
@@ -18,6 +17,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { type CourseAnalyticsStats } from '@/db/queries/course-editing'
 import { SKILL_LEVELS } from '@/db/queries/skill-level-description'
+import { type Icon } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 const RatingBar = ({
@@ -58,16 +58,16 @@ const AnalyticsContent = ({
   const empty = '-'
 
   const statCards: StatCard[] = [
-    { icon: 'users', key: 'enrollments', label: t('analyticsEnrollments'), value: data.enrollmentCount },
-    { icon: 'trending-up', key: 'completions', label: t('analyticsCompletions'), value: data.completionCount },
+    { icon: UsersIcon, key: 'enrollments', label: t('analyticsEnrollments'), value: data.enrollmentCount },
+    { icon: TrendingUpIcon, key: 'completions', label: t('analyticsCompletions'), value: data.completionCount },
     {
-      icon: 'chart-no-axes-column',
+      icon: ChartNoAxesColumnIcon,
       key: 'rate',
       label: t('analyticsCompletionRate'),
       value: `${data.completionRate}%`,
     },
     {
-      icon: 'star',
+      icon: StarIcon,
       key: 'rating',
       label: t('analyticsAvgRating'),
       value: data.avgRating === null ? empty : `${data.avgRating} / 5`,
@@ -88,12 +88,12 @@ const AnalyticsContent = ({
   return (
     <div className="flex flex-col gap-6 p-6">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {statCards.map(({ icon, key, label, value }) => (
+        {statCards.map(({ icon: StatIcon, key, label, value }) => (
           <Card key={key}>
             <CardHeader className="p-3 pb-1.5">
               <div className="flex items-center justify-between">
                 <CardDescription className="text-xs font-medium">{label}</CardDescription>
-                <LucideIcon name={icon} className="size-3 text-muted-foreground" />
+                <StatIcon className="size-3 text-muted-foreground" />
               </div>
             </CardHeader>
             <CardContent className="px-3 pt-0 pb-3">
@@ -162,7 +162,7 @@ const AnalyticsContent = ({
 }
 
 interface StatCard {
-  icon: IconName
+  icon: Icon
   key: string
   label: string
   value: number | string
@@ -219,7 +219,7 @@ export const CourseAnalyticsSheet = ({
         <Tooltip>
           <TooltipTrigger asChild>
             <Button aria-label={t('analyticsSheet')} onClick={handleOpen} size="icon" variant="band-secondary">
-              <LucideIcon name="chart-no-axes-column" />
+              <ChartNoAxesColumnIcon />
             </Button>
           </TooltipTrigger>
           <TooltipContent>{t('analyticsSheet')}</TooltipContent>
@@ -229,7 +229,7 @@ export const CourseAnalyticsSheet = ({
         <SheetContent className="flex flex-col gap-0 overflow-y-auto p-0 max-sm:w-full" side="right">
           <SheetHeader className="border-b px-6 py-4">
             <SheetTitle className="flex items-center gap-2 text-sm">
-              <LucideIcon name="chart-no-axes-column" className="size-4" />
+              <ChartNoAxesColumnIcon className="size-4" />
               {t('analyticsSheet')}
             </SheetTitle>
             <SheetDescription className="text-xs">{t('analyticsSheetDescription')}</SheetDescription>

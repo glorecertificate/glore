@@ -1,4 +1,4 @@
-import { ICONS, type IconName, isIconName } from '@/components/icons/registry'
+import { ICONS, type IconName, isIconName } from '@/components/icons/names'
 import { type IconProps } from '@/lib/types'
 
 const FALLBACK_ICON: IconName = 'circle-help'

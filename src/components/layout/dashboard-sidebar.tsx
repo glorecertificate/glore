@@ -9,7 +9,18 @@ import { useTranslations } from 'next-intl'
 
 import { logout } from '@/actions/auth'
 import { NotificationBell } from '@/components/features/notifications/notification-bell'
-import { LucideIcon } from '@/components/icons/lucide'
+import {
+  ChevronsUpDownIcon,
+  CircleHelpIcon,
+  InfoIcon,
+  LogOutIcon,
+  PaletteIcon,
+  PencilIcon,
+  SearchIcon,
+  SettingsIcon,
+  ShieldUserIcon,
+  XIcon,
+} from '@/components/icons/registry'
 import {
   type NavigationViewer,
   adminSectionHref,
@@ -70,7 +81,7 @@ import { useShortcut } from '@/hooks/use-shortcut'
 import { APP_ROOT } from '@/lib/constants'
 import { isNavigationError } from '@/lib/navigation-error'
 import { SHORTCUTS } from '@/lib/shortcuts'
-import { type IconName } from '@/lib/types'
+import { type Icon } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 const loadSearchCommand = async () => (await import('@/components/layout/search-command')).SearchCommand
@@ -119,7 +130,7 @@ interface PendingCounts {
 interface DashboardSidebarItemProps extends React.ComponentProps<typeof SidebarMenuButton> {
   badge?: number
   exact?: boolean
-  icon?: IconName
+  icon?: Icon
   label: string
   route: Route
 }
@@ -134,7 +145,7 @@ const DashboardSidebarItem = ({
   badge = 0,
   className,
   exact,
-  icon,
+  icon: ItemIcon,
   label,
   onClick,
   route,
@@ -200,7 +211,7 @@ const DashboardSidebarItem = ({
         tooltip={label}
       >
         <Link href={route} keepFresh prefetch={quiet || undefined}>
-          {icon && <LucideIcon name={icon} />}
+          {ItemIcon && <ItemIcon />}
           <span>{label}</span>
           {badge > 0 && <DashboardSidebarBadge count={badge} />}
         </Link>
@@ -264,11 +275,11 @@ const DashboardSidebarMain = ({ pending }: { pending: PendingCounts }) => {
 const DashboardSidebarUserItem = ({
   children,
   href,
-  icon,
+  icon: UserItemIcon,
   onClick,
 }: React.PropsWithChildren<{
   href: Route
-  icon: IconName
+  icon: Icon
   onClick: () => void
 }>) => {
   const pathname = usePathname()
@@ -278,7 +289,7 @@ const DashboardSidebarUserItem = ({
     <Suspense
       fallback={
         <DropdownMenuItem disabled>
-          <LucideIcon name={icon} />
+          <UserItemIcon />
           {children}
         </DropdownMenuItem>
       }
@@ -290,7 +301,7 @@ const DashboardSidebarUserItem = ({
             href === pathname && searchParams.size === 0 && 'pointer-events-none'
           )}
         >
-          <LucideIcon name={icon} />
+          <UserItemIcon />
           {children}
         </DropdownMenuItem>
       </Link>
@@ -376,7 +387,7 @@ const DashboardSidebarUser = ({ organization }: { organization: UserOrganization
                   {user.isAdmin && (
                     <InfoTip
                       className="text-inherit group-aria-expanded/sidebar-user:pointer-events-none! hover:text-inherit data-[state=open]:text-inherit"
-                      icon="shield-user"
+                      icon={ShieldUserIcon}
                       iconClassName="size-3"
                       label={t('adminUser')}
                       nested
@@ -387,7 +398,7 @@ const DashboardSidebarUser = ({ organization }: { organization: UserOrganization
                   {user.isEditor && (
                     <InfoTip
                       className="text-inherit group-aria-expanded/sidebar-user:pointer-events-none! hover:text-inherit data-[state=open]:text-inherit"
-                      icon="pencil"
+                      icon={PencilIcon}
                       iconClassName="size-3"
                       label={t('editorUser')}
                       nested
@@ -407,7 +418,7 @@ const DashboardSidebarUser = ({ organization }: { organization: UserOrganization
                 variant="ghost"
               >
                 <span>
-                  <LucideIcon className="size-4 stroke-sidebar-muted" name="chevrons-up-down" />
+                  <ChevronsUpDownIcon className="size-4 stroke-sidebar-muted" />
                 </span>
               </Button>
             </SidebarMenuButton>
@@ -419,12 +430,12 @@ const DashboardSidebarUser = ({ organization }: { organization: UserOrganization
             sideOffset={4}
           >
             <DropdownMenuGroup>
-              <DashboardSidebarUserItem href="/settings" icon="settings" onClick={onLinkClick}>
+              <DashboardSidebarUserItem href="/settings" icon={SettingsIcon} onClick={onLinkClick}>
                 {t('settings')}
               </DashboardSidebarUserItem>
               <DropdownMenuItem as="div" className="justify-between" variant="flat">
                 <span className="flex items-center gap-2">
-                  <LucideIcon name="palette" />
+                  <PaletteIcon />
                   {tCommon('theme')}
                 </span>
                 <ThemeSwitch />
@@ -432,10 +443,10 @@ const DashboardSidebarUser = ({ organization }: { organization: UserOrganization
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DashboardSidebarUserItem href="/docs" icon="circle-help" onClick={onLinkClick}>
+              <DashboardSidebarUserItem href="/docs" icon={CircleHelpIcon} onClick={onLinkClick}>
                 {t('help')}
               </DashboardSidebarUserItem>
-              <DashboardSidebarUserItem href="/about" icon="info" onClick={onLinkClick}>
+              <DashboardSidebarUserItem href="/about" icon={InfoIcon} onClick={onLinkClick}>
                 {t('about')}
               </DashboardSidebarUserItem>
             </DropdownMenuGroup>
@@ -444,7 +455,7 @@ const DashboardSidebarUser = ({ organization }: { organization: UserOrganization
               <AlertDialog onOpenChange={setLogoutDialogOpen} open={logoutDialogOpen}>
                 <AlertDialogTrigger asChild>
                   <DropdownMenuItem onSelect={e => e.preventDefault()} variant="destructive">
-                    <LucideIcon name="log-out" />
+                    <LogOutIcon />
                     {t('logout')}
                   </DropdownMenuItem>
                 </AlertDialogTrigger>
@@ -502,7 +513,7 @@ const DashboardSidebarSearch = () => {
               onPointerEnter={preloadSearchCommand}
               tooltip={t('trigger')}
             >
-              <LucideIcon name="search" />
+              <SearchIcon />
               <span className="flex flex-1 items-center justify-between">
                 {t('trigger')}
                 <KbdShortcut shortcut={SHORTCUTS.search} />
@@ -540,7 +551,7 @@ const DashboardSidebarClose = () => {
       size="icon"
       variant="ghost"
     >
-      <LucideIcon className="size-4" name="x" />
+      <XIcon className="size-4" />
       <span className="sr-only">{action}</span>
     </Button>
   )

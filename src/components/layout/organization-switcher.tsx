@@ -8,7 +8,14 @@ import { useTranslations } from 'next-intl'
 import { listMyPendingInvitations } from '@/actions/shell/invitations'
 import { LeaveOrganizationDialog } from '@/components/features/organization/leave-organization-dialog'
 import { formatRoleLabel } from '@/components/features/organization/utils'
-import { LucideIcon } from '@/components/icons/lucide'
+import {
+  Building2Icon,
+  CheckIcon,
+  ChevronsUpDownIcon,
+  LogOutIcon,
+  MailIcon,
+  PlusIcon,
+} from '@/components/icons/registry'
 import { showsOrganizationSwitcher } from '@/components/layout/navigation'
 import { useSession } from '@/components/providers/session'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -101,7 +108,7 @@ export const OrganizationSwitcher = () => {
                     <AvatarImage alt={organization.name} src={organization.avatarUrl} />
                   ) : (
                     <span className="text-xs text-muted-foreground">
-                      {organization ? organization.name.slice(0, 2).toUpperCase() : <LucideIcon name="building-2" />}
+                      {organization ? organization.name.slice(0, 2).toUpperCase() : <Building2Icon />}
                     </span>
                   )}
                 </Avatar>
@@ -132,7 +139,7 @@ export const OrganizationSwitcher = () => {
                   {switching ? (
                     <Spinner className="size-4 text-foreground/64" />
                   ) : (
-                    <LucideIcon className="size-4 stroke-foreground/64" name="chevrons-up-down" />
+                    <ChevronsUpDownIcon className="size-4 stroke-foreground/64" />
                   )}
                 </span>
               </Button>
@@ -163,7 +170,7 @@ export const OrganizationSwitcher = () => {
                     </div>
                     {id === organization?.id && (
                       <>
-                        <LucideIcon className="ml-auto size-4 shrink-0 text-brand-text" name="check" />
+                        <CheckIcon className="ml-auto size-4 shrink-0 text-brand-text" />
                         <span className="sr-only">{t('currentOrganization')}</span>
                       </>
                     )}
@@ -180,7 +187,7 @@ export const OrganizationSwitcher = () => {
                     <DropdownMenuItem asChild className="gap-2 p-2" key={id}>
                       <a href={`${OPEN_INVITATION_ROOT}/${id}`} onClick={closeMobile}>
                         <div className="flex size-6 items-center justify-center rounded-md border bg-brand/10">
-                          <LucideIcon className="size-4" name="mail" />
+                          <MailIcon className="size-4" />
                         </div>
                         <div className="grid flex-1 text-left text-sm leading-tight">
                           <span className="truncate font-semibold">{organizationName}</span>
@@ -198,7 +205,7 @@ export const OrganizationSwitcher = () => {
             <DropdownMenuItem asChild className="gap-2 p-2">
               <Link href={REGISTER_ROOT} onClick={closeMobile}>
                 <div className="flex size-6 items-center justify-center rounded-md border bg-background">
-                  <LucideIcon className="size-4" name="plus" />
+                  <PlusIcon className="size-4" />
                 </div>
                 <div className="font-normal text-muted-foreground">{t('registerOrganization')}</div>
               </Link>
@@ -206,7 +213,7 @@ export const OrganizationSwitcher = () => {
             {canLeave && organization && (
               <DropdownMenuItem className="gap-2 p-2" onSelect={() => setLeaveOpen(true)} variant="destructive">
                 <div className="flex size-6 items-center justify-center rounded-md border border-destructive/20 bg-destructive/20">
-                  <LucideIcon className="size-3.5 text-destructive" name="log-out" />
+                  <LogOutIcon className="size-3.5 text-destructive" />
                 </div>
                 <div className="font-normal">{t('leaveOrganizationItem', { name: organization.name })}</div>
               </DropdownMenuItem>

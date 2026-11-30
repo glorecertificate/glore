@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { CheckIcon, LockIcon } from '@/components/icons/registry'
 import { Link } from '@/components/ui/link'
 import { type CourseAccess, type CourseOverview } from '@/db/queries/learning'
 import { cn } from '@/lib/utils'
@@ -33,7 +33,7 @@ export const PlayerOutline = ({
                 lesson.status !== 'completed' && !current && 'bg-muted text-muted-foreground'
               )}
             >
-              {lesson.status === 'completed' ? <LucideIcon className="size-3.5" name="check" /> : index + 1}
+              {lesson.status === 'completed' ? <CheckIcon className="size-3.5" /> : index + 1}
             </span>
             <span className="min-w-0 grow truncate">{lesson.title}</span>
             <span className="sr-only">{t(`status.${lesson.status}`)}</span>
@@ -58,7 +58,7 @@ export const PlayerOutline = ({
                 title={tPlayer('locked')}
               >
                 {body}
-                <LucideIcon aria-hidden className="size-3.5 shrink-0" name="lock" />
+                <LockIcon aria-hidden className="size-3.5 shrink-0" />
                 <span className="sr-only">{tPlayer('locked')}</span>
               </span>
             )}

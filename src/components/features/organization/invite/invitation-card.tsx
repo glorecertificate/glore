@@ -15,7 +15,7 @@ import {
   signInToAcceptInvitation,
 } from '@/actions/organizations/invitee'
 import { useInvitationError } from '@/components/features/organization/use-invitation-error'
-import { LucideIcon } from '@/components/icons/lucide'
+import { MailCheckIcon, TriangleAlertIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import {
   AlertDialog,
@@ -209,7 +209,7 @@ export const InvitationCard = ({
         {view === 'mismatch' && (
           <>
             <Banner role="alert" variant="warning">
-              <LucideIcon className="mt-0.5 size-4 shrink-0" name="triangle-alert" />
+              <TriangleAlertIcon className="mt-0.5 size-4 shrink-0" />
               <div className="space-y-1">
                 <p className="font-medium">{t('mismatchTitle')}</p>
                 <p>{t('mismatchDescription', { current: currentEmail ?? '', email })}</p>
@@ -279,7 +279,7 @@ export const InvitationCard = ({
                 <p className="text-sm text-muted-foreground">{t('proofDescription', { email })}</p>
                 {proofSent && (
                   <Banner variant="success">
-                    <LucideIcon className="mt-0.5 size-4 shrink-0" name="mail-check" />
+                    <MailCheckIcon className="mt-0.5 size-4 shrink-0" />
                     <p>{t('proofSent', { email })}</p>
                   </Banner>
                 )}

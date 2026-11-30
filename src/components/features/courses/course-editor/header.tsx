@@ -12,7 +12,7 @@ import { CourseBarTitle } from '@/components/features/courses/course-editor/bar-
 import { normalizeContent, useCourse } from '@/components/features/courses/course-editor/context'
 import { CourseHeading } from '@/components/features/courses/course-editor/heading'
 import { type QuizIssue, raiseQuizIssue } from '@/components/features/courses/course-editor/quiz-issue'
-import { LucideIcon } from '@/components/icons/lucide'
+import { ChartNoAxesColumnIcon, EllipsisIcon, EyeIcon, EyeOffIcon, SettingsIcon } from '@/components/icons/registry'
 import { DashboardHeader } from '@/components/layout/dashboard-header'
 import { useI18n } from '@/components/providers/i18n'
 import {
@@ -52,21 +52,21 @@ const CourseMenu = ({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button aria-label={t('moreActions')} size="icon" variant="band-secondary">
-          <LucideIcon name="ellipsis" />
+          <EllipsisIcon />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-56">
         <DropdownMenuItem onSelect={onSettings}>
-          <LucideIcon aria-hidden name="settings" />
+          <SettingsIcon aria-hidden />
           {tCourseCommon('settings')}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={onAnalytics}>
-          <LucideIcon aria-hidden name="chart-no-axes-column" />
+          <ChartNoAxesColumnIcon aria-hidden />
           {t('analyticsSheet')}
         </DropdownMenuItem>
         {onUnpublish && (
           <DropdownMenuItem onSelect={onUnpublish}>
-            <LucideIcon aria-hidden name="eye-off" />
+            <EyeOffIcon aria-hidden />
             {t('unpublish')}
           </DropdownMenuItem>
         )}
@@ -223,7 +223,7 @@ export const CourseHeader = () => {
                       <TooltipTrigger asChild>
                         <Button aria-label={tEditor('previewAsLearner')} asChild size="icon" variant="band-secondary">
                           <Link href={previewHref}>
-                            <LucideIcon name="eye" />
+                            <EyeIcon />
                           </Link>
                         </Button>
                       </TooltipTrigger>
@@ -272,27 +272,27 @@ export const CourseHeader = () => {
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button aria-label={t('moreActions')} size="icon" variant="band-secondary">
-                          <LucideIcon name="ellipsis" />
+                          <EllipsisIcon />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="min-w-56">
                         <DropdownMenuItem onSelect={() => setSettingsOpen(true)}>
-                          <LucideIcon aria-hidden name="settings" />
+                          <SettingsIcon aria-hidden />
                           {tCourseCommon('settings')}
                         </DropdownMenuItem>
                         <DropdownMenuItem onSelect={() => setAnalyticsOpen(true)}>
-                          <LucideIcon aria-hidden name="chart-no-axes-column" />
+                          <ChartNoAxesColumnIcon aria-hidden />
                           {t('analyticsSheet')}
                         </DropdownMenuItem>
                         <DropdownMenuItem asChild>
                           <Link href={previewHref}>
-                            <LucideIcon aria-hidden name="eye" />
+                            <EyeIcon aria-hidden />
                             {tEditor('previewAsLearner')}
                           </Link>
                         </DropdownMenuItem>
                         {isPublished && (
                           <DropdownMenuItem onSelect={onUnpublish}>
-                            <LucideIcon aria-hidden name="eye-off" />
+                            <EyeOffIcon aria-hidden />
                             {t('unpublish')}
                           </DropdownMenuItem>
                         )}

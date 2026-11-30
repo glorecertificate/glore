@@ -4,7 +4,7 @@ import { useId, useState } from 'react'
 
 import { useTranslations } from 'next-intl'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { SlidersHorizontalIcon, XIcon } from '@/components/icons/registry'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -238,7 +238,7 @@ export const FilterRailToolbar = ({
             size="sm"
             variant="outline"
           >
-            <LucideIcon name="sliders-horizontal" />
+            <SlidersHorizontalIcon />
             {t('filters')}
             {count > 0 && (
               <Badge className="-mr-1" count={count} variant="brand">
@@ -294,7 +294,7 @@ export const FilterRailChips = ({ groups }: Pick<FilterRailProps, 'groups'>) => 
             type="button"
           >
             {`${group.label}: ${label}`}
-            <LucideIcon className="size-3.5" name="x" />
+            <XIcon className="size-3.5" />
           </button>
         </li>
       ))}

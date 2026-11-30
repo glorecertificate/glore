@@ -6,7 +6,7 @@ import { useFieldArray, useFormContext, useWatch } from 'react-hook-form'
 import { FieldError } from '@/components/features/certificates/field-error'
 import { meetsActivityRule } from '@/components/features/certificates/rules'
 import { MAX_CERTIFICATE_TASKS, MAX_TASK_LENGTH } from '@/components/features/certificates/schemas'
-import { LucideIcon } from '@/components/icons/lucide'
+import { PlusIcon, XIcon } from '@/components/icons/registry'
 import { Banner } from '@/components/ui/banner'
 import { Button } from '@/components/ui/button'
 import { DatePicker } from '@/components/ui/date-picker'
@@ -167,7 +167,7 @@ export const TaskFields = ({ description }: { description?: string }) => {
                         type="button"
                         variant="ghost"
                       >
-                        <LucideIcon name="x" />
+                        <XIcon />
                       </Button>
                     </div>
                   </div>
@@ -181,7 +181,7 @@ export const TaskFields = ({ description }: { description?: string }) => {
       <Button
         className="self-start text-action-text"
         disabled={fields.length >= MAX_CERTIFICATE_TASKS}
-        icon="plus"
+        icon={<PlusIcon />}
         onClick={() => append({ text: '' })}
         size="text"
         type="button"

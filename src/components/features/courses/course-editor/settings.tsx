@@ -13,6 +13,7 @@ import { courseIconVariants } from '@/components/features/courses/course-list/ic
 import { GroupFieldTranslate } from '@/components/features/courses/skill-framework/group-field-translate'
 import { GroupLanguageTabs } from '@/components/features/courses/skill-framework/group-language-tabs'
 import { LucideIcon } from '@/components/icons/lucide'
+import { CircleCheckIcon, Link2Icon, LoaderCircleIcon, XIcon } from '@/components/icons/registry'
 import { useI18n } from '@/components/providers/i18n'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
@@ -230,7 +231,7 @@ export const CourseSettings = ({
                       variant="ghost"
                       onClick={() => form.setValue('icon', null, { shouldDirty: true })}
                     >
-                      <LucideIcon name="x" className="size-3.5" />
+                      <XIcon className="size-3.5" />
                     </Button>
                   )}
                 </div>
@@ -324,11 +325,11 @@ export const CourseSettings = ({
                     />
                     <InputGroupAddon align="inline-end">
                       {slugStatus === 'checking' ? (
-                        <LucideIcon name="loader-circle" className="animate-spin text-muted-foreground" />
+                        <LoaderCircleIcon className="animate-spin text-muted-foreground" />
                       ) : slugStatus === 'available' ? (
-                        <LucideIcon name="circle-check" className="text-success-text" />
+                        <CircleCheckIcon className="text-success-text" />
                       ) : (
-                        <LucideIcon name="link-2" className="cursor-default" />
+                        <Link2Icon className="cursor-default" />
                       )}
                     </InputGroupAddon>
                   </InputGroup>

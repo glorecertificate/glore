@@ -2,7 +2,7 @@
 
 import { type Route } from 'next'
 
-import { LucideIcon } from '@/components/icons/lucide'
+import { Building2Icon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Globe, type GlobeColorOptions } from '@/components/ui/globe'
 import { Link } from '@/components/ui/link'
@@ -46,7 +46,7 @@ export const DashboardHero = ({
           <div className="text-base text-pretty text-muted-foreground">{subtitle}</div>
           {organization && (
             <p className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
-              <LucideIcon className="size-3.5 shrink-0" name="building-2" />
+              <Building2Icon className="size-3.5 shrink-0" />
               <span className="truncate">{organization}</span>
             </p>
           )}

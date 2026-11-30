@@ -14,6 +14,16 @@ Course authoring, the AI writing assistant, content and interface translation, a
 - Publication states: archived, draft, partial, published.
 - Course types: `intro` (all members, not skill-linked, no assessment), `skill` (volunteers, counts toward certification, has assessment), `learner` (learners, not skill-linked, no assessment).
 
+### Editor writes
+
+- `upsertLessons`, `upsertQuestions`, `upsertQuestionOptions`, `upsertEvaluations`, and `upsertAssessment` (`actions/courses/management.ts`) parse their input with the strict schemas in `db/queries/course-write.ts` before any write. An unknown key, a bad type, or more than 200 rows answers `INVALID_INPUT`.
+- Allow-lists: lesson `id?`, `courseId`, `title`, `content?`, `sortOrder`. Question `id?`, `lessonId`, `description`, `explanation?`. Option `id?`, `questionId`, `content`, `isCorrect`. Evaluation `id?`, `lessonId`, `description`. Assessment `id?`, `lessonId`, `description?`. A non-positive `id` (`tempId()`) inserts.
+- An update matches `id` and the parent id (`courseId`, `lessonId`, `questionId`) together and never sets the parent. A row outside its parent rolls the batch back and answers `NOT_FOUND`, so rows never move between courses.
+- Text fields are partial `en`, `es`, `it` records. Lesson content is a list of Plate nodes per locale, with any node type.
+- `hasUnsafeUrl` walks every `url`, `href`, and `src` string in the content. A scheme other than `http`, `https`, `mailto`, or `tel` is rejected (case, tabs, and leading control characters ignored). Relative paths, `//host`, `#fragments`, and `?query` stay valid.
+- The check runs on write only. Plate also drops unsafe link `href`s at render (`allowedSchemes` in `getLinkAttributes`), but not media `src`.
+- The course save in `course-editor/context.tsx` throws the returned `error`. `createCourse` and `updateCourse` keep their own column omit lists.
+
 ## AI writing assistant
 
 - The Plate.js editor offers slash commands (`/api/v1/ai/command`: generate, improve, summarize, translate).

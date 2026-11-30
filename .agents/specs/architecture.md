@@ -67,7 +67,7 @@ src/
 │   │                   #   content-translations, courses, docs, enums, helpers, index, message-overrides, notifications, organizations, progress,
 │   │                   #   rate-limits, regions, relations, sessions, skill-groups, skill-level-descriptions, teams, users, verifications
 │   ├── queries/        # parse* per table (pure, NO @/db/client import): activity-event, admin-audit, admin-certificate, admin-overview, admin-user, certificate,
-│   │                   #   course, content-translation, course-editing (details, coverage, analytics), doc, learning (overview, learner lesson DTO), lesson, message-override, notification, onboarding,
+│   │                   #   course, content-translation, course-editing (details, coverage, analytics), course-write (editor write schemas, URL guard), doc, learning (overview, learner lesson DTO), lesson, message-override, notification, onboarding,
 │   │                   #   organization (flattens organization_profiles), organization-application (zod schema), organization-insights (checklist, pipeline, activity parsers), skill-level-description, user
 │   └── mutations/      # Server-only write primitives ('server-only', no 'use server'):
 │                       #   activity-event.ts, app-settings.ts, certificate.ts, content-translation.ts, course.ts, impersonation.ts, invitation.ts, learning.ts, message-override.ts, moderation.ts, organization.ts, skill-group.ts, skill-level-description.ts, team-invitation.ts, user.ts

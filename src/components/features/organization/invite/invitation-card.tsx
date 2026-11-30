@@ -33,7 +33,7 @@ import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { PasswordInput } from '@/components/ui/password-input'
 import { toast } from '@/components/ui/toast'
-import { type OrganizationMembershipRole, timestampMillis } from '@/db/queries/organization'
+import { timestampMillis } from '@/db/queries/organization'
 import { useResetOnHide } from '@/hooks/use-reset-on-hide'
 import { APP_ROOT, AUTH_ROOT } from '@/lib/constants'
 import { isNavigationError } from '@/lib/navigation-error'
@@ -52,7 +52,7 @@ interface InvitationCardProps {
   message: string | null
   organization: { avatarUrl: string | null; name: string }
   proof?: string
-  role: OrganizationMembershipRole
+  roleLabel: string
   token: string
   view: InvitationView
 }
@@ -65,14 +65,13 @@ export const InvitationCard = ({
   message,
   organization,
   proof,
-  role,
+  roleLabel,
   token,
   view,
 }: InvitationCardProps) => {
   const { locale } = useI18n()
   const router = useRouter()
   const t = useTranslations('Invite')
-  const tRoles = useTranslations('Organization')
   const errorMessage = useInvitationError()
   const [pending, setPending] = useState<Pending | null>(null)
   const [password, setPassword] = useState('')
@@ -82,7 +81,6 @@ export const InvitationCard = ({
 
   useResetOnHide(() => setPassword(''))
 
-  const roleLabel = tRoles(`role_${role}`)
   const expires = new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(new Date(timestampMillis(expiresAt)))
   const busy = pending !== null
 

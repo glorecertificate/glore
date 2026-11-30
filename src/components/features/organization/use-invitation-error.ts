@@ -8,7 +8,7 @@ const isInvitationCode = (code: string | null | undefined): code is InvitationEr
   (INVITATION_ERROR_CODES as readonly string[]).includes(code ?? '')
 
 export const useInvitationError = () => {
-  const t = useTranslations('Invitations')
+  const t = useTranslations('Invitations.errors')
 
-  return (code?: string | null) => (isInvitationCode(code) ? t(`error_${code}`) : t('error_generic'))
+  return (code?: string | null) => (isInvitationCode(code) ? t(code) : t('generic'))
 }

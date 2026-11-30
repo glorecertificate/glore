@@ -17,7 +17,6 @@ import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { toast } from '@/components/ui/toast'
-import { type OrganizationMembershipRole } from '@/db/queries/organization'
 import { APP_ROOT, AUTH_ROOT, EMAIL_REGEX } from '@/lib/constants'
 
 import { OrganizationBadge } from './organization-badge'
@@ -29,16 +28,22 @@ interface JoinLinkCardProps {
   email?: string
   organization: { avatarUrl: string | null; name: string }
   requiresApproval: boolean
-  role: OrganizationMembershipRole
+  roleLabel: string
   signedIn: boolean
   token: string
 }
 
-export const JoinLinkCard = ({ email, organization, requiresApproval, role, signedIn, token }: JoinLinkCardProps) => {
+export const JoinLinkCard = ({
+  email,
+  organization,
+  requiresApproval,
+  roleLabel,
+  signedIn,
+  token,
+}: JoinLinkCardProps) => {
   const locale = useLocale()
   const router = useRouter()
   const t = useTranslations('JoinLink')
-  const tRoles = useTranslations('Organization')
   const errorMessage = useInvitationError()
   const [pending, setPending] = useState(false)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
@@ -54,8 +59,6 @@ export const JoinLinkCard = ({ email, organization, requiresApproval, role, sign
     mode: 'onTouched',
     resolver: zodResolver(formSchema),
   })
-
-  const roleLabel = tRoles(`role_${role}`)
 
   const handleJoin = async () => {
     setPending(true)

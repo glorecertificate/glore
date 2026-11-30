@@ -1,5 +1,7 @@
 import { Suspense } from 'react'
 
+import { getTranslations } from 'next-intl/server'
+
 import { getAuthUser } from '@/actions/auth'
 import { getInviteLinkPreview } from '@/actions/organizations/previews'
 import { AuthMain } from '@/components/features/auth/auth-frame'
@@ -18,7 +20,7 @@ export const generateMetadata = () =>
   })
 
 const JoinContent = async ({ params }: { params: PageProps<'/join/[token]'>['params'] }) => {
-  const [{ token }, user] = await Promise.all([params, getAuthUser()])
+  const [{ token }, user, tRoles] = await Promise.all([params, getAuthUser(), getTranslations('Organization')])
   const link = await getInviteLinkPreview(token, user?.id)
   const signedIn = Boolean(user)
 
@@ -34,7 +36,7 @@ const JoinContent = async ({ params }: { params: PageProps<'/join/[token]'>['par
       email={user?.email}
       organization={link.organization}
       requiresApproval={link.requiresApproval}
-      role={link.role}
+      roleLabel={tRoles(`role_${link.role}`)}
       signedIn={signedIn}
       token={token}
     />

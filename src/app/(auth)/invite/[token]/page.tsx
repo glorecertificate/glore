@@ -1,5 +1,7 @@
 import { Suspense } from 'react'
 
+import { getTranslations } from 'next-intl/server'
+
 import { getAuthUser } from '@/actions/auth'
 import { getInvitationPreview } from '@/actions/organizations/previews'
 import { AuthMain } from '@/components/features/auth/auth-frame'
@@ -28,7 +30,11 @@ const InviteContent = async ({
 }) => {
   const [{ token }, { proof }] = await Promise.all([params, searchParams])
   const proofValue = typeof proof === 'string' ? proof : undefined
-  const [user, invitation] = await Promise.all([getAuthUser(), getInvitationPreview(token, proofValue)])
+  const [user, invitation, tRoles] = await Promise.all([
+    getAuthUser(),
+    getInvitationPreview(token, proofValue),
+    getTranslations('Organization'),
+  ])
   const signedIn = Boolean(user)
 
   if (!invitation) return <InvitationStatus signedIn={signedIn} status="invalid" />
@@ -44,7 +50,7 @@ const InviteContent = async ({
     inviterName: invitation.inviterName,
     message: invitation.message,
     organization: invitation.organization,
-    role: invitation.role,
+    roleLabel: tRoles(`role_${invitation.role}`),
     token,
   }
 

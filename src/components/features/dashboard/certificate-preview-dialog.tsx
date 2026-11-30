@@ -1,9 +1,11 @@
 'use client'
 
+import dynamic from 'next/dynamic'
+
 import { useTranslations } from 'next-intl'
 
-import { CertificatePreview } from '@/components/features/certificates/certificate-preview'
 import { EyeIcon } from '@/components/icons/registry'
+import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -14,6 +16,11 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { type Certificate } from '@/db/queries/certificate'
+
+const CertificatePreview = dynamic(
+  async () => (await import('@/components/features/certificates/certificate-preview')).CertificatePreview,
+  { loading: () => <LoadingFallback className="aspect-595/842 w-full" /> }
+)
 
 export const CertificatePreviewDialog = ({ certificate }: { certificate: Certificate }) => {
   const t = useTranslations('Dashboard.journey')

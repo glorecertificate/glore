@@ -1920,7 +1920,8 @@
       "rejected": "{actor} rejected the request",
       "withdrawn": "Withdrawn by the volunteer",
       "approved": "Approved by {actor}",
-      "revoked": "Revoked by {actor}"
+      "revoked": "Revoked by {actor}",
+      "corrected": "Corrected by {actor}"
     },
     "makeFeatured": "Feature on public profile",
     "featured": "This is now your featured certificate, the one your public profile shows.",
@@ -2029,6 +2030,7 @@
     "publicNotFoundMessage": "This profile does not exist or is not public.",
     "publicVerified": "Verified certificate",
     "publicIssuedBy": "Issued by GloRe Certificate",
+    "publicCorrectedOn": "Corrected on {date}",
     "publicScanToVerify": "Scan to verify",
     "publicJoinTitle": "Earn your own certificate",
     "publicJoinDescription": "Join the GloRe Network, complete the skill courses, and receive a certificate that anyone can verify.",
@@ -2215,11 +2217,14 @@
     "code": "Certificate code",
     "copyCode": "Copy verification code",
     "issued": "Issue date",
+    "version": "Version",
+    "versionValue": "{version}, corrected on {date}",
     "signatory": "Signed by",
     "qrLabel": "QR code of this verification page",
     "credentialName": "GloRe certificate of {name}",
     "ogDescription": "Certificate of {name} for volunteering with {org}. Check it on GloRe.",
     "validDetail": "Issued on {date} and verified by GloRe",
+    "correctedDetail": "Corrected on {date}. The code stays the same.",
     "volunteerAt": "Volunteer at {organization}",
     "lookupAgain": "Check another code"
   },
@@ -2332,7 +2337,9 @@
     "headingHighlight": "soft skills",
     "headingAfter": " have been demonstrated by the volunteer:",
     "level": "level:",
-    "verify": "Verify this certificate"
+    "verify": "Verify this certificate",
+    "version": "Version",
+    "correctedOn": "corrected on"
   },
   "Organization": {
     "title": "Organization",
@@ -2544,6 +2551,7 @@
     "activity_certificate_approved": "{tutor} approved {target}'s certificate",
     "activity_certificate_rejected": "{actor} rejected {target}'s request",
     "activity_certificate_revoked": "{actor} revoked {target}'s certificate",
+    "activity_certificate_corrected": "{actor} corrected {target}'s certificate",
     "activity_certificate_withdrawn": "{target} withdrew a certificate request",
     "activity_certificate_review_reminder": "Reminder sent to {tutor} about {target}'s request",
     "activity_certificate_review_escalated": "The review of {target}'s request is overdue",
@@ -3233,6 +3241,7 @@
         "account_reinstated": "{actor} lifted the suspension of <link>{target}</link>",
         "account_suspended": "{actor} suspended <link>{target}</link>",
         "certificate_revoked": "{actor} revoked certificate <link>{target}</link>",
+        "certificate_corrected": "{actor} corrected certificate <link>{target}</link>",
         "impersonation_started": "{actor} started viewing the platform as <link>{target}</link>",
         "impersonation_stopped": "{actor} stopped viewing the platform as <link>{target}</link>",
         "messages_published": "{actor} published <link>{target}</link>",
@@ -3551,12 +3560,16 @@
     "certificate/decision": {
       "subject_rejected": "Your certificate request was not approved",
       "subject_revoked": "Your certificate was revoked",
+      "subject_corrected": "Your certificate was corrected",
       "preview_rejected": "Your tutor did not approve your GloRe certificate request.",
       "preview_revoked": "Your GloRe certificate was revoked.",
+      "preview_corrected": "Your GloRe certificate was corrected.",
       "intro_rejected": "Your tutor did not approve your certificate request.",
       "intro_revoked": "Your certificate was revoked.",
+      "intro_corrected": "Your certificate was corrected.",
       "details_rejected": "The reason is below. After you address it, you can send a new request.",
       "details_revoked": "It stays in your list of certificates marked as revoked, and its verification page now shows the revocation.",
+      "details_corrected": "Its code and verification link stay the same. The verification page and the PDF now show the corrected details.",
       "reasonLabel": "Reason",
       "button": "View details",
       "footer": "You receive this email because you requested a certificate on GloRe."
@@ -4159,6 +4172,10 @@
       "certificate_revoked": {
         "title": "A certificate was revoked",
         "body": "Open it to read the reason."
+      },
+      "certificate_corrected": {
+        "title": "A certificate was corrected",
+        "body": "Open it to see the new version."
       },
       "certificate_withdrawn": {
         "title": "A certificate request was withdrawn",

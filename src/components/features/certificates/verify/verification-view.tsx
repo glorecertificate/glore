@@ -57,6 +57,11 @@ export const VerificationView = async ({ verification }: { verification: ActiveV
                   : t('revokedMessage')
                 : t('validDetail', { date: dateFormatter.format(new Date(verification.issuedAt)) })}
             </p>
+            {verification.correction && (
+              <p className="text-sm text-muted-foreground">
+                {t('correctedDetail', { date: dateFormatter.format(new Date(verification.correction.correctedAt)) })}
+              </p>
+            )}
           </div>
           {!revoked && verification.documentUrl && (
             <Button
@@ -166,6 +171,17 @@ export const VerificationView = async ({ verification }: { verification: ActiveV
               <DescriptionTerm>{t('issued')}</DescriptionTerm>
               <DescriptionDetails>{dateFormatter.format(new Date(verification.issuedAt))}</DescriptionDetails>
             </DescriptionItem>
+            {verification.correction && (
+              <DescriptionItem>
+                <DescriptionTerm>{t('version')}</DescriptionTerm>
+                <DescriptionDetails>
+                  {t('versionValue', {
+                    date: dateFormatter.format(new Date(verification.correction.correctedAt)),
+                    version: verification.correction.version,
+                  })}
+                </DescriptionDetails>
+              </DescriptionItem>
+            )}
             {!revoked && organization.legalRepresentative && (
               <DescriptionItem>
                 <DescriptionTerm>{t('signatory')}</DescriptionTerm>

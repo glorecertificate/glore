@@ -21,7 +21,7 @@ export type AuditCategory = (typeof AUDIT_CATEGORIES)[number]
 
 export const AUDIT_ACTIONS = {
   access: ['team.invited', 'team.role_changed'],
-  certificates: ['certificate.revoked'],
+  certificates: ['certificate.corrected', 'certificate.revoked'],
   content: ['content.translation_reviewed', 'course.locale_published', 'doc.locale_published', 'skill_group.updated'],
   impersonation: ['impersonation.started', 'impersonation.stopped'],
   legal: ['legal.version_published', 'legal.accepted'],

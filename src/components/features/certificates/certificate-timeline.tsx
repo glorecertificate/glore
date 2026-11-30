@@ -14,6 +14,7 @@ const TIMELINE_ACTIONS = [
   'assigned',
   'changes_requested',
   'claimed',
+  'corrected',
   'rejected',
   'resubmitted',
   'revoked',

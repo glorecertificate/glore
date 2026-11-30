@@ -51,9 +51,11 @@ export interface CertificateSnapshot {
     name: IntlJsonb
     statement?: string | null
   }[]
+  correctedAt?: string
   issuedAt: string
   labels?: CertificatePdfLabels
   language: string
+  version?: number
 }
 
 type CertificateSection = 'experience' | 'personal' | 'skills' | 'tasks'
@@ -96,6 +98,8 @@ export const certificates = pgTable(
     revokedReason: text(),
     withdrawnAt: timestamp({ mode: 'string' }),
     issuedAt: timestamp({ mode: 'string' }),
+    version: integer().notNull().default(1),
+    correctedAt: timestamp({ mode: 'string' }),
     createdAt: timestamp({ mode: 'string' }).defaultNow().notNull(),
     updatedAt: timestamp({ mode: 'string' })
       .defaultNow()
@@ -165,6 +169,29 @@ export const certificateReviews = pgTable(
     levelCheck('certificate_reviews_score_evidence_check', 'score_evidence'),
     levelCheck('certificate_reviews_score_reflection_check', 'score_reflection'),
     levelCheck('certificate_reviews_score_growth_check', 'score_growth'),
+  ]
+)
+
+export const certificateCorrections = pgTable(
+  'certificate_corrections',
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    certificateId: integer()
+      .notNull()
+      .references(() => certificates.id, { onDelete: 'cascade' }),
+    version: integer().notNull(),
+    correctedById: text().references(() => users.id, { onDelete: 'set null' }),
+    reason: text().notNull(),
+    fields: text()
+      .array()
+      .default(sql`'{}'::text[]`)
+      .notNull(),
+    previousSnapshot: jsonb().$type<CertificateSnapshot>().notNull(),
+    createdAt: timestamp({ mode: 'string' }).defaultNow().notNull(),
+  },
+  table => [
+    uniqueIndex('certificate_corrections_certificate_id_version_key').on(table.certificateId, table.version),
+    index('certificate_corrections_corrected_by_id_idx').on(table.correctedById),
   ]
 )
 

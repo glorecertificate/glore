@@ -14,6 +14,7 @@ import { type SkillLevel } from '@/db/queries/skill-level-description'
 import {
   type CertificateSnapshot,
   activityEvents,
+  certificateCorrections,
   certificateReviews,
   certificateSkills,
   certificates,
@@ -610,4 +611,49 @@ export const recordCertificateRevocation = async (tx: Transaction, { id, reason,
   })
   if (next) await tx.update(certificates).set({ isDefault: true }).where(eq(certificates.id, next.id))
   return revoked
+}
+
+interface CorrectParams {
+  correctedById: string
+  documentUrl: string
+  expectedVersion: number
+  fields: string[]
+  id: number
+  previousSnapshot: CertificateSnapshot
+  reason: string
+  snapshot: CertificateSnapshot
+}
+
+export const recordCertificateCorrection = async (
+  tx: Transaction,
+  { correctedById, documentUrl, expectedVersion, fields, id, previousSnapshot, reason, snapshot }: CorrectParams
+) => {
+  const version = expectedVersion + 1
+  const { activity } = snapshot
+  const [row] = await tx
+    .update(certificates)
+    .set({
+      activityDuration: activity.duration,
+      activityEndDate: activity.endDate,
+      activityLocation: activity.location,
+      activityStartDate: activity.startDate,
+      correctedAt: snapshot.correctedAt ?? now(),
+      documentUrl,
+      snapshot,
+      tasks: activity.tasks,
+      version,
+    })
+    .where(and(eq(certificates.id, id), eq(certificates.status, 'approved'), eq(certificates.version, expectedVersion)))
+    .returning()
+  if (!row?.userId) throw new CertificateError('CONFLICT', 'Certificate changed before the correction could be saved')
+
+  await tx.insert(certificateCorrections).values({
+    certificateId: id,
+    correctedById,
+    fields,
+    previousSnapshot,
+    reason,
+    version,
+  })
+  return { ...row, userId: row.userId }
 }

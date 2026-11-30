@@ -61,6 +61,16 @@ draft -> submitted -> in_review -> approved -> revoked
 - Revocation clears `documentUrl` in its transaction and deletes the PDF object from R2 after the commit (`r2DeleteQuietly`), and the latest approved certificate becomes the default.
 - A failed delete is logged and never undoes the revoke. The orphan sweeper removes the object later, because it treats the PDF of a revoked certificate as unreferenced.
 
+### Correction
+
+- Org managers, platform admins, and the tutor who approved it (while still a tutor of the org) correct an `approved` certificate with `correctCertificate` (`actions/certificates/correction.ts`). The holder cannot, and `canCorrectCertificate` (`helpers.ts`) is the gate.
+- Editable: holder name, birthday, birth place, nationality, activity dates, hours, location, and tasks. Skills, levels, descriptions, organization, signatory, and issue date stay locked, because `certificateCorrectionSchema` is strict.
+- It needs a reason of 10 or more characters, rechecks the activity rule, and refuses unchanged details.
+- The code stays. `version` goes up and `correctedAt` is set on the row and the snapshot. `certificate_corrections` keeps the replaced snapshot, the changed fields, the author, and the reason.
+- The new PDF uploads to `certificates/{handle}-v{version}-{random}.pdf` before the transaction, so each attempt owns its key, and is deleted again if the transaction fails. The update matches the expected `version`, so of two corrections of one version only the first commits and the other fails with `CONFLICT`. The old object is deleted after the commit.
+- `certificate.corrected` notifies the holder in-app and by email (`certificate/decision`, kind `corrected`) and the managers in-app. The admin audit lists it under certificates.
+- The PDF, the verify page, and the public profile show the version and the correction date. The public profile shows the holder name of the snapshot.
+
 ### Blind level choice
 
 - Levels are the `skill_level` enum: `intermediate`, `good`, `advanced`. There is no lower level and no "none of these" option.
@@ -120,15 +130,7 @@ draft -> submitted -> in_review -> approved -> revoked
 
 ### Tutor queue
 
-- Route: `/certificates`, for tutors.
-- One `DataTable` with the `FilterRail`. The Queue facet (with counts) selects assigned to me (open), unassigned (org pool, self-claim), or completed.
-- The band holds Start next review, which opens the oldest assigned request.
-- Search and the status and waiting-time filters are nuqs params (`tab`, `q`, `status`, `age`) in a `FilterBar` with Clear filters. `/` focuses the search.
-- A filtered empty table shows its own "No matches" state.
-- Claim is optimistic: the row leaves the unassigned tab at once and returns with an error toast if the claim fails.
-- The unassigned tab uses `DataTable` row selection: selected rows show a count and a "Claim N reviews" bulk action, and the table announces the count. The organization table shows a spinner while it loads.
-- The age badge (`StatusBadge`: neutral, then warning at 3 days, danger at 7, `reviewReminderDays`) counts days since `submittedAt`. The tutor dashboard rows use the same badge.
-- `changes_requested` rows show "waiting for volunteer".
+- Route: `/certificates`, for tutors. Queue facets, filters, claim, bulk claim, and the age badge: `.agents/references/screens/certificates.md`, "Tutor queue".
 
 ### Review workspace
 
@@ -147,13 +149,7 @@ draft -> submitted -> in_review -> approved -> revoked
 
 ### Organization pipeline
 
-- `OrganizationCertificates` (in `features/certificates`) shows four `StatCard`s: submitted, in review, changes requested, approved.
-- It has search and status and reviewer filters held in local state (no URL params, so it can sit in a tab).
-- It has a `DataTable` with reassign, revoke, and view per row.
-- Props: `certificates` from `listOrganizationCertificates(orgId)` (non-draft; org admins, representatives, and platform admins only) and `tutors` from `listOrgTutors(orgId)`.
-- `/certificates` mounts it for the active org's admins and representatives.
-- The organization tab and `/admin/certificates?org=ID` embed it through `OrganizationCertificatesPanel`.
-- Platform admins reach `/certificates/[id]`, because the `canEdit` guard in the route layout lets admins through. `/certificates` redirects them to `/admin/certificates`.
+- `OrganizationCertificates` (in `features/certificates`): stat cards, filters, and the `DataTable` with reassign, revoke, and view. Props and mount points: `.agents/references/screens/certificates.md`, "Organization pipeline".
 
 ### Forms
 
@@ -167,7 +163,7 @@ draft -> submitted -> in_review -> approved -> revoked
 - `/api/v1/certificates/<id>/pdf` re-renders on demand for a viewer that `canViewCertificate` allows (holder, organization managers, the reviewer, a tutor of the pool for an unassigned request, platform admins) and is limited to 30 requests a minute per IP (`certificate-pdf:<ip>`, answers 429). It renders approved certificates only: any other status answers 404, so personal data never leaves in a draft.
 - `@react-pdf/renderer` renders it from the A4 template (Roboto, navy and green tokens, vector logo, `DD.MM.YYYY` dates).
 - Every certificate keeps the Erasmus+ footer in every language. The labels follow the certificate language.
-- It holds a QR code and short URL pointing to `/verify/<code>`, plus the signatory block.
+- It holds a QR code and short URL pointing to `/verify/<code>`, plus the signatory block. A corrected certificate adds "Version N · corrected on DD.MM.YYYY" under the URL (`correctionLine`).
 - The template reference and fidelity checks are in `.agents/references/certificate-pdf.md`.
 
 ## Account deletion

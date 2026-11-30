@@ -39,7 +39,13 @@ export const PublicCertificateView = async ({ certificate, username }: PublicCer
 
   const certLocale = certificate.language as Locale
 
-  const volunteerName = certificate.user ? fullName(certificate.user) : tCredential('unknownVolunteer')
+  const volunteerName = certificate.snapshot
+    ? fullName(certificate.snapshot.holder)
+    : certificate.user
+      ? fullName(certificate.user)
+      : tCredential('unknownVolunteer')
+  const correctedAt =
+    certificate.version > 1 && certificate.correctedAt ? dateFormatter.format(new Date(certificate.correctedAt)) : null
 
   const verificationUrl = certificate.code
     ? `${process.env.APP_URL}${VERIFY_ROOT}/${certificate.code}`
@@ -71,6 +77,9 @@ export const PublicCertificateView = async ({ certificate, username }: PublicCer
               {t('publicIssuedBy')} {'· '}
               {issuedAt}
             </p>
+          )}
+          {correctedAt && (
+            <p className="text-sm text-muted-foreground">{t('publicCorrectedOn', { date: correctedAt })}</p>
           )}
           {certificate.documentUrl && (
             <Button

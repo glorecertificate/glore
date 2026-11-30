@@ -3,7 +3,7 @@ import { type EmailBaseProps, emailTranslator } from '@/emails/translate'
 import metadata from '~/config/metadata.json'
 
 interface CertificateDecisionEmailProps extends EmailBaseProps {
-  kind: 'rejected' | 'revoked'
+  kind: 'corrected' | 'rejected' | 'revoked'
   url: string
   reason?: string
   userName?: string

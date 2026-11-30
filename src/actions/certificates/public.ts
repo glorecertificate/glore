@@ -17,6 +17,7 @@ const PUBLIC_STATUSES = ['approved', 'revoked'] as const
 export interface ActiveVerification {
   activity: CertificateSnapshot['activity']
   code: string
+  correction: { correctedAt: string; version: number } | null
   documentUrl: string | null
   holder: { firstName: string; lastName: string | null }
   holderDeleted: boolean
@@ -43,6 +44,7 @@ const withholdRevokedDetails = (verification: ActiveVerification): ActiveVerific
   return {
     ...verification,
     activity: { ...verification.activity, duration: 0, endDate: '', location: '', startDate: '', tasks: [] },
+    correction: null,
     documentUrl: null,
     organization: { ...verification.organization, legalRepresentative: null, signatureUrl: null },
     skills: [],
@@ -68,6 +70,7 @@ const findVerification = async (code: string): Promise<ActiveVerification | null
     return {
       activity: snapshot.activity,
       code: row.code,
+      correction: row.version > 1 && row.correctedAt ? { correctedAt: row.correctedAt, version: row.version } : null,
       documentUrl: row.documentUrl,
       holder: { firstName: snapshot.holder.firstName, lastName: snapshot.holder.lastName },
       holderDeleted: row.holderDeletedAt !== null,
@@ -102,6 +105,7 @@ const findVerification = async (code: string): Promise<ActiveVerification | null
       tasks: row.tasks,
     },
     code: row.code,
+    correction: null,
     documentUrl: row.documentUrl,
     holder: { firstName: row.user.firstName, lastName: row.user.lastName },
     holderDeleted: row.holderDeletedAt !== null,

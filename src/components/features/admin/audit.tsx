@@ -29,6 +29,7 @@ const SEARCH_DEBOUNCE_MS = 300
 const EVENT_KEYS = {
   'account.reinstated': 'events.account_reinstated',
   'account.suspended': 'events.account_suspended',
+  'certificate.corrected': 'events.certificate_corrected',
   'certificate.revoked': 'events.certificate_revoked',
   'content.translation_reviewed': 'events.content_translation_reviewed',
   'course.locale_published': 'events.course_locale_published',

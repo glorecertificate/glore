@@ -22,3 +22,25 @@ Notes on the picked layouts of the certificate screens. Rules and lifecycle: `.a
 - A draft shows no progress bar on the detail page. Its band action is Continue editing.
 - The row action of the tutor queue stays Review or View.
 - Nationality in the PDF still prints the country, because no demonym data exists (issue 62).
+
+## Tutor queue
+
+- Route: `/certificates`, for tutors.
+- One `DataTable` with the `FilterRail`. The Queue facet (with counts) selects assigned to me (open), unassigned (org pool, self-claim), or completed.
+- The band holds Start next review, which opens the oldest assigned request.
+- Search and the status and waiting-time filters are nuqs params (`tab`, `q`, `status`, `age`) in a `FilterBar` with Clear filters. `/` focuses the search.
+- A filtered empty table shows its own "No matches" state.
+- Claim is optimistic: the row leaves the unassigned tab at once and returns with an error toast if the claim fails.
+- The unassigned tab uses `DataTable` row selection: selected rows show a count and a "Claim N reviews" bulk action, and the table announces the count. The organization table shows a spinner while it loads.
+- The age badge (`StatusBadge`: neutral, then warning at 3 days, danger at 7, `reviewReminderDays`) counts days since `submittedAt`. The tutor dashboard rows use the same badge.
+- `changes_requested` rows show "waiting for volunteer".
+
+## Organization pipeline
+
+- `OrganizationCertificates` (in `features/certificates`) shows four `StatCard`s: submitted, in review, changes requested, approved.
+- It has search and status and reviewer filters held in local state (no URL params, so it can sit in a tab).
+- It has a `DataTable` with reassign, revoke, and view per row.
+- Props: `certificates` from `listOrganizationCertificates(orgId)` (non-draft; org admins, representatives, and platform admins only) and `tutors` from `listOrgTutors(orgId)`.
+- `/certificates` mounts it for the active org's admins and representatives.
+- The organization tab and `/admin/certificates?org=ID` embed it through `OrganizationCertificatesPanel`.
+- Platform admins reach `/certificates/[id]`, because the `canEdit` guard in the route layout lets admins through. `/certificates` redirects them to `/admin/certificates`.

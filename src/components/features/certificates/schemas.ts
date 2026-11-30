@@ -116,12 +116,57 @@ export const certificateChangesSchema = z
 
 export const certificateReasonSchema = z.object({ reason })
 
+export const CORRECTION_FIELDS = [
+  'firstName',
+  'lastName',
+  'birthday',
+  'birthPlace',
+  'nationality',
+  'activityStartDate',
+  'activityEndDate',
+  'activityDuration',
+  'activityLocation',
+  'tasks',
+] as const
+
+export type CorrectionField = (typeof CORRECTION_FIELDS)[number]
+
+const optionalText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .transform(value => value || null)
+    .nullable()
+
+export const certificateCorrectionSchema = z
+  .strictObject({
+    activityDuration: experienceShape.activityDuration,
+    activityEndDate: isoDate,
+    activityLocation: experienceShape.activityLocation,
+    activityStartDate: isoDate,
+    birthPlace: optionalText(100),
+    birthday: isoDate.nullable(),
+    firstName: z.string().trim().min(1).max(100),
+    lastName: optionalText(100),
+    nationality: z
+      .string()
+      .trim()
+      .regex(/^[A-Za-z]{2}$/u)
+      .toLowerCase()
+      .nullable(),
+    reason,
+    tasks: z.array(taskSchema).min(1).max(MAX_CERTIFICATE_TASKS),
+  })
+  .refine(data => data.activityEndDate >= data.activityStartDate, { path: ['activityEndDate'] })
+
 export type CertificateEditValues = z.infer<typeof certificateEditSchema>
 export type CertificateRequestValues = z.infer<typeof certificateRequestSchema>
 export type PersonalDataValues = z.infer<typeof personalDataSchema>
 export type CertificateApprovalValues = z.infer<typeof certificateApprovalSchema>
 export type CertificateChangesValues = z.infer<typeof certificateChangesSchema>
 export type CertificateReasonValues = z.infer<typeof certificateReasonSchema>
+export type CertificateCorrectionValues = z.input<typeof certificateCorrectionSchema>
 
 export const MAX_EVIDENCE_LENGTH = 1000
 export const MAX_RATING_COMMENT_LENGTH = 400

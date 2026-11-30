@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.8.1](https://github.com/glorecertificate/glore/compare/v0.8.0...v0.8.1) (2026-11-30)
+
+### Fixes
+
+- Accept empty vercel url in env schema (#310) ([fa74cbb](https://github.com/glorecertificate/glore/commit/fa74cbb3f6da56d48e1d843807f11b6ccbb0bcf7)), references [#310](https://github.com/glorecertificate/glore/issues/310)
+- **security:** Confirm email change and account deletion (#308) ([0f2be1e](https://github.com/glorecertificate/glore/commit/0f2be1e605c22cfb534cb5070894be5f4c325145)), references [#308](https://github.com/glorecertificate/glore/issues/308)
+- **security:** Harden csp, auth limits, and upload checks (#306) ([0570b87](https://github.com/glorecertificate/glore/commit/0570b879e3d77c3f3be8881b129b0fcc6a75ffe7)), references [#306](https://github.com/glorecertificate/glore/issues/306)
+- **security:** Patch vulnerable dev tool dependencies (#303) ([a8e767c](https://github.com/glorecertificate/glore/commit/a8e767c91542dce7f3054023e87e1a20aedece57)), references [#303](https://github.com/glorecertificate/glore/issues/303)
+- **security:** Validate course editor writes (#309) ([354415c](https://github.com/glorecertificate/glore/commit/354415c71b17ecb5a4cc1c3d29faa1cffa731035)), references [#309](https://github.com/glorecertificate/glore/issues/309)
+
+### Performance
+
+- Import fixed icons directly from icon registry (#302) ([90b92ce](https://github.com/glorecertificate/glore/commit/90b92ce6bf55868499ff87fa7a0e37bbe367c6c0)), closes [#302](https://github.com/glorecertificate/glore/issues/302)
+- Keep zod out of shared client bundle (#301) ([e750c1e](https://github.com/glorecertificate/glore/commit/e750c1ee91cfbfd6cde6017ddf9d7e9b6d2719e8)), references [#301](https://github.com/glorecertificate/glore/issues/301)
+- Render course icons on server (#305) ([eb029e1](https://github.com/glorecertificate/glore/commit/eb029e18328819990f818c35038617e382b5febd)), references [#305](https://github.com/glorecertificate/glore/issues/305)
+
+### Other
+
+- Tag sentry events with user id and qa deploys (#307) ([4bcd2c5](https://github.com/glorecertificate/glore/commit/4bcd2c5ef72c22c341ce5cd30d31f4d4f67d200d)), references [#307](https://github.com/glorecertificate/glore/issues/307)
+- Track issue status without org project (#304) ([78183c1](https://github.com/glorecertificate/glore/commit/78183c1a29024c0a63e5ff1263b28e62504422d7)), references [#304](https://github.com/glorecertificate/glore/issues/304)
+
 ## [0.8.0](https://github.com/glorecertificate/glore/compare/v0.7.9...v0.8.0) (2026-11-30)
 
 ### Features

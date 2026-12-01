@@ -12,7 +12,7 @@ import { DashboardPage } from '@/components/layout/dashboard-page'
 export const metadata = { robots: { follow: false, index: false }, title: 'UI kit' }
 
 const UiCatalogPage = () => (
-  <DashboardPage fallback={null} title="UI kit" width="wide">
+  <DashboardPage title="UI kit" width="wide">
     <div className="flex flex-col gap-10">
       <BrandCatalog />
       <ButtonCatalog />

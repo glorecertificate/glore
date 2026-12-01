@@ -1,5 +1,4 @@
 import { redirect } from 'next/navigation'
-import { Suspense } from 'react'
 
 import { getTranslations } from 'next-intl/server'
 
@@ -99,7 +98,7 @@ const CertificatesBand = async () => {
 
   return (
     <DashboardHeader
-      actions={(volunteer || tutor) && <Suspense>{tutor ? <StartNextReview /> : <RequestAction />}</Suspense>}
+      actions={(volunteer || tutor) && (tutor ? <StartNextReview /> : <RequestAction />)}
       description={
         manager ? null : <PageTitle name="description" namespace={tutor ? 'CertificateQueue' : 'CertificateList'} />
       }
@@ -109,14 +108,7 @@ const CertificatesBand = async () => {
 }
 
 const CertificatesPage = () => (
-  <DashboardPage
-    overlap
-    header={
-      <Suspense fallback={<DashboardHeader title={<PageTitle name="certificates" namespace="Layout" />} />}>
-        <CertificatesBand />
-      </Suspense>
-    }
-  >
+  <DashboardPage overlap header={<CertificatesBand />}>
     <CertificatesPageContent />
   </DashboardPage>
 )

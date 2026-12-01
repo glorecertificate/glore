@@ -1,5 +1,4 @@
 import { notFound, redirect } from 'next/navigation'
-import { Suspense } from 'react'
 
 import { createSearchParamsCache, parseAsStringEnum } from 'nuqs/server'
 
@@ -38,15 +37,7 @@ const CompletePageContent = async (props: PageProps<'/courses/[slug]/complete'>)
 }
 
 const CompletePage = (props: PageProps<'/courses/[slug]/complete'>) => (
-  <DashboardPage
-    overlap
-    header={
-      <Suspense fallback={<DashboardHeader parent="courses" width="prose" />}>
-        <CompleteHeader {...props} />
-      </Suspense>
-    }
-    width="prose"
-  >
+  <DashboardPage overlap header={<CompleteHeader {...props} />} width="prose">
     <CompletePageContent {...props} />
   </DashboardPage>
 )

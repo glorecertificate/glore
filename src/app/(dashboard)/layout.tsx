@@ -6,6 +6,7 @@ import { getPendingCounts } from '@/actions/admin/pending'
 import { getCurrentUser } from '@/actions/user'
 import { getViewer } from '@/actions/viewer'
 import { ImpersonationBanner } from '@/components/features/admin/impersonation-banner'
+import { DashboardLoading } from '@/components/layout/dashboard-loading'
 import { DashboardSidebar } from '@/components/layout/dashboard-sidebar'
 import { EditorPreload } from '@/components/layout/editor-preload'
 import { LiveRefresh } from '@/components/layout/live-refresh'
@@ -49,7 +50,9 @@ const DashboardLayoutContent = async ({ children }: React.PropsWithChildren) => 
           <DashboardSidebar pending={pending} />
           <SidebarInset className={cn(impersonation && 'pt-28 sm:pt-0 sm:pb-24')}>
             <PwaInstallBanner />
-            <OrganizationContent>{children}</OrganizationContent>
+            <OrganizationContent>
+              <Suspense fallback={<DashboardLoading />}>{children}</Suspense>
+            </OrganizationContent>
           </SidebarInset>
           <PhoneAppBar />
           <LiveRefresh />

@@ -92,13 +92,15 @@ Detail moved out of `.agents/specs/ui.md` to keep that spec within its token bud
 - `StatCard` and `Chart` take `loading`. `SkeletonText` wraps placeholder text, so the skeleton has the line count and width of real text.
 - Labels, titles, and other static text stay real in a skeleton. Only data becomes `SkeletonText`.
 - A region whose size depends on data, such as a list or a table body, shows `LoadingFallback` inside the exact skeleton.
-- The header bar never waits for data. A layout or page fallback is `DashboardLoading` (the header band and an empty content area), never a full-page spinner.
-- `DashboardLoading` grows `Main` to the full height with `RouteLoading`, a `LoadingFallback` without a spinner. It holds the top progress bar, which shows after 150 ms, so a navigation that reads as instant shows only the header.
+- The only dashboard fallback is `DashboardLoading` in the dashboard layout `Suspense`, for hard loads (the header band and an empty content area), never a full-page spinner.
+- `DashboardLoading` grows `Main` to the full height with a `LoadingFallback` without a spinner. The top progress bar belongs to `NavigationProgress`, not to the fallback.
 - `LoadingFallback` is an `output` element with a translated label for screen readers. Pass `label={null}` outside the intl provider.
 - A `Spinner` without `size` takes its size from the parent, as in a `Button`. Pass `size` when it stands alone.
 - Put `animate-reveal` on content that replaces a loading state the user saw. It fades in for 150 ms and is off with reduced motion.
 - A fade from opacity 0 delays LCP by its length, so content of a first render or a server stream paints at once. A component with a `loading` prop fades through `useReveal(loading)`.
 - React holds a streamed boundary up to 300 ms after the first frame. `InstantReveal` in the root layout keeps `$RT` unset, so each boundary paints in the frame after it arrives.
+- `NavigationProgress` (dashboard layout) listens to `navigationProgress`. The kit `Link` begins it while `useLinkStatus` is pending, and `useProgressRouter` (`push`, `replace`) does so for a transition to another path. Both end when it settles, and the URL commit clears it. A link that unmounts while pending (the phone drawer closes on tap) keeps its hold until the URL commit. After `SHOW_DELAY` (100 ms) a 3px `brand-secondary` bar shows at 10% and trickles by `random / 100` every 300 ms. It fills in 300 ms and fades. A navigation under 100 ms, and a back or forward to a cached page, show no bar. A screen reader hears `Common.loading`.
+- GitHub measured on 2026-11-30: `.turbo-progress-bar` is fixed at the top, 3px, `#0076ff`, `z-index: 2147483647`, `transform` 300 ms `cubic-bezier(.3,.8,.6,1)`, `opacity` 150 ms after 150 ms. The bar appeared 95 ms after the click on a 6.3 s navigation, filled when the response rendered, and was removed about 440 ms later. The content swaps in the same frame as the fill.
 
 ## Layout rules
 

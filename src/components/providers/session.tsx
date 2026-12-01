@@ -1,11 +1,11 @@
 'use client'
 
 import { type Route } from 'next'
-import { useRouter } from 'next/navigation'
 import { createContext, use, useEffect, useRef, useState, useTransition } from 'react'
 
 import { type User } from '@/db/queries/user'
 import { useCookies } from '@/hooks/use-cookies'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 import { APP_ROOT, ORGANIZATION_PARAM } from '@/lib/constants'
 import { reportClientUser } from '@/lib/error-reporting'
 import { prefetchFull } from '@/lib/prefetch'
@@ -22,7 +22,7 @@ const useSessionContext = (value: SessionContextValue) => {
   const cookies = useCookies()
   const cookiesRef = useRef(cookies)
   cookiesRef.current = cookies
-  const router = useRouter()
+  const router = useProgressRouter()
   const [switching, startSwitching] = useTransition()
 
   const [userState, setUser] = useState(value.user)

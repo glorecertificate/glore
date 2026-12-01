@@ -1,7 +1,6 @@
 'use client'
 
 import { type Route } from 'next'
-import { useRouter } from 'next/navigation'
 import { startTransition, useState } from 'react'
 
 import { useTranslations } from 'next-intl'
@@ -31,6 +30,7 @@ import { StatusBadge } from '@/components/ui/status-badge'
 import { toast } from '@/components/ui/toast'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useMounted } from '@/hooks/use-mounted'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 import { DEFAULT_LOCALE } from '@/lib/i18n'
 
 interface ArticleMenuProps {
@@ -79,7 +79,7 @@ const ArticleMenu = ({ onDelete, onUnpublish, previewHref }: ArticleMenuProps) =
 }
 
 export const ArticleEditorHeader = () => {
-  const { push } = useRouter()
+  const { push } = useProgressRouter()
   const { localeItems } = useI18n()
   const t = useTranslations('CourseEditor')
   const tEditor = useTranslations('Docs.editor')

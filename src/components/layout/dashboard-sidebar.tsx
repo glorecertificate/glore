@@ -141,6 +141,11 @@ const DashboardSidebarBadge = ({ count }: { count: number }) => {
   return <SidebarCount count={count} label={t('pendingRequests', { count })} />
 }
 
+const holdOnPress = (e: React.PointerEvent<HTMLButtonElement>) => {
+  if (e.button !== 0) return
+  holdPrefetch()
+}
+
 const DashboardSidebarItem = ({
   badge = 0,
   className,
@@ -150,10 +155,8 @@ const DashboardSidebarItem = ({
   onClick,
   route,
 }: DashboardSidebarItemProps) => {
-  const { activePath, setActivePath, setOpenMobile } = useSidebar()
-  const pathname = usePathname()
+  const { activePath, setOpenMobile } = useSidebar()
   const searchParams = useSearchParams()
-  const pressed = useRef(false)
   const quiet = usePrefetchQuiet()
 
   const isActivePath = route === activePath && searchParams.size === 0
@@ -164,28 +167,7 @@ const DashboardSidebarItem = ({
     return activePath.startsWith(route)
   })()
 
-  const isPending = activePath === route && pathname !== route
-
-  const press = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (e.button !== 0) return
-    pressed.current = true
-    holdPrefetch()
-    setActivePath(route)
-  }
-
-  const cancelPress = () => {
-    if (!pressed.current) return
-    pressed.current = false
-    setActivePath(pathname as Route)
-  }
-
-  const release = () => {
-    pressed.current = false
-  }
-
-  const setPath = (e: React.MouseEvent<HTMLButtonElement>) => {
-    pressed.current = false
-    setActivePath(route)
+  const close = (e: React.MouseEvent<HTMLButtonElement>) => {
     setOpenMobile(false)
     onClick?.(e)
   }
@@ -195,19 +177,10 @@ const DashboardSidebarItem = ({
       <SidebarMenuButton
         active={isActive}
         asChild
-        aria-current={isActivePath && !isPending ? 'page' : undefined}
-        className={cn(
-          'select-none',
-          isActivePath && !isPending && 'pointer-events-none',
-          badge > 0 && 'relative',
-          className
-        )}
-        data-pending={isPending || undefined}
-        onClick={setPath}
-        onPointerCancel={cancelPress}
-        onPointerDown={press}
-        onPointerLeave={cancelPress}
-        onPointerUp={release}
+        aria-current={isActivePath ? 'page' : undefined}
+        className={cn('select-none', isActivePath && 'pointer-events-none', badge > 0 && 'relative', className)}
+        onClick={close}
+        onPointerDown={holdOnPress}
         tooltip={label}
       >
         <Link href={route} keepFresh prefetch={quiet || undefined}>

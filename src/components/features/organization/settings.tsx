@@ -1,6 +1,5 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useId, useState } from 'react'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -33,6 +32,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { toast } from '@/components/ui/toast'
 import { type User } from '@/db/queries/user'
 import { useFormDisabled } from '@/hooks/use-form-disabled'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 import { useReturnFocus } from '@/hooks/use-return-focus'
 import { type IntlRecord, LOCALES } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
@@ -67,7 +67,7 @@ export const OrganizationSettings = ({
   organization,
   organizationId,
 }: OrganizationSettingsProps) => {
-  const { push } = useRouter()
+  const { push } = useProgressRouter()
   const { impersonating, organization: sessionOrg } = useSession()
   const t = useTranslations('Organization')
   const tLanguages = useTranslations('Intl.Languages')

@@ -1,13 +1,10 @@
 import { notFound } from 'next/navigation'
-import { Suspense } from 'react'
 
 import { getAuthUser } from '@/actions/auth'
 import { isEditorUser } from '@/actions/guards'
 import { ArticleEditorView } from '@/components/features/docs/article-editor/view'
 import { ArticleHeader } from '@/components/features/docs/article-header'
 import { ArticleView, loadArticle } from '@/components/features/docs/article-view'
-import { DashboardHeader } from '@/components/layout/dashboard-header'
-import { DashboardLoading } from '@/components/layout/dashboard-loading'
 import { DashboardPage } from '@/components/layout/dashboard-page'
 
 export const generateMetadata = async ({ params }: PageProps<'/docs/articles/[slug]'>) => {
@@ -30,28 +27,15 @@ const ArticlePageContent = async ({ params }: Pick<PageProps<'/docs/articles/[sl
 }
 
 const ArticleReaderPage = (props: Pick<PageProps<'/docs/articles/[slug]'>, 'params'>) => (
-  <DashboardPage
-    overlap
-    header={
-      <Suspense fallback={<DashboardHeader parent="docs" />}>
-        <ArticleHeaderLoader params={props.params} />
-      </Suspense>
-    }
-  >
+  <DashboardPage overlap header={<ArticleHeaderLoader params={props.params} />}>
     <ArticlePageContent {...props} />
   </DashboardPage>
 )
 
-const ArticleRoute = async ({ params, searchParams }: PageProps<'/docs/articles/[slug]'>) => {
+const ArticlePage = async ({ params, searchParams }: PageProps<'/docs/articles/[slug]'>) => {
   const [{ slug }, { view }, user] = await Promise.all([params, searchParams, getAuthUser()])
   if (isEditorUser(user) && view !== 'reader') return <ArticleEditorView slug={slug} />
   return <ArticleReaderPage params={params} />
 }
-
-const ArticlePage = (props: PageProps<'/docs/articles/[slug]'>) => (
-  <Suspense fallback={<DashboardLoading parent="docs" />}>
-    <ArticleRoute {...props} />
-  </Suspense>
-)
 
 export default ArticlePage

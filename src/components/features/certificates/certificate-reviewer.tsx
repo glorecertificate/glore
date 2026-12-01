@@ -1,6 +1,5 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
 
 import { useTranslations } from 'next-intl'
@@ -12,6 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { toast } from '@/components/ui/toast'
 import { type Certificate } from '@/db/queries/certificate'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 import { fullName } from '@/lib/utils'
 
 export interface OrgTutor {
@@ -22,7 +22,7 @@ export interface OrgTutor {
 
 export const CertificateReviewer = ({ certificate, tutors }: { certificate: Certificate; tutors?: OrgTutor[] }) => {
   const t = useTranslations('CertificateDetail')
-  const { push, refresh } = useRouter()
+  const { push, refresh } = useProgressRouter()
   const { user } = useSession()
   const [pending, startTransition] = useTransition()
 

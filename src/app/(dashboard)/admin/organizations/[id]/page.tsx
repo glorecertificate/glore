@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation'
-import { Suspense } from 'react'
 
 import { getAdminOrganization, getAdminOrganizationName } from '@/actions/admin/organizations'
 import {
@@ -16,9 +15,6 @@ import { organizationState } from '@/components/features/admin/utils'
 import { OrganizationInviteButton, OrganizationInviteHost } from '@/components/features/organization/invite-host'
 import { DashboardHeader } from '@/components/layout/dashboard-header'
 import { DashboardPage } from '@/components/layout/dashboard-page'
-import { LoadingFallback } from '@/components/layout/loading-fallback'
-import { PageTitle } from '@/components/layout/page-title'
-import { SkeletonText } from '@/components/ui/skeleton'
 
 export const generateMetadata = async ({ params }: PageProps<'/admin/organizations/[id]'>) => {
   const organizationId = Number((await params).id)
@@ -28,7 +24,7 @@ export const generateMetadata = async ({ params }: PageProps<'/admin/organizatio
   return { title: name }
 }
 
-const AdminOrganizationLoaded = async ({ params }: { params: PageProps<'/admin/organizations/[id]'>['params'] }) => {
+const AdminOrganizationPage = async ({ params }: PageProps<'/admin/organizations/[id]'>) => {
   const { id } = await params
   const organizationId = Number(id)
   if (!organizationId || Number.isNaN(organizationId)) notFound()
@@ -85,25 +81,5 @@ const AdminOrganizationLoaded = async ({ params }: { params: PageProps<'/admin/o
     </AdminOrganizationTabs>
   )
 }
-
-const AdminOrganizationPage = (props: PageProps<'/admin/organizations/[id]'>) => (
-  <Suspense
-    fallback={
-      <DashboardPage
-        fallback={null}
-        parent="admin-organizations"
-        title={
-          <SkeletonText className="bg-band-scrim">
-            <PageTitle name="title" namespace="Admin.organizations" />
-          </SkeletonText>
-        }
-      >
-        <LoadingFallback />
-      </DashboardPage>
-    }
-  >
-    <AdminOrganizationLoaded params={props.params} />
-  </Suspense>
-)
 
 export default AdminOrganizationPage

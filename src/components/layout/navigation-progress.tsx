@@ -3,116 +3,102 @@
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
-import { leavesPage, navigationProgress } from '@/lib/navigation-progress'
+import { useTranslations } from 'next-intl'
 
-const SHOW_DELAY = 150
-const MIN_VISIBLE = 300
-const TRICKLE_INTERVAL = 200
-const FADE = 400
-const START = 25
-const COMMIT = 70
-const CEILING = 90
+import { navigationProgress } from '@/lib/navigation-progress'
+
+const SHOW_DELAY = 100
+const TRICKLE_INTERVAL = 300
+const START = 0.1
+const RESET = 450
 
 export const NavigationProgress = () => {
   const ref = useRef<HTMLDivElement>(null)
+  const status = useRef<HTMLOutputElement>(null)
+  const t = useTranslations('Common')
+  const label = t('loading')
   const pathname = usePathname()
 
   useEffect(() => {
-    navigationProgress.commit()
+    navigationProgress.clear()
   }, [pathname])
 
   useEffect(() => {
     const bar = ref.current
-    if (!bar) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const announce = status.current
+    if (!bar || !announce) return
     let value = 0
-    let shownAt = 0
     let showTimer: ReturnType<typeof setTimeout> | undefined
-    let finishTimer: ReturnType<typeof setTimeout> | undefined
+    let resetTimer: ReturnType<typeof setTimeout> | undefined
     let trickleTimer: ReturnType<typeof setInterval> | undefined
 
     const paint = () => {
-      bar.style.transform = `scaleX(${reduced.matches ? 1 : value / 100})`
+      bar.style.transform = `scaleX(${value})`
     }
 
-    const trickle = () => {
-      value += (CEILING - value) * 0.08
-      paint()
-    }
-
-    const run = () => {
-      bar.dataset.state = 'active'
+    const reset = () => {
+      clearTimeout(showTimer)
+      clearTimeout(resetTimer)
       clearInterval(trickleTimer)
-      trickleTimer = setInterval(trickle, TRICKLE_INTERVAL)
+      showTimer = undefined
+      bar.dataset.state = 'idle'
+      value = 0
       paint()
     }
 
     const show = () => {
       showTimer = undefined
-      if (!navigationProgress.active()) return
-      shownAt = performance.now()
-      value = Math.max(value, START)
-      run()
+      value = START
+      paint()
+      bar.getBoundingClientRect()
+      bar.dataset.state = 'active'
+      trickleTimer = setInterval(() => {
+        value += Math.random() / 100
+        paint()
+      }, TRICKLE_INTERVAL)
     }
 
     const finish = () => {
       clearInterval(trickleTimer)
-      value = 100
+      value = 1
       paint()
       bar.dataset.state = 'done'
-      finishTimer = setTimeout(() => {
-        bar.dataset.state = 'idle'
-        value = 0
-        shownAt = 0
-        paint()
-      }, FADE)
+      resetTimer = setTimeout(reset, RESET)
     }
 
-    const update = (event: 'change' | 'commit') => {
-      if (event === 'commit' && shownAt) {
-        value = Math.max(value, COMMIT)
-        paint()
-      }
-      if (navigationProgress.active()) {
-        clearTimeout(finishTimer)
-        if (shownAt && bar.dataset.state !== 'active') run()
-        if (!shownAt && !showTimer) showTimer = setTimeout(show, SHOW_DELAY)
+    const onSignal = (signal: 'begin' | 'end') => {
+      announce.textContent = signal === 'begin' ? label : ''
+      if (signal === 'begin') {
+        if (showTimer || bar.dataset.state === 'active') return
+        reset()
+        showTimer = setTimeout(show, SHOW_DELAY)
         return
       }
-      clearTimeout(showTimer)
-      showTimer = undefined
-      if (!shownAt || bar.dataset.state !== 'active') return
-      clearTimeout(finishTimer)
-      finishTimer = setTimeout(finish, Math.max(0, MIN_VISIBLE - (performance.now() - shownAt)))
+      if (bar.dataset.state !== 'active') {
+        reset()
+        return
+      }
+      finish()
     }
 
-    const onClick = (event: MouseEvent) => {
-      const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null
-      if (!(anchor instanceof HTMLAnchorElement)) return
-      const link = { download: anchor.hasAttribute('download'), href: anchor.href, target: anchor.target }
-      if (leavesPage(event, link, window.location)) navigationProgress.begin()
-    }
-
-    const unsubscribe = navigationProgress.subscribe(update)
-    document.addEventListener('click', onClick, true)
-    update('change')
+    const unsubscribe = navigationProgress.subscribe(onSignal)
     return () => {
       unsubscribe()
-      document.removeEventListener('click', onClick, true)
-      clearTimeout(showTimer)
-      clearTimeout(finishTimer)
-      clearInterval(trickleTimer)
+      reset()
     }
-  }, [])
+  }, [label])
 
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none fixed inset-x-0 progress-bar z-60 h-0.75 bg-brand-secondary opacity-0 data-[state=active]:opacity-100"
-      data-slot="navigation-progress"
-      data-state="idle"
-      ref={ref}
-      style={{ transform: 'scaleX(0)' }}
-    />
+    <>
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-x-0 progress-bar z-60 h-0.75 bg-brand-secondary opacity-0 data-[state=active]:opacity-100 data-[state=done]:opacity-0"
+        data-slot="navigation-progress"
+        data-state="idle"
+        ref={ref}
+        style={{ transform: 'scaleX(0)' }}
+      />
+      <output className="sr-only" ref={status} />
+    </>
   )
 }

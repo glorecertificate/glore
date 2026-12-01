@@ -1,14 +1,11 @@
 import { notFound } from 'next/navigation'
-import { Suspense } from 'react'
 
 import { loadCertificate, loadCertificateActivity } from '@/actions/certificates/detail-data'
 import { loadOrgTutors } from '@/actions/organizations/panel-data'
 import { getViewer } from '@/actions/viewer'
 import { CertificateBand } from '@/components/features/certificates/certificate-band'
 import { CertificateDetail } from '@/components/features/certificates/certificate-detail'
-import { DashboardHeader } from '@/components/layout/dashboard-header'
 import { DashboardPage } from '@/components/layout/dashboard-page'
-import { PageTitle } from '@/components/layout/page-title'
 import { VERIFY_ROOT } from '@/lib/constants'
 
 const CertificatePageContent = async ({ params }: { params: PageProps<'/certificates/[id]'>['params'] }) => {
@@ -57,18 +54,7 @@ const CertificateBandLoader = async ({ params }: { params: PageProps<'/certifica
 }
 
 const CertificatePage = ({ params }: PageProps<'/certificates/[id]'>) => (
-  <DashboardPage
-    overlap
-    header={
-      <Suspense
-        fallback={
-          <DashboardHeader parent="certificates" title={<PageTitle name="detailTitle" namespace="CertificateList" />} />
-        }
-      >
-        <CertificateBandLoader params={params} />
-      </Suspense>
-    }
-  >
+  <DashboardPage overlap header={<CertificateBandLoader params={params} />}>
     <CertificatePageContent params={params} />
   </DashboardPage>
 )

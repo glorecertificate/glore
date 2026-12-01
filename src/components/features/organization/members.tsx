@@ -1,6 +1,5 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
 
 import { useFormatter, useTranslations } from 'next-intl'
@@ -26,6 +25,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { StatusBadge } from '@/components/ui/status-badge'
 import { type OrganizationMembershipRole, canManageMemberRole, timestampMillis } from '@/db/queries/organization'
 import { type User } from '@/db/queries/user'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 import { useReturnFocus } from '@/hooks/use-return-focus'
 
 import { ChangeRoleDialog } from './change-role-dialog'
@@ -67,7 +67,7 @@ export const OrganizationMembers = ({
   organizationId,
   organizationName,
 }: OrganizationMembersProps) => {
-  const { push } = useRouter()
+  const { push } = useProgressRouter()
   const { dateTime } = useFormatter()
   const t = useTranslations('Organization')
   const memberError = useMemberError()

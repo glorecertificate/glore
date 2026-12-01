@@ -1,5 +1,5 @@
 import { notFound, redirect } from 'next/navigation'
-import { Suspense, cache } from 'react'
+import { cache } from 'react'
 
 import { loadOrganizationPanel } from '@/actions/organizations/panel-data'
 import { getViewerContext } from '@/actions/viewer'
@@ -8,7 +8,6 @@ import { OrganizationPanelRegion } from '@/components/features/organization/pane
 import { OrganizationScope, OrganizationTabs, OrganizationTabsList } from '@/components/features/organization/tabs'
 import { DashboardPage } from '@/components/layout/dashboard-page'
 import { PageTitle } from '@/components/layout/page-title'
-import { Spinner } from '@/components/ui/spinner'
 import { generateIntlMetadata } from '@/lib/metadata'
 
 export const generateMetadata = generateIntlMetadata({
@@ -54,14 +53,7 @@ const OrganizationContent = async () => (
 
 const OrganizationPage = () => (
   <OrganizationTabs>
-    <DashboardPage
-      title={<PageTitle namespace="Organization" name="title" />}
-      breadcrumb={
-        <Suspense fallback={<Spinner size="md" />}>
-          <OrganizationTabsBar />
-        </Suspense>
-      }
-    >
+    <DashboardPage title={<PageTitle namespace="Organization" name="title" />} breadcrumb={<OrganizationTabsBar />}>
       <OrganizationContent />
     </DashboardPage>
   </OrganizationTabs>

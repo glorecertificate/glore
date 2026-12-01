@@ -5,20 +5,15 @@ import { AdminOverviewDecisions } from '@/components/features/admin/overview-dec
 import { AdminOverviewHealth } from '@/components/features/admin/overview-health'
 import { AdminOverviewPipeline } from '@/components/features/admin/overview-pipeline'
 import { hasMonthlyActivity, monthStart, toDuration } from '@/components/features/admin/overview-utils'
-import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Chart } from '@/components/ui/chart'
-import { SkeletonText } from '@/components/ui/skeleton'
 import { type AdminOverview as AdminOverviewData } from '@/db/queries/admin-overview'
-import { PIPELINE_STATUSES, type Pipeline } from '@/db/queries/organization-insights'
 
 export const AdminOverview = ({
   health = null,
-  loading = false,
   overview,
 }: {
   health?: ContentHealth | null
-  loading?: boolean
   overview: AdminOverviewData
 }) => {
   const t = useTranslations('Admin.overview')
@@ -66,12 +61,9 @@ export const AdminOverview = ({
     },
   ]
 
-  const text = (value: React.ReactNode) => (loading ? <SkeletonText>{value}</SkeletonText> : value)
-
   return (
-    <div aria-busy={loading || undefined} className="flex min-w-0 flex-col gap-6">
-      {loading && <LoadingFallback className="sr-only" spinner={false} />}
-      <AdminOverviewDecisions loading={loading} overview={overview} />
+    <div className="flex min-w-0 flex-col gap-6">
+      <AdminOverviewDecisions overview={overview} />
 
       <Card className="gap-0 p-0" data-slot="admin-figures">
         <dl className="grid grid-cols-1 divide-border-subtle max-lg:divide-y sm:grid-cols-2 lg:grid-cols-4 lg:divide-x">
@@ -81,15 +73,15 @@ export const AdminOverview = ({
               key={label}
             >
               <dt className="type-label text-fg-2 uppercase">{label}</dt>
-              <dd className="type-stat tabular-nums">{text(number(value))}</dd>
-              <dd className="truncate type-caption text-fg-2">{text(caption)}</dd>
+              <dd className="type-stat tabular-nums">{number(value)}</dd>
+              <dd className="truncate type-caption text-fg-2">{caption}</dd>
             </div>
           ))}
         </dl>
       </Card>
 
       <div className="grid items-stretch gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-        <AdminOverviewPipeline loading={loading} pipeline={certificates.pipeline} total={certificates.total} />
+        <AdminOverviewPipeline pipeline={certificates.pipeline} total={certificates.total} />
         <Card>
           <CardHeader>
             <CardTitle>{t('certificatesChartTitle')}</CardTitle>
@@ -100,7 +92,6 @@ export const AdminOverview = ({
               <Chart
                 data={issuance ? chartData : []}
                 label={t('certificatesChartTitle')}
-                loading={loading}
                 series={[
                   { key: 'certificatesSubmitted', label: t('seriesSubmitted') },
                   { color: 'var(--chart-2)', key: 'certificatesApproved', label: t('seriesApproved') },
@@ -112,21 +103,7 @@ export const AdminOverview = ({
         </Card>
       </div>
 
-      <AdminOverviewHealth health={loading ? null : health} />
+      <AdminOverviewHealth health={health} />
     </div>
   )
 }
-
-const PLACEHOLDER_PIPELINE = Object.fromEntries(PIPELINE_STATUSES.map(status => [status, 0])) as Pipeline
-
-const PLACEHOLDER_OVERVIEW: AdminOverviewData = {
-  certificates: { drafts: 0, pipeline: PLACEHOLDER_PIPELINE, total: 10 },
-  decisions: { oldestApplication: { createdAt: '2026-01-01 00:00:00', id: 0 }, teamInvitations: 1 },
-  generatedAt: '',
-  monthly: [],
-  organizations: { active: 0, pending: 1, rejected: 0, total: 0 },
-  review: { averageHours: 1, medianHours: 1, monthly: [], overdue: 1, sample: 1, waiting: 0 },
-  users: { admins: 0, banned: 0, editors: 0, pending: 0, total: 0 },
-}
-
-export const AdminOverviewSkeleton = () => <AdminOverview loading overview={PLACEHOLDER_OVERVIEW} />

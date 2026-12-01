@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -17,6 +16,7 @@ import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { toast } from '@/components/ui/toast'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 import { APP_ROOT, AUTH_ROOT, EMAIL_REGEX } from '@/lib/constants'
 
 import { OrganizationBadge } from './organization-badge'
@@ -42,7 +42,7 @@ export const JoinLinkCard = ({
   token,
 }: JoinLinkCardProps) => {
   const locale = useLocale()
-  const router = useRouter()
+  const router = useProgressRouter()
   const t = useTranslations('JoinLink')
   const errorMessage = useInvitationError()
   const [pending, setPending] = useState(false)

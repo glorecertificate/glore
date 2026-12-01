@@ -6,20 +6,13 @@ import { ClockIcon } from '@/components/icons/registry'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardHeader, CardTitle } from '@/components/ui/card'
 import { Link } from '@/components/ui/link'
-import { SkeletonText } from '@/components/ui/skeleton'
 import { type AdminOverview } from '@/db/queries/admin-overview'
 import { timestampMillis } from '@/db/queries/organization'
 import config from '~/config/app.json'
 
 const OVERDUE_DAYS = Math.max(...config.reviewReminderDays)
 
-export const AdminOverviewDecisions = ({
-  loading = false,
-  overview,
-}: {
-  loading?: boolean
-  overview: AdminOverview
-}) => {
+export const AdminOverviewDecisions = ({ overview }: { overview: AdminOverview }) => {
   const t = useTranslations('Admin.overview')
   const { dateTime } = useFormatter()
   const { decisions, organizations, review } = overview
@@ -56,8 +49,6 @@ export const AdminOverviewDecisions = ({
     },
   ].filter(row => row.count > 0)
 
-  const text = (value: React.ReactNode) => (loading ? <SkeletonText>{value}</SkeletonText> : value)
-
   return (
     <Card className="gap-0 p-0" data-slot="admin-decisions">
       <CardHeader className="p-5">
@@ -80,8 +71,8 @@ export const AdminOverviewDecisions = ({
                 <ClockIcon className="size-4" />
               </span>
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <p className="text-sm font-medium text-fg-title">{text(row.title)}</p>
-                {row.hint && <p className="type-caption text-fg-2">{text(row.hint)}</p>}
+                <p className="text-sm font-medium text-fg-title">{row.title}</p>
+                {row.hint && <p className="type-caption text-fg-2">{row.hint}</p>}
               </div>
               <div className="shrink-0 max-sm:w-full max-sm:pl-12 max-sm:*:w-full">
                 <Button asChild size="sm" variant="outline">

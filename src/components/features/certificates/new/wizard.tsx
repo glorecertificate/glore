@@ -1,6 +1,5 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -54,6 +53,7 @@ import { Progress } from '@/components/ui/progress'
 import { toast } from '@/components/ui/toast'
 import { type Certificate } from '@/db/queries/certificate'
 import { useDebounce } from '@/hooks/use-debounce'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 import { useScrollReset } from '@/hooks/use-scroll-reset'
 import appConfig from '~/config/app.json'
 
@@ -101,7 +101,7 @@ export const CertificateWizard = ({
 }: CertificateWizardProps) => {
   const t = useTranslations('CertificateWizard')
   const { locale } = useI18n()
-  const { push } = useRouter()
+  const { push } = useProgressRouter()
   const [, setDraftParam] = useQueryState('draft', parseAsInteger)
   const resubmit = certificate?.isChangesRequested ?? false
   const missing = missingPersonalData(holder)

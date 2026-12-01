@@ -25,7 +25,7 @@ The source of truth for the numbers is `config/performance.json`. Each value is 
 | Load        | Hydration   | First `button` or `input` with React props attached               | 800 ms  | 1800 ms |
 | Load        | JS KB       | Transfer size of scripts that start before hydration ends         | budget  | budget  |
 | Load        | Prefetch KB | Transfer size of `_rsc` prefetch requests until the page is quiet | budget  | budget  |
-| Navigation  | Shell       | Pointer down to the first frame where the clicked item is active  | 100 ms  | 200 ms  |
+| Navigation  | Shell       | Pointer down to the first frame of the bar or of the active item  | 150 ms  | 250 ms  |
 | Navigation  | Complete    | Pointer down to the last DOM change before 1 s of quiet           | 300 ms  | 800 ms  |
 | Navigation  | Shift       | Sum of all `layout-shift` values after the input                  | 0.01    | 0.01    |
 | Interaction | Latency     | Longest Event Timing duration per `interactionId` (INP model)     | 50 ms   | 100 ms  |
@@ -105,7 +105,7 @@ The report goes to `.playwright/perf/report.md`. A ✓ meets the target, a ✗ m
 - Chunk preload (`EditorPreload`, editors and managers): a device with a fine pointer, no `saveData`, and `effectiveType` `4g` loads the chart renderer and both editors 2 s after mount. A constrained device (coarse pointer, `saveData`, or `effectiveType` other than `4g`) loads nothing in that window. It loads the editors on `pointerdown`, `touchstart`, or `focusin` on a link to `/courses/<slug>`, and the chart on a link to `/admin`, `/dashboard`, or `/organization`. A chart that the current page renders loads when the page renders it.
 - Prefetch hold: a press on a sidebar item, and each path change, set the sidebar links to the default prefetch for 4 s. After that they return to the full prefetch. A full re-prefetch of every item after a navigation (about 250 KB for an admin) otherwise competes with the navigation's own chunks. On the mobile profile it added about 600 ms to `/admin` to `/admin/users`.
 - Prefetch limit: at 1.6 Mbit/s the full prefetch of the course cards in view takes about 5 s, so a click in the first seconds can still show a fallback (measured 1.0 s with no hover and 0.3 s after a 300 ms hover, 1 s into the prefetch). A hover or a focus already raises that link to intent priority in the Next router. After the queue ends, the open shows no fallback. This is a network limit, not an eviction.
-- Shell decision (owner, 2026-11-18): a full prefetch makes the click wait one round trip for the dynamic part. So Shell ends at the first frame where the clicked sidebar item shows active (`data-active` or `aria-current`). The sidebar item turns active on `pointerdown`, before the round trip. Base and head use the same script. Complete is unchanged: pointer down to the last DOM change before 1 s of quiet.
+- Shell (GitHub-style navigation prototype): the sidebar item turns active when the new page commits, as on GitHub, not on `pointerdown`. Shell now ends at the first frame where the progress bar is active (`data-state=active`) or the clicked item shows active (`data-active` or `aria-current`), whichever comes first. It means the click was acknowledged. The targets rose from 100/200 ms for the 100 ms `SHOW_DELAY`. Complete is unchanged: pointer down to the last DOM change before 1 s of quiet.
 - A warm sidebar click must commit no fallback. Measure with a production build: `LoadingFallback` appears only after 300 ms (100 ms for a route fallback), so a fallback in the DOM is a data wait to fix, not a style choice.
 
 - A provider above the shell never sets state after mount, from an effect, `requestAnimationFrame`, or a timer. Each `useSidebar` consumer re-renders on the change, and on the mobile profile that was one 150 ms task right after hydration (TBT 4x on `/courses`). Flip a DOM attribute from a callback ref instead (`settle` in `ui/sidebar.tsx`).
@@ -137,8 +137,8 @@ The report goes to `.playwright/perf/report.md`. A ✓ meets the target, a ✗ m
 - Cost: each registered link refetches once per 30 s while the user is active, about 13 requests per 30 s for an admin. Keep the registered set small.
 - A detail page whose `generateMetadata` reads the request (`connection()`, cookies, uncached session) cannot prefetch its head. Read `getSessionUser()` there, as `getAdminOrganizationName` does.
 - A `dynamic()` tab chunk loads on first visit and shows a fallback. Preload it from the list (`preloadAdminOrganizationDetail`), and on mount of the detail and `/organization` pages once on idle, so a tab switch never waits for a chunk. The `/organization` page loads its tabs one per idle slot, because loading them together evaluates every chunk in one long frame and adds to mobile TBT.
-- Route fallbacks use `DashboardLoading`: the header shows in the first frame, and the content area stays empty. `NavigationProgress` (dashboard layout) shows a 3px brand bar at the top after 150 ms. The owner chose the bar over the spinner on 2026-11-28: a wait under 150 ms reads as instant.
-- The bar runs while a `RouteLoading` fallback is mounted, or from a link click to another path until the URL commits. It starts at 25%, trickles toward 90%, completes at 100%, and fades out. It stays at least 300 ms. A back navigation to a page in memory shows no bar.
+- Navigation behaves as on GitHub (Turbo). The old page stays active until the new page is fully loaded. `DashboardLoading` shows only on a hard load, as the one `Suspense` fallback around `children` in the dashboard layout.
+- Bar behavior and GitHub's measurements: `.agents/references/ui-components.md`, "Loading states".
 
 ## Prefetch cache headers
 

@@ -1,6 +1,5 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 
 import { useTranslations } from 'next-intl'
@@ -38,6 +37,7 @@ import { Link } from '@/components/ui/link'
 import { toast } from '@/components/ui/toast'
 import { type Certificate } from '@/db/queries/certificate'
 import { useActionError } from '@/hooks/use-action-error'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 import { cn } from '@/lib/utils'
 
 const TOUCH =
@@ -56,7 +56,7 @@ export const CertificateActions = ({
   const tWizard = useTranslations('CertificateWizard')
 
   const actionError = useActionError()
-  const { refresh, push } = useRouter()
+  const { refresh, push } = useProgressRouter()
   const { impersonating, user } = useSession()
   const [pending, startTransition] = useTransition()
   const [withdrawing, setWithdrawing] = useState(false)

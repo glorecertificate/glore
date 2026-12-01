@@ -1,6 +1,5 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 import { useTranslations } from 'next-intl'
@@ -34,6 +33,7 @@ import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '@/c
 import { Spinner } from '@/components/ui/spinner'
 import { type User } from '@/db/queries/user'
 import { usePoll } from '@/hooks/use-poll'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 import { APP_ROOT, OPEN_INVITATION_ROOT, REGISTER_ROOT } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
@@ -46,7 +46,7 @@ export const readInvitations = async () => {
 }
 
 export const OrganizationSwitcher = () => {
-  const { push } = useRouter()
+  const { push } = useProgressRouter()
   const { isMobile, open, setActivePath, setOpenMobile } = useSidebar()
   const t = useTranslations('Layout')
   const tOrganization = useTranslations('Organization')

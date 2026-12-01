@@ -1,6 +1,5 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { startTransition, useEffect, useId, useState } from 'react'
 
 import { useTranslations } from 'next-intl'
@@ -27,6 +26,7 @@ import {
   type LearnerLesson,
   REFLECTION_MIN_LENGTH,
 } from '@/db/queries/learning'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 import { useScrollReset } from '@/hooks/use-scroll-reset'
 import { cn } from '@/lib/utils'
 
@@ -42,7 +42,7 @@ const PlayerLesson = ({
   overview: CourseOverview
 }) => {
   const t = useTranslations('Learning.player')
-  const { push } = useRouter()
+  const { push } = useProgressRouter()
   const { localeItems } = useI18n()
   const [saving, setSaving] = useState(false)
   const progress = useLessonProgress(lesson, overview.language)

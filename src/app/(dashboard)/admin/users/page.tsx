@@ -1,12 +1,9 @@
-import { Suspense } from 'react'
-
 import { createSearchParamsCache } from 'nuqs/server'
 
 import { loadAdminOrganizationOptions, loadAdminUsers } from '@/actions/admin/views'
 import { AdminUsers } from '@/components/features/admin/users'
 import { adminUsersParsers } from '@/components/features/admin/users-params'
 import { DashboardPage } from '@/components/layout/dashboard-page'
-import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { PageTitle } from '@/components/layout/page-title'
 import { generateIntlMetadata } from '@/lib/metadata'
 
@@ -40,9 +37,7 @@ const AdminUsersPage = ({ searchParams }: PageProps<'/admin/users'>) => (
     description={<PageTitle namespace="Admin.users" name="description" />}
     title={<PageTitle namespace="Admin.users" name="title" />}
   >
-    <Suspense fallback={<LoadingFallback />}>
-      <AdminUsersContent searchParams={searchParams} />
-    </Suspense>
+    <AdminUsersContent searchParams={searchParams} />
   </DashboardPage>
 )
 

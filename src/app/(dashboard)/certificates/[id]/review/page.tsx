@@ -1,5 +1,4 @@
 import { notFound, redirect } from 'next/navigation'
-import { Suspense } from 'react'
 
 import { loadCertificate, loadCertificateActivity, loadReviewContext } from '@/actions/certificates/detail-data'
 import { getViewer } from '@/actions/viewer'
@@ -9,7 +8,6 @@ import { SubmittedAgo } from '@/components/features/certificates/review/submitte
 import { ReviewWorkspace } from '@/components/features/certificates/review/workspace'
 import { DashboardHeader } from '@/components/layout/dashboard-header'
 import { DashboardPage } from '@/components/layout/dashboard-page'
-import { PageTitle } from '@/components/layout/page-title'
 import { fullName } from '@/lib/utils'
 
 const ReviewPageContent = async ({ params }: { params: PageProps<'/certificates/[id]/review'>['params'] }) => {
@@ -69,18 +67,7 @@ const ReviewBand = async ({ params }: { params: PageProps<'/certificates/[id]/re
 }
 
 const ReviewPage = ({ params }: PageProps<'/certificates/[id]/review'>) => (
-  <DashboardPage
-    overlap
-    header={
-      <Suspense
-        fallback={
-          <DashboardHeader parent="certificates" title={<PageTitle name="reviewTitle" namespace="CertificateList" />} />
-        }
-      >
-        <ReviewBand params={params} />
-      </Suspense>
-    }
-  >
+  <DashboardPage overlap header={<ReviewBand params={params} />}>
     <ReviewPageContent params={params} />
   </DashboardPage>
 )

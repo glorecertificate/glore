@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { startTransition, useEffect, useRef, useState } from 'react'
 
 import { useTranslations } from 'next-intl'
@@ -34,6 +33,7 @@ import { Label } from '@/components/ui/label'
 import { PasswordInput } from '@/components/ui/password-input'
 import { toast } from '@/components/ui/toast'
 import { timestampMillis } from '@/db/queries/organization'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 import { useResetOnHide } from '@/hooks/use-reset-on-hide'
 import { APP_ROOT, AUTH_ROOT } from '@/lib/constants'
 import { isNavigationError } from '@/lib/navigation-error'
@@ -70,7 +70,7 @@ export const InvitationCard = ({
   view,
 }: InvitationCardProps) => {
   const { locale } = useI18n()
-  const router = useRouter()
+  const router = useProgressRouter()
   const t = useTranslations('Invite')
   const errorMessage = useInvitationError()
   const [pending, setPending] = useState<Pending | null>(null)

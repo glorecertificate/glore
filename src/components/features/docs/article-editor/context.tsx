@@ -1,6 +1,5 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { createContext, startTransition, use, useRef, useState } from 'react'
 
 import { type Locale } from 'next-intl'
@@ -20,6 +19,7 @@ import {
 } from '@/components/features/docs/article-editor/translation-fields'
 import { type TranslatedField } from '@/components/features/translations/use-translate'
 import { DOC_AUDIENCES, type DocArticle, type DocAudience, type DocCategory } from '@/db/queries/doc'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 import { DEFAULT_LOCALE, INTL_PLACEHOLDER, type IntlRecord, LOCALES } from '@/lib/i18n'
 import { hasText } from '@/lib/translate'
 
@@ -81,7 +81,7 @@ const localeChanged = (draft: ArticleDraft, saved: ArticleDraft, locale: Locale)
   draft.languages.includes(locale) !== saved.languages.includes(locale)
 
 const useArticleProvider = (options: ArticleProviderOptions) => {
-  const { replace, refresh } = useRouter()
+  const { replace, refresh } = useProgressRouter()
   const [language, setLanguage] = useQueryState(
     LANGUAGE_PARAM,
     parseAsStringEnum(LOCALES).withOptions(paramOptions).withDefault(options.language)

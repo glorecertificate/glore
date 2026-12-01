@@ -211,3 +211,13 @@ Owner decisions, 2026-11-18. Controls keep their visible size on every device.
 - All editors (course, docs, legal) put `EditorActions` next to the language tabs. Below `sm` the tabs take a full row and Translate and Ask AI share the next row, half each. Ask AI shows only on coarse pointers and opens the AI menu at the caret (`AskAIProvider`). The toolbar AI button is hidden on coarse pointers.
 - `useTouchBlockDrag` moves a top-level block from its grip on touch, with a drop line and auto-scroll near the viewport edges. The grip shows on the block that holds the caret.
 - `lesson-editor.tsx` wraps the vendored editor. Below `xl` the fixed toolbar is one row that scrolls sideways and sticks to the viewport. On coarse pointers the floating selection toolbar is hidden.
+
+## Script bytes
+
+- Import `m` as `import * as m from 'motion/react-m'`, never from `motion/react`: that entry pulls every motion feature into the initial bundle (about 45 KB). `AnimatePresence`, `MotionConfig`, `LazyMotion`, and `useReducedMotion` still come from `motion/react`, which costs about 20 KB. `MotionFeatures` loads `domMax` from `lib/motion-features.ts` on idle, once, and passes the loaded bundle to later mounts at once.
+- `toast` (`ui/toast.ts`) returns nothing. It arms the `Toaster` (`ui/toaster.tsx`), which loads `sonner` on the first call or on idle, and it waits until the Toaster has mounted. If the chunk fails, the error is reported, the gate resets, and the next `toast` call retries.
+- `sonner` does not replay a toast to a Toaster that mounts later. Our code imports `sonner` only through `ui/toast.ts` and `ui/toaster-view.tsx`. The vendored editor imports it directly, so `RichContentEditor` calls `armToaster()` on mount.
+- A dialog with a form (`invite-dialog`) mounts through `next/dynamic` with `loading: () => null` on the first open, and preloads on idle, hover, and focus.
+- The notification bell opens its popover only after the body chunk has loaded (already cached after idle or hover), so the popover never shows a swap. If the chunk fails, the popover stays closed and the error is reported.
+- Keep `ErrorIcon` static in `error-fallback.tsx`. A chunk failure renders `ErrorFallback`, and a lazy icon chunk would fail for the same reason and reach Next's bare error page. `NotFoundIcon` was lazy before and a not-found does not come from a chunk failure.
+- The floor of a page is about 150 KB of React and Next plus about 50 KB of root providers (`cn`, `nuqs`, `use-intl`). The 150 KB public budget cannot be met until that floor moves (`/privacy` is 200 KB).

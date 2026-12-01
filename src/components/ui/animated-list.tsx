@@ -6,9 +6,9 @@ import {
   type HTMLMotionProps,
   type MotionNodeAnimationOptions,
   type Transition,
-  m,
   useReducedMotion,
 } from 'motion/react'
+import * as m from 'motion/react-m'
 
 import { MotionFeatures } from '@/components/ui/motion-features'
 import { EASE_OUT, SPRING } from '@/lib/motion'

@@ -1,7 +1,7 @@
 {
   "name": "GloRe Certificate",
   "shortName": "GloRe",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "slug": "glore",
   "separator": "·",
   "keywords": ["glore", "certificate", "elearning", "soft skills"],

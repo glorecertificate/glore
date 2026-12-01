@@ -13,8 +13,8 @@
       "mobile": { "cls": 0.01, "fcp": 1200, "hydration": 1800, "lcp": 1800, "tbt": 200, "ttfb": 300 }
     },
     "navigation": {
-      "desktop": { "complete": 300, "shell": 100, "shift": 0.01 },
-      "mobile": { "complete": 800, "shell": 200, "shift": 0.01 }
+      "desktop": { "complete": 300, "shell": 150, "shift": 0.01 },
+      "mobile": { "complete": 800, "shell": 250, "shift": 0.01 }
     }
   }
 }

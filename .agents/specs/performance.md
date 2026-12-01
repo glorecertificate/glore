@@ -64,10 +64,10 @@ The report goes to `.playwright/perf/report.md`. A ✓ meets the target, a ✗ m
 
 ## CI
 
-- The `Perf` job in `.github/workflows/perf.yml` runs on each pull request and each push to `main`. It skips the merge queue.
+- The `Perf` job in `.github/workflows/perf.yml` runs on each pull request and each push to `main`. It skips the merge queue. It reports timing and never gates a merge.
 - Four `Measure` jobs run in parallel. Each one builds and starts the app like `E2E / E2E` and runs `test:perf --shard=<n>/4`. The perf project sets `fullyParallel: true`, so Playwright splits the cases by test, and each case runs in exactly one shard. Each shard keeps `workers: 1` and uploads its results as `perf-shard-<n>` for 1 day.
 - The last job is named `Perf`. It downloads the four shard artifacts into one folder, runs `qa:perf` once, and uploads `perf-results` for 30 days. Each case writes its own file, so the merge needs no change to `scripts/perf.mts`, and the report is the same as for one runner.
-- The `Perf` job fails when a `Measure` job fails or is skipped, and when `qa:perf` fails.
+- The `Perf` job fails when a `Measure` job fails or is skipped, or when no result exists. A timing regression never fails it.
 - On a pull request each shard also builds the base commit and starts it on port 3001 on the same runner, so the base and the head of a case always run on one runner. Each server has its own database and its own logins. The head uses `glore` and the base uses `glore_base`, which the job migrates, imports, and seeds with the base code.
 - The separate database lets the base run after a destructive migration. The setup project logs each role in on each server and saves one storage state per target, because sessions live in the database.
 - Each load and navigation case alternates between the base and the head on each run. Each interaction case runs one block on each server.
@@ -80,9 +80,16 @@ The report goes to `.playwright/perf/report.md`. A ✓ meets the target, a ✗ m
 - On four A/A comparisons of about 420 cells, on one machine and on one CI runner, this rule flagged no regression.
 - Each shard then re-measures its flagged cases with `PERF_PASS=confirm PERF_RUNS=10` into `.playwright/perf/confirm/`. A ▲ stands only when the same case and metric flag again in that pass. A case the pass did not measure keeps its ▲. `qa:perf --flagged` prints the grep of the flagged cases, and `qa:perf --confirm <dir>` applies the pass.
 - TBT starts at navigation, not at FCP, so a faster FCP moves no hydration work into the window. JS KB counts only scripts that start before hydration ends, so route prefetches after hydration stay in the Prefetch KB column.
-- The job fails on a regression.
-- It reports target misses in the step summary. `qa:perf --strict` also fails on a miss.
-- `Perf` is not a required check.
+- It reports regressions and target misses in the step summary. `qa:perf --strict` also fails on a miss.
+- `Perf` is not a required check. Shared runners make timing noisy (owner decision: timing stays advisory).
+
+### Byte gate
+
+- The required check is `Perf bytes / Perf bytes` (`perf-bytes.yml`, called by `ci.yml`). It is the only perf check that fails a pull request. The owner adds it to the `Default branch` ruleset.
+- Script KB and Prefetch KB come from the transfer sizes of one cold load, so they hold no CPU noise. The job builds the head and the base, runs the `load` cases once per target (`PERF_RUNS=1`), re-runs a flagged case 3 times, and runs `qa:perf --bytes`. This skips the 4 timing shards and the 5 runs per case.
+- Rule: a case fails when a byte metric grows by more than the 2 KB floor against the base (no 10% ratio, which would allow 30 KB on a 300 KB route), or when it goes over its budget while the base is within it. A flagged case must flag again in the confirmation pass.
+- A budget that the base already misses fails nothing, so a case over budget may stay equal or shrink. Growth over the floor still fails there. The table marks those cases ✗. Remove the exemption when the app meets its budgets.
+- On `merge_group` and on `push` the job runs no step and passes, so the queue never waits for it. A missing base result fails the job.
 
 ## Limits
 
@@ -133,14 +140,8 @@ The report goes to `.playwright/perf/report.md`. A ✓ meets the target, a ✗ m
 
 ## Prefetch cache headers
 
-- A prerendered route answers a tree prefetch (`next-router-segment-prefetch: /_tree`) with `Cache-Control: s-maxage=<revalidate>` and, when its `revalidate` is below its `expire`, `stale-while-revalidate=<expire - revalidate>`.
-- The response has no `max-age`, so Chromium stores it as stale. A second fetch of the same URL (a reload, or the redirect document of `/courses/[slug]/learn` without a lesson) comes from the HTTP cache at once, and Chromium sends a background revalidation request with the initiator `other`. That request stays pending for 8 s or more, so `settle()` in `e2e/perf/vitals.ts` never sees zero requests in flight. The server answers it in 6 to 7 ms: the wait is in the browser (#252).
-- Only `/courses` and `/courses/skills` had it, because `listSkillGroups` used `cacheLife('max')` (revalidate 30 days, expire 1 year). Every other route answers `s-maxage=31536000` alone.
-- `SHELL_LIFE` has `revalidate` equal to `expire`, so Next.js omits `stale-while-revalidate`. The tag still expires the entry on a write. To check a new shell-read fetch, request a route with the headers `rsc: 1`, `next-router-prefetch: 1`, and `next-router-segment-prefetch: /_tree`, follow the redirect, and look for `stale-while-revalidate` in the response.
-- The case `load desktop admin /courses/welcome-to-glore/learn` covers it. The mobile profile also runs it.
+Stale-while-revalidate on prerendered tree prefetches, and why `settle()` waits on it, are in `.agents/references/prefetch-cache-headers.md`.
 
 ## Cold starts
 
-- A new Vercel instance on qa took 5.35 s to the first byte, and a warm one 0.35 s (2026-11-28). Root layout reads with the default `'use cache'` went to the database on each new instance: 0.8 to 1.2 s each.
-- With `'use cache: remote'` (#273) those reads take 50 to 140 ms on a new instance, and a cold request after 29 min idle took 1.96 s.
-- The rest is the instance boot and the page's own reads. Signed-in pages read the session from the database, so they still wait for a Neon compute that woke from its 5 min suspend.
+Measurements of a new Vercel instance on qa are in `.agents/references/cold-starts.md`.

@@ -110,7 +110,7 @@ jobs:
           pnpm run build
       - name: Measure the page loads
         if: github.event_name == 'pull_request'
-        run: pnpm run test:perf --grep "^load "
+        run: pnpm run test:perf load.perf.ts
       - name: Confirm the flagged cases
         if: github.event_name == 'pull_request'
         run: |

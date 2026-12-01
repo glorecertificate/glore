@@ -30,6 +30,11 @@ jobs:
     permissions:
       contents: read
     uses: ./.github/workflows/perf.yml
+  perf-bytes:
+    name: Perf bytes
+    permissions:
+      contents: read
+    uses: ./.github/workflows/perf-bytes.yml
   deploy:
     name: Deploy
     needs: [check, e2e]

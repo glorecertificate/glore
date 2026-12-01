@@ -80,7 +80,7 @@ Both workflows use `anthropics/claude-code-action` with the Claude GitHub app, s
 - `e2e.yml` starts Postgres and Mailpit services and an S3Mock service for R2 (`R2_ENDPOINT`), migrates, imports the catalog, seeds, runs `next build`, then Playwright's `webServer` runs `next start` on port 3000.
 - `e2e.yml` takes a `browsers` input (default `chromium`), which sets `E2E_BROWSERS`. `browsers.yml` runs it with `webkit,firefox` every night at 03:00 UTC on `main`, and on demand. WebKit runs as an iPhone at 390 px, and both run only the smoke specs (`SMOKE` in `playwright.config.ts`).
 - `uptime.yml` checks production every 15 minutes: the health route, the login page, and a lookup of an unknown certificate code. A failed run sends an email to the person who last changed its schedule. GitHub turns off the schedule after 60 days with no activity in the repository.
-- `perf.yml` runs outside the merge queue. Four `Measure` shards use the same setup, build the base commit too, and measure both on one runner with `test:perf --shard`. The final job `Perf` merges the shard results and writes the report once (`performance.md`).
+- `perf.yml` runs outside the merge queue. Four `Measure` shards use the same setup, build the base commit too, and measure both on one runner with `test:perf --shard`. The final job `Perf` merges the shard results and writes the report once, and never fails on timing (`performance.md`). `perf-bytes.yml` (job `Perf bytes`) gates the byte budgets on a PR, and its steps skip on `merge_group` and `push`, so the job passes there.
 - CI has dummy R2 credentials, so the PDF approval test in `certificate-lifecycle.spec.ts` skips there and runs only locally against the real bucket.
 - CI launches Chromium with WebGL off: the `cobe` globe on software WebGL takes over 8 cores and starves the runner.
 - `release.yml` deploys production after `check.yml` and the `Version` job, with `migrate: true`. `Version` refuses a tag when its commit is not the release commit, is not on `main`, or is not in the promoted history of the preview.
@@ -100,7 +100,7 @@ Both workflows use `anthropics/claude-code-action` with the Claude GitHub app, s
 - A release goes through a PR, because nothing pushes to `main` directly. On a `release/<version>` branch from `main`, `pnpm run release <version>` runs check and build, bumps the version, writes `CHANGELOG.md`, commits `chore(release): v<version>`, and pushes the branch.
 - After the queue merges the release PR, promote that commit and check it. Then `pnpm run release:tag` finds the release commit on `main`, checks that it was promoted, tags it, pushes the tag, and creates the GitHub release from the `CHANGELOG.md` section.
 - Only CI deploys. `vercel.json` sets `git.deploymentEnabled: false`, so Vercel makes no Git builds and no `Vercel` check.
-- The `Default branch` ruleset requires `Check / Check`, `E2E / E2E`, `Claude review`, `Tasks`, `Title`, and CodeQL.
+- The `Default branch` ruleset requires `Check / Check`, `E2E / E2E`, `Claude review`, `Tasks`, `Title`, and CodeQL. The owner adds `Perf bytes / Perf bytes` after the byte gate merges.
 - The ruleset requires no deployment, because the merge queue rejects a PR when a ruleset requires one. `E2E / E2E` builds and starts the app instead.
 - The ruleset also requires a PR with all conversations resolved, squash merges through the merge queue, and no force-push. Admins can bypass it on request.
 - Build detail and the flags that MUST stay: `workflow.md`, "CI builds".

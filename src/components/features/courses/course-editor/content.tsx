@@ -10,6 +10,7 @@ import { type PendingChange, commitPending } from '@/components/features/courses
 import { resolvedDynamic } from '@/components/features/courses/course-editor/resolved-dynamic'
 import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { useSession } from '@/components/providers/session'
+import { armToaster } from '@/components/ui/toast'
 import { type IntlRecord } from '@/lib/i18n'
 
 const EditorFallback = () => <LoadingFallback className="min-h-96 rounded-lg border" />
@@ -56,6 +57,8 @@ export const RichContentEditor = ({
   useEffect(() => {
     onChangeRef.current = onChange
   })
+
+  useEffect(() => armToaster(), [])
 
   useEffect(() => {
     flushRef.current = () => commitPending(pendingRef, timerRef)

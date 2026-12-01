@@ -4,7 +4,8 @@ import { createContext, use } from 'react'
 
 import * as TabsPrimitive from '@radix-ui/react-tabs'
 import { type VariantProps, cva } from 'class-variance-authority'
-import { AnimatePresence, m } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
+import * as m from 'motion/react-m'
 
 import { MotionFeatures } from '@/components/ui/motion-features'
 import { useComposedRefs } from '@/hooks/use-composed-refs'

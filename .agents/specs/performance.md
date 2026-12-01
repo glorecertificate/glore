@@ -86,7 +86,7 @@ The report goes to `.playwright/perf/report.md`. A ✓ meets the target, a ✗ m
 
 ### Byte gate
 
-- The required check is `Perf bytes / Perf bytes` (`perf-bytes.yml`, called by `ci.yml`). It is the only perf check that fails a pull request. The owner adds it to the `Default branch` ruleset.
+- The required check is `Perf bytes / Perf bytes` (`perf-bytes.yml`, called by `ci.yml`). It is the only perf check that fails a pull request, and the `Default branch` ruleset requires it.
 - Script KB and Prefetch KB come from the transfer sizes of one cold load, so they hold no CPU noise. The job builds the head and the base, runs the `load` cases once per target (`PERF_RUNS=1`), re-runs a flagged case 3 times, and runs `qa:perf --bytes`. This skips the 4 timing shards and the 5 runs per case.
 - Rule: a case fails when a byte metric grows by more than the 2 KB floor against the base (no 10% ratio, which would allow 30 KB on a 300 KB route), or when it goes over its budget. A flagged case must flag again in the confirmation pass.
 - A case with no base result is marked ✗ over budget and fails nothing.

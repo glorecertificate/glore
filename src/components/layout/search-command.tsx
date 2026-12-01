@@ -1,7 +1,6 @@
 'use client'
 
 import { type Route } from 'next'
-import { useRouter } from 'next/navigation'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import { type default as Fuse } from 'fuse.js'
@@ -48,6 +47,7 @@ import { Kbd, KbdGroup } from '@/components/ui/kbd'
 import { Spinner } from '@/components/ui/spinner'
 import { type Course } from '@/db/queries/course'
 import { useDebounce } from '@/hooks/use-debounce'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 
 const IDLE_GROUPS: NavigationGroup[] = ['pages', 'actions', 'content', 'admin']
 const GROUPS: NavigationGroup[] = ['pages', 'actions', 'settings', 'organization', 'content', 'admin']
@@ -61,7 +61,7 @@ export const SearchCommand = ({ open, onOpenChange, ...props }: React.ComponentP
   const t = useTranslations('Search')
   const tOrganization = useTranslations('Organization')
   const tCertificates = useTranslations('CertificateStatus')
-  const { push } = useRouter()
+  const { push } = useProgressRouter()
   const { localize } = useI18n()
   const { organization: active, prefetchOrganizations, switchOrganization, user } = useSession()
   const docs = useDocsSearch()

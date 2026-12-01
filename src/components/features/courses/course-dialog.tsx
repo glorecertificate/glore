@@ -1,7 +1,6 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useRouter } from 'next/navigation'
 
 import { useTranslations } from 'next-intl'
 
@@ -11,6 +10,7 @@ import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { toast } from '@/components/ui/toast'
 import { type Course } from '@/db/queries/course'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 
 const CourseSettings = dynamic(
   async () => (await import('@/components/features/courses/course-editor/settings')).CourseSettings,
@@ -27,7 +27,7 @@ export const CourseDialog = ({
   course?: CourseSettingsValues
   onSuccess?: (course: Course) => void
 }) => {
-  const { push } = useRouter()
+  const { push } = useProgressRouter()
   const t = useTranslations('CourseCommon')
 
   const isEdit = !!course

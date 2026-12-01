@@ -1,5 +1,4 @@
 import { notFound, redirect } from 'next/navigation'
-import { Suspense } from 'react'
 
 import {
   findCertificateActivity,
@@ -102,15 +101,7 @@ const CertificatesNewBand = ({ organization }: { organization?: React.ReactNode 
 )
 
 const CertificatesNewPage = (props: PageProps<'/certificates/new'>) => (
-  <DashboardPage
-    overlap
-    header={
-      <Suspense fallback={<CertificatesNewBand />}>
-        <CertificatesNewBand organization={<NewRequestOrganization />} />
-      </Suspense>
-    }
-    width="content"
-  >
+  <DashboardPage overlap header={<CertificatesNewBand organization={<NewRequestOrganization />} />} width="content">
     <CertificatesNewContent searchParams={props.searchParams} />
   </DashboardPage>
 )

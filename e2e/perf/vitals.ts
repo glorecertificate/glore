@@ -151,7 +151,10 @@ const observeVitals = () => {
   const watchActive = (target: Element, since: number) => {
     requestAnimationFrame(() => {
       if (store.activePaint > 0 || store.pointerAt !== since) return
-      if (target.closest('[data-active], [aria-current]')) {
+      if (
+        target.closest('[data-active], [aria-current]') ||
+        document.querySelector('[data-slot="navigation-progress"][data-state="active"]')
+      ) {
         store.activePaint = performance.now()
         return
       }

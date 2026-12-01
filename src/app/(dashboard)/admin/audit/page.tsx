@@ -1,5 +1,3 @@
-import { Suspense } from 'react'
-
 import { createSearchParamsCache } from 'nuqs/server'
 
 import { loadAdminAudit } from '@/actions/admin/views'
@@ -7,7 +5,6 @@ import { AdminAudit } from '@/components/features/admin/audit'
 import { AdminAuditExport } from '@/components/features/admin/audit-export'
 import { adminAuditParsers } from '@/components/features/admin/audit-params'
 import { DashboardPage } from '@/components/layout/dashboard-page'
-import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { PageTitle } from '@/components/layout/page-title'
 import { generateIntlMetadata } from '@/lib/metadata'
 
@@ -32,9 +29,7 @@ const AdminAuditPage = ({ searchParams }: PageProps<'/admin/audit'>) => (
     description={<PageTitle namespace="Admin.audit" name="description" />}
     title={<PageTitle namespace="Admin.audit" name="title" />}
   >
-    <Suspense fallback={<LoadingFallback />}>
-      <AdminAuditContent searchParams={searchParams} />
-    </Suspense>
+    <AdminAuditContent searchParams={searchParams} />
   </DashboardPage>
 )
 

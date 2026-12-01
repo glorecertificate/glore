@@ -1,5 +1,3 @@
-import { Suspense } from 'react'
-
 import { getTranslations } from 'next-intl/server'
 
 import { loadDashboard } from '@/actions/dashboard/load'
@@ -9,7 +7,7 @@ import { PageTitle } from '@/components/layout/page-title'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/components/ui/link'
 
-const DashboardBandContent = async () => {
+export const DashboardBand = async () => {
   const [data, t, tSearch] = await Promise.all([
     loadDashboard(),
     getTranslations('Dashboard'),
@@ -32,9 +30,3 @@ const DashboardBandContent = async () => {
   if (data.view === 'volunteer') return <DashboardHeader title={t('greeting', { name: data.firstName })} />
   return <DashboardHeader title={<PageTitle name="dashboard" namespace="Layout" />} />
 }
-
-export const DashboardBand = () => (
-  <Suspense fallback={<DashboardHeader title={<PageTitle name="dashboard" namespace="Layout" />} />}>
-    <DashboardBandContent />
-  </Suspense>
-)

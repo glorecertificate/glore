@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation'
-import { Suspense } from 'react'
 
 import { getLocale } from 'next-intl/server'
 import { createSearchParamsCache, parseAsStringEnum } from 'nuqs/server'
@@ -11,7 +10,6 @@ import { CourseEditorView } from '@/components/features/courses/course-editor/vi
 import { CourseOverviewView } from '@/components/features/courses/course-overview'
 import { CourseOverviewHeader } from '@/components/features/courses/course-overview/header'
 import { DashboardHeader } from '@/components/layout/dashboard-header'
-import { DashboardLoading } from '@/components/layout/dashboard-loading'
 import { DashboardPage } from '@/components/layout/dashboard-page'
 import { LOCALES } from '@/lib/i18n'
 
@@ -51,12 +49,13 @@ const CourseOverviewContent = async ({
   if (!data) return notFound()
 
   const isSkillLearner = data.access === 'learner' && data.overview.type === 'skill'
-  const completedSkills = isSkillLearner ? (await loadSkillProgress(userId)).completedCourseIds.length : null
-
-  const completionResult =
+  const [skillProgress, completionResult] = await Promise.all([
+    isSkillLearner ? loadSkillProgress(userId) : null,
     data.access === 'learner' && data.overview.enrollment?.completedAt
-      ? await loadCompletion(slug, data.overview.language)
-      : null
+      ? loadCompletion(slug, data.overview.language)
+      : null,
+  ])
+  const completedSkills = skillProgress ? skillProgress.completedCourseIds.length : null
   const completion = completionResult?.status === 'ok' ? completionResult.completion : null
 
   return (
@@ -69,27 +68,15 @@ const CourseOverviewContent = async ({
   )
 }
 
-const CoursePageContent = async ({ params, searchParams }: PageProps<'/courses/[slug]'>) => {
+const CoursePage = async ({ params, searchParams }: PageProps<'/courses/[slug]'>) => {
   const [{ slug }, { user }] = await Promise.all([params, getViewerContext()])
   if (user.canEdit) return <CourseEditorView slug={slug} />
 
   return (
-    <DashboardPage
-      header={
-        <Suspense fallback={<DashboardHeader parent="courses" />}>
-          <CourseHeader searchParams={searchParams} slug={slug} />
-        </Suspense>
-      }
-    >
+    <DashboardPage header={<CourseHeader searchParams={searchParams} slug={slug} />}>
       <CourseOverviewContent searchParams={searchParams} slug={slug} userId={user.id} />
     </DashboardPage>
   )
 }
-
-const CoursePage = (props: PageProps<'/courses/[slug]'>) => (
-  <Suspense fallback={<DashboardLoading parent="courses" />}>
-    <CoursePageContent {...props} />
-  </Suspense>
-)
 
 export default CoursePage

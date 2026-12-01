@@ -1,12 +1,9 @@
-import { Suspense } from 'react'
-
 import { createSearchParamsCache } from 'nuqs/server'
 
 import { loadAdminCertificates, loadAdminOrganizationOptions } from '@/actions/admin/views'
 import { AdminCertificates } from '@/components/features/admin/certificates'
 import { adminCertificatesParsers } from '@/components/features/admin/certificates-params'
 import { DashboardPage } from '@/components/layout/dashboard-page'
-import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { PageTitle } from '@/components/layout/page-title'
 import { generateIntlMetadata } from '@/lib/metadata'
 
@@ -39,9 +36,7 @@ const AdminCertificatesPage = ({ searchParams }: PageProps<'/admin/certificates'
     description={<PageTitle namespace="Admin.certificates" name="description" />}
     title={<PageTitle namespace="Admin.certificates" name="title" />}
   >
-    <Suspense fallback={<LoadingFallback />}>
-      <AdminCertificatesContent searchParams={searchParams} />
-    </Suspense>
+    <AdminCertificatesContent searchParams={searchParams} />
   </DashboardPage>
 )
 

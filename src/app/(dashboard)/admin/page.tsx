@@ -1,11 +1,9 @@
-import { Suspense } from 'react'
-
 import { type Locale } from 'next-intl'
 import { getLocale } from 'next-intl/server'
 
 import { loadAdminOverview } from '@/actions/admin/overview-core'
 import { loadEditorSummary } from '@/actions/dashboard/editor'
-import { AdminOverview, AdminOverviewSkeleton } from '@/components/features/admin/overview'
+import { AdminOverview } from '@/components/features/admin/overview'
 import { AdminOverviewError } from '@/components/features/admin/overview-error'
 import { DashboardHeader } from '@/components/layout/dashboard-header'
 import { DashboardPage } from '@/components/layout/dashboard-page'
@@ -19,7 +17,7 @@ export const generateMetadata = generateIntlMetadata({
   title: 'title',
 })
 
-const AdminOverviewBandContent = async () => {
+const AdminOverviewBand = async () => {
   const result = await loadAdminOverview()
   const oldest = result?.data?.decisions.oldestApplication
   return (
@@ -37,19 +35,6 @@ const AdminOverviewBandContent = async () => {
   )
 }
 
-const AdminOverviewBand = () => (
-  <Suspense
-    fallback={
-      <DashboardHeader
-        description={<PageTitle name="description" namespace="Admin.overview" />}
-        title={<PageTitle name="title" namespace="Admin.overview" />}
-      />
-    }
-  >
-    <AdminOverviewBandContent />
-  </Suspense>
-)
-
 const AdminOverviewContent = async () => {
   const locale = await getLocale()
   const [result, editor] = await Promise.all([loadAdminOverview(), loadEditorSummary(locale as Locale)])
@@ -58,7 +43,7 @@ const AdminOverviewContent = async () => {
 }
 
 const AdminOverviewPage = () => (
-  <DashboardPage fallback={<AdminOverviewSkeleton />} header={<AdminOverviewBand />} overlap>
+  <DashboardPage header={<AdminOverviewBand />} overlap>
     <AdminOverviewContent />
   </DashboardPage>
 )

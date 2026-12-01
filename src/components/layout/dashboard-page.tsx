@@ -1,8 +1,7 @@
-import React, { Fragment, Suspense } from 'react'
+import React, { Fragment } from 'react'
 
 import { DashboardHeader } from '@/components/layout/dashboard-header'
 import { DynamicMarker } from '@/components/layout/dynamic-marker'
-import { LoadingFallback } from '@/components/layout/loading-fallback'
 import { type NavigationId } from '@/components/layout/navigation'
 import { Main } from '@/components/ui/main'
 
@@ -12,7 +11,6 @@ export const DashboardPage = ({
   children,
   description,
   header,
-  fallback,
   overlap,
   parent,
   provider,
@@ -24,7 +22,6 @@ export const DashboardPage = ({
   breadcrumb?: React.ReactNode
   description?: React.ReactNode
   header?: React.ReactNode
-  fallback?: React.ReactNode
   overlap?: boolean
   parent?: NavigationId
   provider?: React.ComponentType
@@ -45,7 +42,7 @@ export const DashboardPage = ({
         />
       )}
       <Main overlap={overlap} width={width} {...props}>
-        {fallback === null ? children : <Suspense fallback={fallback ?? <LoadingFallback />}>{children}</Suspense>}
+        {children}
       </Main>
       <DynamicMarker />
     </Provider>

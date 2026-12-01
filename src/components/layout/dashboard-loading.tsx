@@ -1,9 +1,8 @@
 import { DashboardPage } from '@/components/layout/dashboard-page'
-import { type NavigationId } from '@/components/layout/navigation'
-import { RouteLoading } from '@/components/layout/route-loading'
+import { LoadingFallback } from '@/components/layout/loading-fallback'
 
-export const DashboardLoading = ({ parent, title }: { parent?: NavigationId; title?: React.ReactNode }) => (
-  <DashboardPage className="flex-1" fallback={null} parent={parent} title={title}>
-    <RouteLoading />
+export const DashboardLoading = () => (
+  <DashboardPage className="flex-1">
+    <LoadingFallback className="cursor-progress" size="page" spinner={false} />
   </DashboardPage>
 )

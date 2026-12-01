@@ -1,6 +1,6 @@
 'use client'
 
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { useEffect, useEffectEvent, useState, useSyncExternalStore } from 'react'
 
 import { useTranslations } from 'next-intl'
@@ -9,6 +9,7 @@ import { ArrowLeftIcon, RefreshCwIcon } from '@/components/icons/registry'
 import { type ErrorProps } from '@/components/layout/error-fallback'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 import { APP_ROOT } from '@/lib/constants'
 import { reportClientError } from '@/lib/error-reporting'
 
@@ -19,7 +20,7 @@ const getServerCanGoBack = () => false
 
 export const ErrorActions = ({ error, reset }: ErrorProps) => {
   const pathname = usePathname()
-  const { back, push } = useRouter()
+  const { back, push } = useProgressRouter()
   const t = useTranslations('Common')
 
   const [retrying, setRetrying] = useState(false)

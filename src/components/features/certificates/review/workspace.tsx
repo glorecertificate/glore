@@ -1,6 +1,5 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -38,6 +37,7 @@ import { Form } from '@/components/ui/form'
 import { toast } from '@/components/ui/toast'
 import { type Certificate } from '@/db/queries/certificate'
 import { SKILL_LEVELS } from '@/db/queries/skill-level-description'
+import { useProgressRouter } from '@/hooks/use-progress-router'
 import { useReturnFocus } from '@/hooks/use-return-focus'
 import { DEFAULT_LOCALE, LOCALES, localizeRecord } from '@/lib/i18n'
 import appConfig from '~/config/app.json'
@@ -70,7 +70,7 @@ export const ReviewWorkspace = ({
   results: Record<number, HolderCourseResult>
 }) => {
   const t = useTranslations('CertificateReview')
-  const { push } = useRouter()
+  const { push } = useProgressRouter()
   const { remember, restore } = useReturnFocus()
   const [previewData, setPreviewData] = useState<CertificateInput | null>(null)
   const [busy, setBusy] = useState<Busy>(null)

@@ -1,17 +1,41 @@
 'use client'
 
-import NextLink, { type LinkProps as NextLinkProps } from 'next/link'
+import NextLink, { type LinkProps as NextLinkProps, useLinkStatus } from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 
 import { type VariantProps, cva } from 'class-variance-authority'
 
+import { leavesPage, navigationProgress } from '@/lib/navigation-progress'
 import { prefetchFull, keepFresh as registerFresh } from '@/lib/prefetch'
 import { cn } from '@/lib/utils'
 
 const INTENT_DELAY_MS = 60
 
 export type LinkProps<T> = NextLinkProps<T> & VariantProps<typeof linkVariants> & { keepFresh?: boolean | 'list' }
+
+const LinkProgress = ({ path }: { path: string | null }) => {
+  const { pending } = useLinkStatus()
+  const unmounted = useRef(false)
+
+  useLayoutEffect(
+    () => () => {
+      unmounted.current = true
+    },
+    []
+  )
+
+  useEffect(() => {
+    if (!pending || !path || !leavesPage(path, window.location)) return
+    navigationProgress.begin()
+    return () => {
+      if (unmounted.current) return
+      navigationProgress.end()
+    }
+  }, [path, pending])
+
+  return null
+}
 
 export const Link = <T,>({
   className,
@@ -23,6 +47,7 @@ export const Link = <T,>({
   onTouchStart,
   prefetch,
   variant,
+  children,
   ...props
 }: LinkProps<T>) => {
   const router = useRouter()
@@ -64,7 +89,10 @@ export const Link = <T,>({
       }}
       prefetch={prefetch}
       {...props}
-    />
+    >
+      {children}
+      <LinkProgress path={path} />
+    </NextLink>
   )
 }
 

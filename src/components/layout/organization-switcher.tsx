@@ -48,6 +48,7 @@ export const readInvitations = async () => {
 export const OrganizationSwitcher = () => {
   const { push } = useProgressRouter()
   const { isMobile, open, setActivePath, setOpenMobile } = useSidebar()
+  const collapsed = !open && !isMobile
   const t = useTranslations('Layout')
   const tOrganization = useTranslations('Organization')
   const { organization, prefetchOrganizations, setOrganization, setUser, switchOrganization, switching, user } =
@@ -118,8 +119,8 @@ export const OrganizationSwitcher = () => {
                   </span>
                 )}
               </div>
-              {!open && <span className="sr-only">{organization?.name ?? t('noOrganization')}</span>}
-              <div className={cn('grid flex-1 text-left leading-tight', !open && 'hidden')}>
+              {collapsed && <span className="sr-only">{organization?.name ?? t('noOrganization')}</span>}
+              <div className={cn('grid flex-1 text-left leading-tight', collapsed && 'hidden')}>
                 <span className="truncate font-semibold">{organization?.name ?? t('noOrganization')}</span>
                 {organization && (
                   <span className="truncate text-xs font-normal text-muted-foreground">
@@ -131,7 +132,7 @@ export const OrganizationSwitcher = () => {
                 asChild
                 className={cn(
                   'ml-auto flex size-6 items-center justify-center border border-transparent transition-none hover:border-border',
-                  !open && 'hidden'
+                  collapsed && 'hidden'
                 )}
                 variant="ghost"
               >

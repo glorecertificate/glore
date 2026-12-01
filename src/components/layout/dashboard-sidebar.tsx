@@ -286,10 +286,10 @@ const DashboardSidebarUser = ({ organization }: { organization: UserOrganization
   const tCommon = useTranslations('Common')
   const t = useTranslations('Layout')
 
-  const { open, setOpenMobile } = useSidebar()
+  const { isMobile, open, setOpenMobile } = useSidebar()
   const { openMobile } = useSidebarDrawer()
   const { user } = useSession()
-  const collapsed = !open
+  const collapsed = !open && !isMobile
 
   const [loggingOut, setLoggingOut] = useState(false)
   const [logoutDialogOpen, setLogoutDialogOpen] = useState(false)
@@ -354,7 +354,7 @@ const DashboardSidebarUser = ({ organization }: { organization: UserOrganization
                 )}
               </div>
               {collapsed && <span className="sr-only">{user.firstName}</span>}
-              <div className={cn('grid flex-1 text-left text-sm leading-tight', !open && 'hidden')}>
+              <div className={cn('grid flex-1 text-left text-sm leading-tight', collapsed && 'hidden')}>
                 <span className="flex items-center gap-1 font-semibold text-sidebar-accent-foreground">
                   {user.firstName}
                   {user.isAdmin && (
@@ -386,7 +386,7 @@ const DashboardSidebarUser = ({ organization }: { organization: UserOrganization
                 asChild
                 className={cn(
                   'ml-auto flex size-6 items-center justify-center border border-transparent transition-none hover:border-border',
-                  !open && 'hidden'
+                  collapsed && 'hidden'
                 )}
                 variant="ghost"
               >

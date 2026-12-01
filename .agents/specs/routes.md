@@ -146,3 +146,8 @@ Dashboard layout with an extra gate:
 
 - `/login` is not reachable with a revoked session: `getViewer` and `getCurrentUser` redirect to `/api/v1/session`, which signs the session out and lands on `/login?expired=true`.
 - `LiveRefresh` in the dashboard layout calls `router.refresh()` once for each rise of the unread count, so a decision made by another user shows when its notification arrives.
+
+## Message scopes
+
+- A page scope is only for a page that no `Link` prefetches: `/verify`, `/u/[username]`, `/legal/accept`, `/onboarding/error`, and the invite, join, and onboarding pages, which open from email links or redirects.
+- Put a page scope inside the top-level `Suspense` of the page, so the fallback covers its message read.

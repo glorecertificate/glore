@@ -190,10 +190,10 @@ The two layers stay separate because UI shapes diverge from table columns.
 - `login` and `signInToAcceptInvitation` call `applyUserLocale` (`lib/cookie-store.ts`) so a fresh browser opens in the language stored on the account; an account without a language keeps the cookie as it is.
 - The root layout passes only `MESSAGE_SCOPES.root` (`lib/message-scopes.ts`) to `I18nProvider`, through `pickMessages()`.
 - The `(auth)` and `(dashboard)` layouts add the namespaces of their group with `<MessagesScope scope="<name>">` (`providers/messages-scope.tsx`).
+- The `(dashboard)` layout adds `also={viewerScopes(...)}` from `getViewer()` (`admin`, `team`, `impersonation`). Restricted namespaces (`admin.md`) never go in `dashboard`.
 - Partial Prefetching sends every layout prop two times (`performance.md`). A layout segment is shared, so a prefetch inside the group does not send its scope again.
-- A page scope is only for a page that no `Link` prefetches: `/verify`, `/u/[username]`, `/legal/accept`, `/onboarding/error`, and the invite, join, and onboarding pages, which open from email links or redirects.
-- Put a page scope inside the top-level `Suspense` of the page, so the fallback covers its message read.
-- `src/lib/message-scopes.test.ts` fails when a client component on a route uses a namespace that no scope on that route provides, or when a scope sits in a page below a group layout.
+- Page scopes: `routes.md`, "Message scopes".
+- `src/lib/message-scopes.test.ts` fails when a client component on a route uses a namespace that no scope on that route provides, when a scope sits in a page below a group layout, or when a route outside its audience map (`admin`, `team`, `everyone`) uses a restricted namespace.
 - A locale switch loads the full client catalog through `getClientMessages` (`clientMessages()`), and `ScopedMessagesProvider` then ignores its scope.
 
 ### Overrides

@@ -10,22 +10,18 @@ export const useNavigationLabels = () => {
   const tUsers = useTranslations('Users')
   const tOrganization = useTranslations('Organization')
   const tInvitations = useTranslations('Invitations')
-  const tEmails = useTranslations('AdminEmails')
-  const tAdmin = useTranslations('Admin')
-  const tLegal = useTranslations('LegalAdmin')
-  const tTranslations = useTranslations('Translations')
 
   return {
     about: tLayout('about'),
-    'admin-audit': tAdmin('audit.title'),
-    'admin-certificates': tAdmin('certificates.title'),
-    'admin-emails': tEmails('title'),
-    'admin-legal': tLegal('title'),
+    'admin-audit': tLayout('adminAudit'),
+    'admin-certificates': tLayout('adminCertificates'),
+    'admin-emails': tLayout('adminEmails'),
+    'admin-legal': tLayout('adminLegal'),
     'admin-organizations': tLayout('adminOrganizations'),
-    'admin-overview': tAdmin('overview.title'),
-    'admin-settings': tAdmin('settings.title'),
+    'admin-overview': tLayout('adminOverview'),
+    'admin-settings': tLayout('adminSettings'),
     'admin-team': tLayout('adminTeam'),
-    'admin-translations': tTranslations('title'),
+    'admin-translations': tLayout('adminTranslations'),
     'admin-users': tLayout('adminUsers'),
     certificates: tLayout('certificates'),
     courses: tLayout('courses'),

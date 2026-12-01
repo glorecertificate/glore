@@ -2,6 +2,7 @@ import { type Namespace } from '@/lib/i18n'
 
 export const MESSAGE_SCOPES = {
   root: ['Common', 'Intl.Languages', 'PWA'],
+  admin: ['Admin'],
   auth: [
     'Auth',
     'Components.CountrySelect',
@@ -12,8 +13,6 @@ export const MESSAGE_SCOPES = {
     'Register',
   ],
   dashboard: [
-    'Admin',
-    'AdminEmails',
     'CertificateCredential',
     'CertificateDetail',
     'CertificateEligibility',
@@ -53,22 +52,38 @@ export const MESSAGE_SCOPES = {
     'Invitations',
     'Layout',
     'Learning',
-    'LegalAdmin',
     'Notifications',
     'Organization',
     'OrganizationAttention',
     'OrganizationRail',
     'Search',
-    'Translations',
     'Users',
   ],
+  impersonation: ['Admin.impersonation'],
   invite: ['Invitations.errors', 'Invite'],
   join: ['Invitations.errors', 'Invite', 'JoinLink'],
   legalAccept: ['Auth', 'Components.ThemeSwitch', 'LegalAccept'],
   onboarding: ['Components.PhoneInput', 'Onboarding', 'Users'],
   onboardingError: ['Join'],
   profile: ['Components.CopyButton', 'Components.QrCode'],
+  team: ['AdminEmails', 'LegalAdmin', 'Translations'],
   verify: ['CertificateVerify', 'Components.CopyButton', 'Components.QrCode'],
 } as const satisfies Record<string, readonly Namespace[]>
 
 export type MessageScope = keyof typeof MESSAGE_SCOPES
+
+export type ViewerScope = 'admin' | 'impersonation' | 'team'
+
+export const viewerScopes = ({
+  canEdit,
+  impersonating,
+  isAdmin,
+}: {
+  canEdit: boolean
+  impersonating: boolean
+  isAdmin: boolean
+}): ViewerScope[] => [
+  ...(isAdmin ? ['admin' as const] : []),
+  ...(canEdit ? ['team' as const] : []),
+  ...(impersonating ? ['impersonation' as const] : []),
+]

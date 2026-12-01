@@ -3,7 +3,7 @@ import path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { MESSAGE_SCOPES, type MessageScope } from '@/lib/message-scopes'
+import { MESSAGE_SCOPES, type MessageScope, type ViewerScope, viewerScopes } from '@/lib/message-scopes'
 
 const ROOT = path.resolve(import.meta.dirname, '../..')
 const APP = path.join(ROOT, 'src/app')
@@ -108,8 +108,38 @@ const needsOf = (file: string, inClient: boolean, trail = new Set<string>()): Se
 const scopesIn = (file: string) =>
   [...read(file).matchAll(/<MessagesScope\b[^>]*?\sscope="(\w+)"/gu)].map(([, scope]) => scope as MessageScope)
 
+type Audience = 'admin' | 'everyone' | 'team'
+
+const AUDIENCES: [string, Audience][] = [
+  ['(dashboard)/admin/', 'admin'],
+  ['(dashboard)/emails/', 'team'],
+  ['(dashboard)/legal/', 'team'],
+  ['(dashboard)/translations/', 'team'],
+]
+
+const RESTRICTED: Record<string, ViewerScope> = {
+  Admin: 'admin',
+  AdminEmails: 'team',
+  LegalAdmin: 'team',
+  Translations: 'team',
+}
+
+const SHARED_RESTRICTED = ['Admin.impersonation']
+
+const audienceOf = (entry: string): Audience => {
+  const relative = path.relative(APP, entry)
+  return AUDIENCES.find(([prefix]) => relative.startsWith(prefix))?.[1] ?? 'everyone'
+}
+
+const VIEWERS: Record<Audience, Parameters<typeof viewerScopes>[0]> = {
+  admin: { canEdit: true, impersonating: false, isAdmin: true },
+  everyone: { canEdit: false, impersonating: true, isAdmin: false },
+  team: { canEdit: true, impersonating: false, isAdmin: false },
+}
+
 const providedFor = (entry: string) => {
   const scopes = new Set<MessageScope>(['root', ...scopesIn(entry)])
+  const inDashboard = path.relative(APP, entry).startsWith('(dashboard)')
   const relative = path.relative(APP, path.dirname(entry))
   const segments = relative ? relative.split(path.sep) : []
   const layouts = Array.from({ length: segments.length + 1 }, (_, index) =>
@@ -118,6 +148,7 @@ const providedFor = (entry: string) => {
   for (const layout of layouts) {
     for (const scope of scopesIn(layout)) scopes.add(scope)
   }
+  if (inDashboard) for (const scope of viewerScopes(VIEWERS[audienceOf(entry)])) scopes.add(scope)
   return [...scopes].flatMap(scope => MESSAGE_SCOPES[scope])
 }
 
@@ -142,6 +173,37 @@ describe('message scopes', () => {
       expect(missing).toEqual([])
     }
   )
+
+  it.each(entries.map(entry => [path.relative(ROOT, entry), entry]))(
+    '%s uses no restricted namespace beyond its audience',
+    (_, entry) => {
+      const audience = audienceOf(entry)
+      const allowed = (need: string) => {
+        if (SHARED_RESTRICTED.some(shared => need === shared || need.startsWith(`${shared}.`))) return true
+        const scope = RESTRICTED[need.split('.')[0] ?? '']
+        return !scope || audience === 'admin' || (audience === 'team' && scope === 'team')
+      }
+      expect([...needsOf(entry, false)].filter(need => !allowed(need)).sort()).toEqual([])
+    }
+  )
+
+  it('keeps restricted namespaces out of the shared scopes and sends them by viewer', () => {
+    const shared = [...MESSAGE_SCOPES.root, ...MESSAGE_SCOPES.dashboard]
+    expect(shared.filter(scopePath => scopePath.split('.')[0] in RESTRICTED)).toEqual([])
+    const nobody = { canEdit: false, impersonating: false, isAdmin: false }
+    expect(viewerScopes(nobody)).toEqual([])
+    expect(viewerScopes({ ...nobody, canEdit: true })).toEqual(['team'])
+    expect(viewerScopes({ ...nobody, canEdit: true, isAdmin: true })).toEqual(['admin', 'team'])
+    expect(viewerScopes({ ...nobody, impersonating: true })).toEqual(['impersonation'])
+    expect(MESSAGE_SCOPES.admin).toEqual(['Admin'])
+    expect(MESSAGE_SCOPES.team).toEqual(['AdminEmails', 'LegalAdmin', 'Translations'])
+    expect(MESSAGE_SCOPES.impersonation).toEqual(SHARED_RESTRICTED)
+  })
+
+  it('gates the restricted namespaces in the shared dashboard layout and in the route guards', () => {
+    expect(read(path.join(APP, '(dashboard)', 'layout.tsx'))).toMatch(/also=\{viewerScopes\(/u)
+    expect(read(path.join(APP, '(dashboard)', 'admin', 'layout.tsx'))).toContain('isAdmin')
+  })
 
   it('serves the certificates section from the dashboard scope, so client navigation does not resend it', () => {
     const section = path.join(APP, '(dashboard)', 'certificates')

@@ -4,6 +4,7 @@ import { Suspense } from 'react'
 import { getImpersonation } from '@/actions/admin/impersonation-state'
 import { getPendingCounts } from '@/actions/admin/pending'
 import { getCurrentUser } from '@/actions/user'
+import { getViewer } from '@/actions/viewer'
 import { ImpersonationBanner } from '@/components/features/admin/impersonation-banner'
 import { DashboardSidebar } from '@/components/layout/dashboard-sidebar'
 import { EditorPreload } from '@/components/layout/editor-preload'
@@ -20,11 +21,13 @@ import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
 import { LEGAL_ACCEPT_ROOT } from '@/lib/constants'
 import { cookies } from '@/lib/cookie-store'
 import { getPendingLegal } from '@/lib/legal'
+import { viewerScopes } from '@/lib/message-scopes'
 import { cn } from '@/lib/utils'
 
 const DashboardLayoutContent = async ({ children }: React.PropsWithChildren) => {
-  const [user, { get }, pending, impersonation] = await Promise.all([
+  const [user, viewer, { get }, pending, impersonation] = await Promise.all([
     getCurrentUser(),
+    getViewer(),
     cookies(),
     getPendingCounts(),
     getImpersonation(),
@@ -37,7 +40,10 @@ const DashboardLayoutContent = async ({ children }: React.PropsWithChildren) => 
   const sidebarWidth = get('sidebarWidth')
 
   return (
-    <MessagesScope scope="dashboard">
+    <MessagesScope
+      also={viewerScopes({ canEdit: viewer.canEdit, impersonating: impersonation !== null, isAdmin: viewer.isAdmin })}
+      scope="dashboard"
+    >
       <SidebarProvider defaultOpen={sidebarOpen} defaultWidth={sidebarWidth}>
         <SessionProvider impersonating={impersonation !== null} organizationId={organizationId} user={user}>
           <DashboardSidebar pending={pending} />

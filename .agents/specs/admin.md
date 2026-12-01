@@ -56,6 +56,12 @@ Layout, lists, dialogs, and focus rules of the admin pages: `.agents/references/
 - It loads on demand through `listOrganizationCertificates(orgId)` and `listOrgTutors(orgId)`, both of which accept platform admins.
 - `/certificates` redirects platform admins to `/admin/certificates`.
 
+## Message scopes
+
+- `Admin` reaches the client only for admins, `AdminEmails`, `LegalAdmin`, and `Translations` only for `canEdit`, and `Admin.impersonation` only while impersonating. `viewerScopes()` (`lib/message-scopes.ts`) maps the viewer to the scopes `admin`, `team`, `impersonation`.
+- Nav labels for these pages live in `Layout`, so the sidebar and palette read no restricted namespace.
+- A new admin or team page needs an audience entry in `message-scopes.test.ts`.
+
 ## Legal documents
 
 - `/legal` (`canEdit`, outside the admin layout) manages `privacy` and `terms` through `actions/legal/manage.ts`: one draft per document, per-locale edits, history.

@@ -1,5 +1,39 @@
 # Changelog
 
+## [0.8.2](https://github.com/glorecertificate/glore/compare/v0.8.1...v0.8.2) (2026-12-01)
+
+### Features
+
+- Keep current page until next page loads (#323) ([5dd8c86](https://github.com/glorecertificate/glore/commit/5dd8c8636b580e106703650aa452dc1572951d65)), references [#323](https://github.com/glorecertificate/glore/issues/323)
+
+### Fixes
+
+- Keep cached popover out of state initializer (#319) ([fbdaf8b](https://github.com/glorecertificate/glore/commit/fbdaf8beb57ea3cb915947c8b96f9fb2b1d80d40)), references [#319](https://github.com/glorecertificate/glore/issues/319)
+- Show user and organization names in phone drawer (#325) ([300041d](https://github.com/glorecertificate/glore/commit/300041d12b08ae1f64d17e4f17f77c92c4f80a9b)), references [#325](https://github.com/glorecertificate/glore/issues/325)
+
+### Performance
+
+- Defer dialogs, toasts, and motion features until idle (#313) ([bca09b9](https://github.com/glorecertificate/glore/commit/bca09b9ad84a26181d0bb0e9d24c4ce6363366ee)), references [#313](https://github.com/glorecertificate/glore/issues/313)
+- Send admin messages only to admins and editors (#314) ([55eae37](https://github.com/glorecertificate/glore/commit/55eae3787990234b97ab93f060ad94104e4761f7)), references [#314](https://github.com/glorecertificate/glore/issues/314)
+- Set byte budgets per page (#322) ([1e491ba](https://github.com/glorecertificate/glore/commit/1e491baf916cd21b12e8adeec03b37cbf62defd5)), references [#322](https://github.com/glorecertificate/glore/issues/322)
+
+### Build
+
+- **deps-dev:** Bump the deps-dev group with 18 updates (#317) ([1b1acdd](https://github.com/glorecertificate/glore/commit/1b1acdd6fdca14a04287b05d4e83b2ddc29d5bed)), references [#317](https://github.com/glorecertificate/glore/issues/317)
+- **deps:** Bump glob from 13.0.6 to 13.0.7 in the security group across 1 directory (#321) ([aefa1b5](https://github.com/glorecertificate/glore/commit/aefa1b5db8c0307650551d396b0c1cae8519f601)), references [#321](https://github.com/glorecertificate/glore/issues/321)
+- **deps:** Bump the deps group across 1 directory with 20 updates (#316) ([bd5ae27](https://github.com/glorecertificate/glore/commit/bd5ae274853b3be0ba3c7f29267e069842c2766f)), references [#316](https://github.com/glorecertificate/glore/issues/316)
+
+### CI
+
+- Bump the actions group across 1 directory with 4 updates (#315) ([9b971a0](https://github.com/glorecertificate/glore/commit/9b971a021f5a12039bf06555d6dc948f0e875935)), references [#315](https://github.com/glorecertificate/glore/issues/315)
+- Count insights submissions across month boundary (#320) ([0856060](https://github.com/glorecertificate/glore/commit/08560602cb592f00c44653c3737bd711f736746c)), references [#320](https://github.com/glorecertificate/glore/issues/320)
+- Gate byte budgets and keep perf timing advisory (#312) ([5d08680](https://github.com/glorecertificate/glore/commit/5d086807390fa4b6071fad4b0dfb84e8b2e70d21)), references [#312](https://github.com/glorecertificate/glore/issues/312)
+- Select perf byte cases by file (#318) ([3db4c84](https://github.com/glorecertificate/glore/commit/3db4c84f684c8f1b669ebf6a3f4a2092931e125b)), references [#318](https://github.com/glorecertificate/glore/issues/318)
+
+### Docs
+
+- Note perf bytes is required (#324) ([943095e](https://github.com/glorecertificate/glore/commit/943095eef0c893e14d218ec72d1c7e2ca8b6f072)), references [#324](https://github.com/glorecertificate/glore/issues/324)
+
 ## [0.8.1](https://github.com/glorecertificate/glore/compare/v0.8.0...v0.8.1) (2026-11-30)
 
 ### Fixes

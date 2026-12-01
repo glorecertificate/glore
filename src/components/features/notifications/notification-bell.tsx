@@ -31,7 +31,7 @@ const prefetch = () => {
 export const NotificationBell = ({ children, className, ...props }: React.ComponentProps<typeof Button>) => {
   const t = useTranslations('Notifications')
   const [open, setOpen] = useState(false)
-  const [Body, setBody] = useState<PopoverBody | null>(cached)
+  const [Body, setBody] = useState<PopoverBody | null>(() => cached)
   const unread = useUnreadCount()
 
   useEffect(() => watchNotificationPage(), [])

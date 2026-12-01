@@ -23,8 +23,14 @@ interface Result {
   to?: string
 }
 
+interface ByteBudget {
+  app: number
+  pages?: Record<string, number>
+  public: number
+}
+
 interface PerfConfig {
-  budgets: { prefetchKb: { app: number; public: number }; scriptKb: { app: number; public: number } }
+  budgets: Record<ByteMetric, ByteBudget>
   publicPaths: string[]
   regression: { floor: { cls: number; kb: number; ms: number }; ratio: number }
   targets: Record<Kind, Record<Profile, Record<string, number>>>
@@ -121,6 +127,8 @@ const floorFor = (metric: string) => {
 const targetFor = (result: Result, metric: string) => {
   if (!isByte(metric)) return config.targets[result.kind][result.profile][metric]
   const budget = config.budgets[metric]
+  const page = budget.pages?.[result.path ?? '']
+  if (page) return page
   if (config.publicPaths.includes(result.path ?? '')) return budget.public
   return budget.app
 }
@@ -150,7 +158,7 @@ const confirmed = (result: Result, metric: string) => {
 const crossed = (result: Result, value: number, base: number | undefined, metric: string) => {
   const target = targetFor(result, metric)
   if (!isNumber(base) || !isNumber(target)) return false
-  return value > target && base <= target
+  return value > target
 }
 
 const confirmedCrossing = (result: Result, metric: string) => {
@@ -195,7 +203,9 @@ const caseLabel = (result: Result) => {
 
 const targetCell = (kind: Kind, profile: Profile, metric: string) => {
   if (metric === 'scriptKb' || metric === 'prefetchKb') {
-    return `${config.budgets[metric].public} / ${config.budgets[metric].app}`
+    const budget = config.budgets[metric]
+    if (budget.pages) return 'per page'
+    return `${budget.public} / ${budget.app}`
   }
   return format(metric, config.targets[kind][profile][metric])
 }

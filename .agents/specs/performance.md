@@ -31,7 +31,7 @@ The source of truth for the numbers is `config/performance.json`. Each value is 
 | Interaction | Latency     | Longest Event Timing duration per `interactionId` (INP model)     | 50 ms   | 100 ms  |
 | Interaction | Blocking    | Sum of `long-animation-frame` `blockingDuration` after the input  | 0 ms    | 50 ms   |
 
-- The script budget is 150 KB for public pages (`publicPaths`) and 300 KB for app pages.
+- The script budget is 150 KB for public pages (`publicPaths`) and 300 KB for app pages. A `pages` entry sets the budget of one path: each measured page has its size after #313, rounded up to the next 5 KB. Lower an entry when a change cuts the page.
 - Hydration must finish by the LCP target, so a page is usable when its main content paints.
 - An interaction latency of 16 ms means no Event Timing entry crossed the 16 ms threshold.
 - `Shift` also counts the shifts that CLS drops as recent input. A loading state that does not match its content shows there.
@@ -88,8 +88,8 @@ The report goes to `.playwright/perf/report.md`. A ✓ meets the target, a ✗ m
 
 - The required check is `Perf bytes / Perf bytes` (`perf-bytes.yml`, called by `ci.yml`). It is the only perf check that fails a pull request. The owner adds it to the `Default branch` ruleset.
 - Script KB and Prefetch KB come from the transfer sizes of one cold load, so they hold no CPU noise. The job builds the head and the base, runs the `load` cases once per target (`PERF_RUNS=1`), re-runs a flagged case 3 times, and runs `qa:perf --bytes`. This skips the 4 timing shards and the 5 runs per case.
-- Rule: a case fails when a byte metric grows by more than the 2 KB floor against the base (no 10% ratio, which would allow 30 KB on a 300 KB route), or when it goes over its budget while the base is within it. A flagged case must flag again in the confirmation pass.
-- A budget that the base already misses fails nothing, so a case over budget may stay equal or shrink. Growth over the floor still fails there. The table marks those cases ✗. Remove the exemption when the app meets its budgets.
+- Rule: a case fails when a byte metric grows by more than the 2 KB floor against the base (no 10% ratio, which would allow 30 KB on a 300 KB route), or when it goes over its budget. A flagged case must flag again in the confirmation pass.
+- A case with no base result is marked ✗ over budget and fails nothing.
 - On `merge_group` and on `push` the job runs no step and passes, so the queue never waits for it. A missing base result fails the job.
 
 ## Limits
